@@ -21,6 +21,16 @@ SCHEMES: tuple[str, ...] = (
     "Falcon-1024",
 )
 
+# liboqs 0.17.0 unpadded Falcon verify accepts a compressed signature that
+# has been padded with trailing zero bytes up to these lengths. Those
+# lengths are the padded Falcon signature sizes (666 and 1280). A non-zero
+# trailing byte is rejected, and a zero pad that does not land on the
+# padded length is also rejected.
+FALCON_PADDED_SIGNATURE_BYTES: dict[str, int] = {
+    "Falcon-512": 666,
+    "Falcon-1024": 1280,
+}
+
 
 @dataclass(frozen=True)
 class SchemeInfo:

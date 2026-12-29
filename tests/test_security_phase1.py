@@ -21,7 +21,12 @@ import os
 import oqs
 import pytest
 
-from pqsig.schemes import SCHEMES, get_scheme_info, require_mechanisms
+from pqsig.schemes import (
+    FALCON_PADDED_SIGNATURE_BYTES,
+    SCHEMES,
+    get_scheme_info,
+    require_mechanisms,
+)
 
 # FIPS 204 sizes. Falcon lengths are taken from liboqs, because FIPS 206
 # was not the source used for those encodings.
@@ -154,14 +159,46 @@ def test_malformed_signatures_return_false(scheme: str) -> None:
         signature = signer.sign(message)
         cases = {
             "truncated": signature[:-1],
-            "extended": signature + b"\x00",
+            "extended_nonzero": signature + b"\x01",
             "all_zero": bytes(len(signature)),
             "random": os.urandom(len(signature)),
             "empty": b"",
         }
+        # A single trailing zero is not the Falcon padded-length case unless
+        # the original signature is already one byte short of that length.
+        # ML-DSA encodings are fixed-length, so any extension must fail.
+        padded_len = FALCON_PADDED_SIGNATURE_BYTES.get(scheme)
+        if padded_len is None or len(signature) + 1 != padded_len:
+            cases["extended_zero"] = signature + b"\x00"
         for name, candidate in cases.items():
             accepted = verifier.verify(message, candidate, public_key)
             assert accepted is False, f"{scheme} {name} returned {accepted!r}"
+
+
+@pytest.mark.parametrize("scheme", tuple(FALCON_PADDED_SIGNATURE_BYTES))
+def test_falcon_zero_padding_to_padded_length_is_accepted(scheme: str) -> None:
+    """liboqs Falcon verify accepts zero padding up to the padded length.
+
+    This is observed wrapper behaviour, not a claim that the encoding is
+    canonical. NIST/liboqs unpadded Falcon signatures are variable-length.
+    The PQClean verifier used by liboqs 0.17.0 accepts trailing zero bytes
+    when the resulting length equals the padded signature size.
+    """
+    padded_len = FALCON_PADDED_SIGNATURE_BYTES[scheme]
+    message = b"falcon padded-length acceptance"
+    with oqs.Signature(scheme) as signer, oqs.Signature(scheme) as verifier:
+        public_key = signer.generate_keypair()
+        signature = b""
+        for _ in range(32):
+            candidate = signer.sign(message)
+            if 0 < len(candidate) < padded_len:
+                signature = candidate
+                break
+        assert signature, f"{scheme}: could not obtain a signature shorter than {padded_len}"
+        padded = signature + bytes(padded_len - len(signature))
+        assert verifier.verify(message, padded, public_key) is True
+        nonzero = signature + bytes(padded_len - len(signature) - 1) + b"\x01"
+        assert verifier.verify(message, nonzero, public_key) is False
 
 
 @pytest.mark.parametrize("scheme", SCHEMES)

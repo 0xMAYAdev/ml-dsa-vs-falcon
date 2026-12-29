@@ -7,7 +7,12 @@ import os
 import oqs
 import pytest
 
-from pqsig.schemes import SCHEMES, get_scheme_info, require_mechanisms
+from pqsig.schemes import (
+    FALCON_PADDED_SIGNATURE_BYTES,
+    SCHEMES,
+    get_scheme_info,
+    require_mechanisms,
+)
 
 MESSAGE = b"robustness test message"
 LARGE_MESSAGE = os.urandom(256 * 1024)
@@ -80,7 +85,13 @@ def test_signature_with_trailing_bytes_fails_cleanly(scheme: str) -> None:
     with oqs.Signature(scheme) as signer, oqs.Signature(scheme) as verifier:
         public_key = signer.generate_keypair()
         signature = signer.sign(MESSAGE)
-        _verify_rejects_cleanly(verifier, MESSAGE, signature + b"\x00", public_key)
+        # A non-zero trailing byte must be rejected. A trailing zero is not
+        # used here: liboqs Falcon verify accepts zero padding up to the
+        # padded signature length. That case is covered in Phase 1 tests.
+        _verify_rejects_cleanly(verifier, MESSAGE, signature + b"\x01", public_key)
+        padded_len = FALCON_PADDED_SIGNATURE_BYTES.get(scheme)
+        if padded_len is None or len(signature) + 1 != padded_len:
+            _verify_rejects_cleanly(verifier, MESSAGE, signature + b"\x00", public_key)
 
 
 @pytest.mark.parametrize("scheme", SCHEMES)

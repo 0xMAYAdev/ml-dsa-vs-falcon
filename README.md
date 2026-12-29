@@ -483,9 +483,14 @@ What is tested:
 - Sampled single-bit signature flips, including the first, middle, and last
   bytes, are rejected. The default run flips the low bit of every signature
   byte. Flipping every signature bit is available with `PQSIG_STRESS=1`.
-- Truncated, extended, all-zero, random, and empty signatures are rejected.
-  In this liboqs-python build those cases returned `False`. They did not
-  raise.
+- Truncated, all-zero, random, empty, and non-zero-extended signatures are
+  rejected. In this liboqs-python build those cases returned `False`. They
+  did not raise.
+- A trailing zero byte is also rejected unless it pads an unpadded Falcon
+  signature exactly to the padded length (666 bytes for Falcon-512, 1280
+  bytes for Falcon-1024). liboqs 0.17.0 accepts that zero-padded form.
+  A non-zero pad of the same length is rejected. This is observed library
+  behaviour, not a claim that the encoding is canonical.
 - A signature from another key of the same scheme is rejected.
 - Every single-bit flip of a short message is rejected, as are an appended
   byte, a removed byte, and a different message.
@@ -513,7 +518,9 @@ the earlier tamper cases remain in `tests/test_signatures.py` and
 - wrong public keys, truncated signatures, empty messages
 - wrong-length public keys, which liboqs-python rejects with `ValueError`
 - malformed inputs: empty signatures, random signatures, random public keys,
-  trailing signature bytes, oversized public keys
+  trailing non-zero signature bytes, oversized public keys
+- Falcon zero-padding up to the padded signature length, which liboqs
+  0.17.0 accepts
 - large messages (256 KiB)
 - cross-parameter-set mismatches, which must fail cleanly rather than crash
 
