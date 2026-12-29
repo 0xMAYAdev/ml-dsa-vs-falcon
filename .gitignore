@@ -28,6 +28,7 @@ _oqs/
 # Foundry build output and installed test libraries
 evm/out/
 evm/out-falcon/
+evm/out-falcon8/
 evm/cache/
 evm/lib/
 evm/broadcast/
@@ -35,6 +36,8 @@ evm/broadcast/
 # Generated on-chain fixtures and JS helper dependencies
 evm/fixtures/*.hex
 evm/fixtures/*.json
+evm/fixtures/_wycheproof_work/
+evm/fixtures/wycheproof/
 third_party/ETHDILITHIUM/js/node_modules/
 
 # Editor / OS

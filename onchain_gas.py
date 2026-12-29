@@ -27,6 +27,8 @@ GAS_PATTERNS = {
     "ML-DSA-65": re.compile(r"mldsa65_verify_gas:\s+(\d+)"),
     "ML-DSA-87": re.compile(r"mldsa87_verify_gas:\s+(\d+)"),
     "Falcon-512": re.compile(r"falcon512_verify_gas:\s+(\d+)"),
+    "Falcon-512-falcon8": re.compile(r"falcon8_verify_gas:\s+(\d+)"),
+    "Falcon-1024": re.compile(r"falcon1024_verify_gas:\s+(\d+)"),
     "ECDSA-ecrecover-wrapper": re.compile(r"ecrecover_wrapper_gas:\s+(\d+)"),
 }
 
@@ -63,7 +65,12 @@ def measure(samples: int) -> dict[str, object]:
             EVM,
             _forge_env("falcon"),
         )
-        combined = mldsa_out + "\n" + falcon_out
+        falcon8_out = _run(
+            ["forge", "test", "--match-contract", "Falcon8VerifyTest", "-vv"],
+            EVM,
+            _forge_env("falcon8"),
+        )
+        combined = mldsa_out + "\n" + falcon_out + "\n" + falcon8_out
         if "valid_and_tampered" not in combined or "[FAIL" in combined:
             raise RuntimeError("compatibility tests did not all pass; refusing to record gas")
         for name, pattern in GAS_PATTERNS.items():
@@ -129,9 +136,35 @@ def main() -> int:
                 "hash": "NIST SHAKE256 hash-to-point, not the Keccak ETHFALCON variant",
                 "gas_scope": "gasleft() around verify(message, salt, compacted s2, compacted ntth); excludes off-chain/test conversion, the 21000 base cost, and calldata",
             },
+            "falcon8": {
+                "verifier": "ZKNoxHQ/ETHFALCON",
+                "branch": "exp/pq-verifier-gas",
+                "commit": "78e591fdd04c434cd73e4a4e311fcbf8868b5819",
+                "contract": "ZKNOX_falcon8",
+                "solc": "0.8.30",
+                "evm_version": "cancun",
+                "via_ir": True,
+                "optimizer_runs": 1000000,
+                "public_key": "liboqs NIST Falcon-512 key converted to the published subring form with ETHFALCON replay.subring_key and pack_key",
+                "signature": "liboqs detached compressed signature decompressed and compacted",
+                "hash": "NIST SHAKE256 hash-to-point",
+                "helper": "test/f1600_zknox.hex, code hash 0x00f497d8e04ceac8ae4430fb0b09a92b890b5bd49526c3d11510987d9c7beeab",
+                "nist_compatibility": "accepted a real liboqs Falcon-512 signature and rejected a tampered signature and a wrong message",
+            },
             "falcon1024": {
-                "measured": False,
-                "reason": "The vendored ETHFALCON main-branch verifier ZKNOX_falcon is Falcon-512 only. No Falcon-1024 verifier on that commit was confirmed against liboqs output, so no gas number is reported.",
+                "measured": True,
+                "verifier": "ZKNoxHQ/ETHFALCON",
+                "branch": "exp/pq-verifier-gas",
+                "commit": "78e591fdd04c434cd73e4a4e311fcbf8868b5819",
+                "contract": "ZKNOX_falcon1024",
+                "solc": "0.8.30",
+                "evm_version": "cancun",
+                "via_ir": True,
+                "optimizer_runs": 1000000,
+                "public_key": "liboqs NIST Falcon-1024 key converted to the published subring form",
+                "signature": "liboqs detached compressed signature (header 0x3a) decompressed and compacted",
+                "hash": "NIST SHAKE256 hash-to-point, round-3 conventions stated by the contract",
+                "nist_compatibility": "accepted a real liboqs Falcon-1024 signature and rejected a tampered signature and a wrong message",
             },
             "ecdsa": {
                 "precompile_gas_cited": 3000,

@@ -31,6 +31,21 @@ def _tamper(signature: bytes) -> bytes:
     return bytes(mutated)
 
 
+def _tamper_falcon(signature: bytes, scheme: str, message: bytes, public_key: bytes) -> bytes:
+    """Flip a compressed-signature byte that changes the decoded polynomial.
+
+    The last byte can be unused padding, so a last-byte flip may leave the
+    decoded s2 unchanged. Search from the first compressed byte onward.
+    """
+    for index in range(41, len(signature)):
+        mutated = bytearray(signature)
+        mutated[index] ^= 0x01
+        candidate = bytes(mutated)
+        if not oqs.Signature(scheme).verify(message, candidate, public_key):
+            return candidate
+    raise RuntimeError(f"{scheme}: could not find a signature byte whose flip is rejected")
+
+
 def prepare_mldsa(level: str) -> None:
     scheme = f"ML-DSA-{level}"
     with oqs.Signature(scheme) as signer:
@@ -44,6 +59,30 @@ def prepare_mldsa(level: str) -> None:
     _write_hex(prefix.with_name(prefix.name + "_sig.hex"), signature)
     _write_hex(prefix.with_name(prefix.name + "_sig_tampered.hex"), _tamper(signature))
     (FIXTURES / f"mldsa{level}_msg.hex").write_text(MESSAGE.hex() + "\n", encoding="utf-8")
+    if level == "44":
+        user_op_hash = __import__("hashlib").sha256(b"ml-dsa-vs-falcon userOpHash").digest()
+        with oqs.Signature(scheme) as signer:
+            # Re-create the same key is not possible here; sign a fresh key for
+            # the account fixture so the signature matches the stored key.
+            account_pk = signer.generate_keypair()
+            account_sig = signer.sign(user_op_hash)
+        if not oqs.Signature(scheme).verify(user_op_hash, account_sig, account_pk):
+            raise RuntimeError("ML-DSA-44 account fixture failed liboqs verification")
+        _write_hex(FIXTURES / "mldsa44_account_pk.hex", account_pk)
+        _write_hex(FIXTURES / "mldsa44_account_sig.hex", account_sig)
+        _write_hex(FIXTURES / "mldsa44_account_sig_tampered.hex", _tamper(account_sig))
+        (FIXTURES / "mldsa44_userophash.hex").write_text(user_op_hash.hex() + "\n", encoding="utf-8")
+        subprocess.run(
+            [
+                "node",
+                str(EXPAND),
+                "44",
+                str(FIXTURES / "mldsa44_account_pk.hex"),
+                str(FIXTURES / "mldsa44_account_pk_expanded.hex"),
+            ],
+            check=True,
+            cwd=ROOT,
+        )
     subprocess.run(
         [
             "node",
@@ -71,8 +110,62 @@ def prepare_falcon512() -> None:
         )
     _write_hex(FIXTURES / "falcon512_pk.hex", public_key)
     _write_hex(FIXTURES / "falcon512_sig.hex", signature)
-    _write_hex(FIXTURES / "falcon512_sig_tampered.hex", _tamper(signature))
+    _write_hex(
+        FIXTURES / "falcon512_sig_tampered.hex",
+        _tamper_falcon(signature, "Falcon-512", MESSAGE, public_key),
+    )
     (FIXTURES / "falcon512_msg.hex").write_text(MESSAGE.hex() + "\n", encoding="utf-8")
+    _convert_subring(512, "falcon512")
+
+
+def prepare_falcon1024() -> None:
+    with oqs.Signature("Falcon-1024") as signer:
+        public_key = signer.generate_keypair()
+        signature = signer.sign(MESSAGE)
+    if not oqs.Signature("Falcon-1024").verify(MESSAGE, signature, public_key):
+        raise RuntimeError("Falcon-1024: liboqs rejected its own signature")
+    if public_key[0] != 0x0A or len(public_key) != 1793:
+        raise RuntimeError("Falcon-1024 public key is not the NIST 1793-byte encoding")
+    if signature[0] != 0x3A:
+        raise RuntimeError(
+            f"Falcon-1024 signature header is 0x{signature[0]:02x}, expected detached compressed 0x3a"
+        )
+    _write_hex(FIXTURES / "falcon1024_pk.hex", public_key)
+    _write_hex(FIXTURES / "falcon1024_sig.hex", signature)
+    _write_hex(
+        FIXTURES / "falcon1024_sig_tampered.hex",
+        _tamper_falcon(signature, "Falcon-1024", MESSAGE, public_key),
+    )
+    (FIXTURES / "falcon1024_msg.hex").write_text(MESSAGE.hex() + "\n", encoding="utf-8")
+    _convert_subring(1024, "falcon1024")
+
+
+def _convert_subring(n: int, prefix: str) -> None:
+    converter = ROOT / "scripts" / "convert_falcon_subring.py"
+    for kind in ("sig", "sig_tampered"):
+        out = FIXTURES / f"{prefix}_{kind}_subring.json"
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(converter),
+                "--n",
+                str(n),
+                "--pk",
+                str(FIXTURES / f"{prefix}_pk.hex"),
+                "--sig",
+                str(FIXTURES / f"{prefix}_{kind}.hex"),
+                "--out",
+                str(out),
+            ],
+            check=False,
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        if proc.returncode != 0:
+            if kind != "sig_tampered":
+                raise RuntimeError(proc.stdout + proc.stderr)
+            out.write_text('{"decode_failed": true}\n', encoding="utf-8")
 
 
 def main() -> int:
@@ -91,6 +184,8 @@ def main() -> int:
     if args.only in ("falcon", "all"):
         prepare_falcon512()
         print("wrote Falcon-512 fixtures")
+        prepare_falcon1024()
+        print("wrote Falcon-1024 fixtures")
     return 0
 
 

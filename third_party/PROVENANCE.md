@@ -21,7 +21,25 @@ measure gas.
 - License: MIT, copyright 2025 ZKNOX (`ETHFALCON/LICENSE.txt`)
 - Used contract: `ZKNOX_falcon` (NIST SHAKE256 hash-to-point)
 - Encoding helpers used only to bridge liboqs bytes into the verifier's compacted inputs: `ZKNOX_falcon_encodings.sol`, `ZKNOX_falcon_utils.sol`, `ZKNOX_NTT_falcon.sol`
-- Falcon-1024 is not in this `main` commit. No Falcon-1024 gas is reported.
+- Falcon-1024 is not in this `main` commit.
+
+## ZKNoxHQ/ETHFALCON experimental eight-lane verifiers
+
+- URL: https://github.com/ZKNoxHQ/ETHFALCON
+- Branch: `exp/pq-verifier-gas`
+- Commit: `78e591fdd04c434cd73e4a4e311fcbf8868b5819`
+- License: MIT, copyright 2025 ZKNOX (`ETHFALCON-exp/LICENSE.txt`)
+- Used contracts: `ZKNOX_falcon8`, `ZKNOX_falcon1024`
+- Helper runtime: `test/f1600_zknox.hex`
+- Key conversion helpers: `pythonref/replay.py`, `pythonref/sched.py`, `pythonref/sched512.py`, `pythonref/sched1024.py`, `pythonref/encoding.py`
+- These verifiers take the public key in the published subring form. liboqs NIST keys are converted with those helpers before `verify`.
+
+## C2SP Wycheproof ML-DSA verify vectors
+
+- URL: https://github.com/C2SP/wycheproof
+- Commit: `20b256949ea8f21a11375619b1825027ca0668bd`
+- Files: `testvectors_v1/mldsa_{44,65,87}_verify_test.json`
+- Wycheproof has no Falcon verify vectors.
 
 ## ZKNOXHQ/InterfaceVerifier
 

@@ -65,6 +65,8 @@ def measure_scheme(name: str, samples: int) -> dict[str, object]:
         "signature_eip2028_calldata_gas": _series(
             signature_rows, "eip2028_calldata_gas"
         ),
+        "signature_eip7623_floor_gas": _series(signature_rows, "eip7623_floor_gas"),
+        "signature_eip7976_floor_gas": _series(signature_rows, "eip7976_floor_gas"),
         "public_key_plus_signature_eip2028_calldata_gas": _series(
             combined_rows, "eip2028_calldata_gas"
         ),
@@ -81,8 +83,11 @@ def print_report(results: list[dict[str, object]], meta: dict[str, object]) -> N
     )
     print(f"platform: {meta['platform']}")
     print(f"samples per scheme: {meta['samples']}")
-    print("pricing: 4 gas per zero byte, 16 gas per non-zero byte")
-    print("excludes: 21000 tx base cost, ABI encoding, EIP-7623 floor")
+    print("pricing:")
+    print("  EIP-2028: 4 gas per zero byte, 16 gas per non-zero byte")
+    print("  EIP-7623 floor: 10 gas per zero byte, 40 gas per non-zero byte")
+    print("  EIP-7976 floor: 64 gas per byte; scheduled for mainnet, not live there yet")
+    print("excludes: 21000 tx base cost and ABI encoding")
     print()
     print(
         f"{'scheme':<12} {'pk B':>6} {'pk gas':>8} "

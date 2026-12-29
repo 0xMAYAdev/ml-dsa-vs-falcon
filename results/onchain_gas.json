@@ -2,7 +2,7 @@
   "meta": {
     "measured_in_this_repo": true,
     "forge": "forge Version: 1.11.0",
-    "samples": 5,
+    "samples": 3,
     "mldsa": {
       "verifier": "ZKNoxHQ/ETHDILITHIUM",
       "commit": "5013754f621833f1aaf7c2dd40cffb5dd363bf76",
@@ -34,9 +34,35 @@
       "hash": "NIST SHAKE256 hash-to-point, not the Keccak ETHFALCON variant",
       "gas_scope": "gasleft() around verify(message, salt, compacted s2, compacted ntth); excludes off-chain/test conversion, the 21000 base cost, and calldata"
     },
+    "falcon8": {
+      "verifier": "ZKNoxHQ/ETHFALCON",
+      "branch": "exp/pq-verifier-gas",
+      "commit": "78e591fdd04c434cd73e4a4e311fcbf8868b5819",
+      "contract": "ZKNOX_falcon8",
+      "solc": "0.8.30",
+      "evm_version": "cancun",
+      "via_ir": true,
+      "optimizer_runs": 1000000,
+      "public_key": "liboqs NIST Falcon-512 key converted to the published subring form with ETHFALCON replay.subring_key and pack_key",
+      "signature": "liboqs detached compressed signature decompressed and compacted",
+      "hash": "NIST SHAKE256 hash-to-point",
+      "helper": "test/f1600_zknox.hex, code hash 0x00f497d8e04ceac8ae4430fb0b09a92b890b5bd49526c3d11510987d9c7beeab",
+      "nist_compatibility": "accepted a real liboqs Falcon-512 signature and rejected a tampered signature and a wrong message"
+    },
     "falcon1024": {
-      "measured": false,
-      "reason": "The vendored ETHFALCON main-branch verifier ZKNOX_falcon is Falcon-512 only. No Falcon-1024 verifier on that commit was confirmed against liboqs output, so no gas number is reported."
+      "measured": true,
+      "verifier": "ZKNoxHQ/ETHFALCON",
+      "branch": "exp/pq-verifier-gas",
+      "commit": "78e591fdd04c434cd73e4a4e311fcbf8868b5819",
+      "contract": "ZKNOX_falcon1024",
+      "solc": "0.8.30",
+      "evm_version": "cancun",
+      "via_ir": true,
+      "optimizer_runs": 1000000,
+      "public_key": "liboqs NIST Falcon-1024 key converted to the published subring form",
+      "signature": "liboqs detached compressed signature (header 0x3a) decompressed and compacted",
+      "hash": "NIST SHAKE256 hash-to-point, round-3 conventions stated by the contract",
+      "nist_compatibility": "accepted a real liboqs Falcon-1024 signature and rejected a tampered signature and a wrong message"
     },
     "ecdsa": {
       "precompile_gas_cited": 3000,
@@ -47,56 +73,66 @@
   "results": {
     "ML-DSA-44": {
       "samples": [
-        518700,
-        518377,
-        518054,
-        518255,
-        517898
+        518289,
+        518373,
+        518799
       ],
-      "min": 517898,
-      "median": 518255,
-      "max": 518700
+      "min": 518289,
+      "median": 518373,
+      "max": 518799
     },
     "ML-DSA-65": {
       "samples": [
-        670164,
-        669974,
-        670548,
-        670210,
-        670495
+        670579,
+        670103,
+        670381
       ],
-      "min": 669974,
-      "median": 670210,
-      "max": 670548
+      "min": 670103,
+      "median": 670381,
+      "max": 670579
     },
     "ML-DSA-87": {
       "samples": [
-        1043581,
-        1043387,
-        1044330,
-        1044163,
-        1043991
+        1043596,
+        1043946,
+        1044402
       ],
-      "min": 1043387,
-      "median": 1043991,
-      "max": 1044330
+      "min": 1043596,
+      "median": 1043946,
+      "max": 1044402
     },
     "Falcon-512": {
       "samples": [
-        3494569,
-        3494569,
-        3494569,
-        3725029,
-        3721007
+        3719803,
+        3722215,
+        3494167
       ],
-      "min": 3494569,
-      "median": 3494569,
-      "max": 3725029
+      "min": 3494167,
+      "median": 3719803,
+      "max": 3722215
+    },
+    "Falcon-512-falcon8": {
+      "samples": [
+        336175,
+        336955,
+        312569
+      ],
+      "min": 312569,
+      "median": 336175,
+      "max": 336955
+    },
+    "Falcon-1024": {
+      "samples": [
+        622471,
+        646597,
+        646597
+      ],
+      "min": 622471,
+      "median": 646597,
+      "max": 646597
     },
     "ECDSA-ecrecover-wrapper": {
       "samples": [
-        3859,
-        3859,
         3859,
         3859,
         3859

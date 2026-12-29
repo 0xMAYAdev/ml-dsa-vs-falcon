@@ -28,3 +28,21 @@ allow_paths = ["../third_party", "third_party"]
 fs_permissions = [
     { access = "read-write", path = "./fixtures" },
 ]
+
+# Experimental ETHFALCON eight-lane verifiers. Compiler settings match that
+# branch: solc 0.8.30, via IR, 1,000,000 optimizer runs, Cancun.
+[profile.falcon8]
+src = "src"
+test = "test/falcon8"
+out = "out-falcon8"
+libs = ["lib"]
+optimizer = true
+optimizer_runs = 1000000
+via_ir = true
+solc_version = "0.8.30"
+evm_version = "cancun"
+allow_paths = ["../third_party", "third_party"]
+fs_permissions = [
+    { access = "read", path = "./fixtures" },
+    { access = "read", path = "./third_party/ETHFALCON-exp/test" },
+]

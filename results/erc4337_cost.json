@@ -27,82 +27,82 @@
     {
       "scenario": "ML-DSA-44 stored expanded key",
       "calldata_bytes": 2420,
-      "calldata_zero_bytes": 35,
-      "calldata_nonzero_bytes": 2385,
-      "eip2028_calldata_gas": 38300,
-      "verification_gas": 518255,
-      "verification_gas_source": "measured median verify gas in this repo, 518255",
-      "authorization_gas": 556555
+      "calldata_zero_bytes": 24,
+      "calldata_nonzero_bytes": 2396,
+      "eip2028_calldata_gas": 38432,
+      "verification_gas": 518373,
+      "verification_gas_source": "measured median verify gas in this repo, 518373",
+      "authorization_gas": 556805
     },
     {
       "scenario": "ML-DSA-44 expanded key sent in calldata",
       "calldata_bytes": 23636,
-      "calldata_zero_bytes": 5889,
-      "calldata_nonzero_bytes": 17747,
-      "eip2028_calldata_gas": 307508,
-      "verification_gas": 518255,
-      "verification_gas_source": "measured median verify gas in this repo, 518255",
-      "authorization_gas": 825763
+      "calldata_zero_bytes": 5879,
+      "calldata_nonzero_bytes": 17757,
+      "eip2028_calldata_gas": 307628,
+      "verification_gas": 518373,
+      "verification_gas_source": "measured median verify gas in this repo, 518373",
+      "authorization_gas": 826001
     },
     {
       "scenario": "ML-DSA-65 stored expanded key",
       "calldata_bytes": 3309,
-      "calldata_zero_bytes": 37,
-      "calldata_nonzero_bytes": 3272,
-      "eip2028_calldata_gas": 52500,
-      "verification_gas": 670210,
-      "verification_gas_source": "measured median verify gas in this repo, 670210",
-      "authorization_gas": 722710
+      "calldata_zero_bytes": 30,
+      "calldata_nonzero_bytes": 3279,
+      "eip2028_calldata_gas": 52584,
+      "verification_gas": 670381,
+      "verification_gas_source": "measured median verify gas in this repo, 670381",
+      "authorization_gas": 722965
     },
     {
       "scenario": "ML-DSA-65 expanded key sent in calldata",
       "calldata_bytes": 41421,
-      "calldata_zero_bytes": 10537,
-      "calldata_nonzero_bytes": 30884,
-      "eip2028_calldata_gas": 536292,
-      "verification_gas": 670210,
-      "verification_gas_source": "measured median verify gas in this repo, 670210",
-      "authorization_gas": 1206502
+      "calldata_zero_bytes": 10505,
+      "calldata_nonzero_bytes": 30916,
+      "eip2028_calldata_gas": 536676,
+      "verification_gas": 670381,
+      "verification_gas_source": "measured median verify gas in this repo, 670381",
+      "authorization_gas": 1207057
     },
     {
       "scenario": "ML-DSA-87 stored expanded key",
       "calldata_bytes": 4627,
-      "calldata_zero_bytes": 26,
-      "calldata_nonzero_bytes": 4601,
-      "eip2028_calldata_gas": 73720,
-      "verification_gas": 1043991,
-      "verification_gas_source": "measured median verify gas in this repo, 1043991",
-      "authorization_gas": 1117711
+      "calldata_zero_bytes": 23,
+      "calldata_nonzero_bytes": 4604,
+      "eip2028_calldata_gas": 73756,
+      "verification_gas": 1043946,
+      "verification_gas_source": "measured median verify gas in this repo, 1043946",
+      "authorization_gas": 1117702
     },
     {
       "scenario": "ML-DSA-87 expanded key sent in calldata",
       "calldata_bytes": 72307,
-      "calldata_zero_bytes": 18688,
-      "calldata_nonzero_bytes": 53619,
-      "eip2028_calldata_gas": 932656,
-      "verification_gas": 1043991,
-      "verification_gas_source": "measured median verify gas in this repo, 1043991",
-      "authorization_gas": 1976647
+      "calldata_zero_bytes": 18668,
+      "calldata_nonzero_bytes": 53639,
+      "eip2028_calldata_gas": 932896,
+      "verification_gas": 1043946,
+      "verification_gas_source": "measured median verify gas in this repo, 1043946",
+      "authorization_gas": 1976842
     },
     {
       "scenario": "Falcon-512 stored compacted key",
       "calldata_bytes": 1064,
-      "calldata_zero_bytes": 214,
-      "calldata_nonzero_bytes": 850,
-      "eip2028_calldata_gas": 14456,
-      "verification_gas": 3494569,
-      "verification_gas_source": "measured median verify gas in this repo, 3494569",
-      "authorization_gas": 3509025
+      "calldata_zero_bytes": 225,
+      "calldata_nonzero_bytes": 839,
+      "eip2028_calldata_gas": 14324,
+      "verification_gas": 3719803,
+      "verification_gas_source": "measured median verify gas in this repo, 3719803",
+      "authorization_gas": 3734127
     },
     {
       "scenario": "Falcon-512 compacted key sent with signature",
       "calldata_bytes": 2088,
-      "calldata_zero_bytes": 231,
-      "calldata_nonzero_bytes": 1857,
-      "eip2028_calldata_gas": 30636,
-      "verification_gas": 3494569,
-      "verification_gas_source": "measured median verify gas in this repo, 3494569",
-      "authorization_gas": 3525205
+      "calldata_zero_bytes": 237,
+      "calldata_nonzero_bytes": 1851,
+      "eip2028_calldata_gas": 30564,
+      "verification_gas": 3719803,
+      "verification_gas_source": "measured median verify gas in this repo, 3719803",
+      "authorization_gas": 3750367
     }
   ]
 }

@@ -56,6 +56,9 @@ jobs:
       - name: Run the test suite
         run: python -m pytest -q
 
+      - name: Run Wycheproof ML-DSA verify vectors against liboqs
+        run: python scripts/run_wycheproof_mldsa.py
+
   foundry:
     name: foundry on-chain verifiers
     runs-on: ubuntu-latest
@@ -102,4 +105,6 @@ jobs:
           python scripts/prepare_onchain_vectors.py
           cd evm
           forge test --match-contract MLDSAVerifyTest -vv
+          forge test --match-contract MLDSAAccountTest -vv
           FOUNDRY_PROFILE=falcon forge test --match-contract FalconVerifyTest -vv
+          FOUNDRY_PROFILE=falcon8 forge test --match-contract Falcon8VerifyTest -vv

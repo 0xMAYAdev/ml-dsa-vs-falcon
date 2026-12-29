@@ -1,5 +1,26 @@
 # Changelog
 
+## Phase 6 — NIST status and Wycheproof
+
+- Recorded FIPS 204 as published and FIPS 206 / FN-DSA as still in
+  standardization, from the NIST PQC page updated 14 December 2026.
+- Ran C2SP Wycheproof ML-DSA verify vectors against liboqs. All mapped
+  cases matched. Wycheproof has no Falcon vectors.
+- Mapped empty-context Wycheproof cases with FIPS lengths onto the
+  vendored on-chain ML-DSA verifiers. 589 cases matched.
+- Added `docs/TECHNICAL_REPORT.md`.
+
+## Phase 5 — Web3 measurements
+
+- Confirmed the pinned ETHDILITHIUM commit already contains the December
+  2026 z-norm and public-key length fixes. The pin was left in place.
+- Vendored experimental `ZKNOX_falcon8` and `ZKNOX_falcon1024`, converted
+  liboqs keys with the published helpers, and measured verification gas.
+- Added a minimal ML-DSA-44 `validateUserOp` account prototype.
+- Reported calldata costs under EIP-2028, the EIP-7623 floor, and the
+  EIP-7976 64 gas/byte floor, with mainnet status labelled.
+- Added a Related work section.
+
 ## Phase 4 — Reports and visualization
 
 - Added CSV export, matplotlib comparison charts, and

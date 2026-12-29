@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "source": "C2SP/wycheproof",
+    "commit": "20b256949ea8f21a11375619b1825027ca0668bd",
+    "files": [
+      "mldsa_44_verify_test.json",
+      "mldsa_65_verify_test.json",
+      "mldsa_87_verify_test.json"
+    ],
+    "falcon_vectors": "Wycheproof has no Falcon verify vectors",
+    "liboqs": "0.17.0",
+    "liboqs_python": "0.17.0"
+  },
+  "results": [
+    {
+      "scheme": "ML-DSA-44",
+      "source": "third_party/wycheproof/mldsa_44_verify_test.json",
+      "tests": 180,
+      "passed": 180,
+      "failed": 0,
+      "disagreements": []
+    },
+    {
+      "scheme": "ML-DSA-65",
+      "source": "third_party/wycheproof/mldsa_65_verify_test.json",
+      "tests": 210,
+      "passed": 210,
+      "failed": 0,
+      "disagreements": []
+    },
+    {
+      "scheme": "ML-DSA-87",
+      "source": "third_party/wycheproof/mldsa_87_verify_test.json",
+      "tests": 241,
+      "passed": 241,
+      "failed": 0,
+      "disagreements": []
+    }
+  ]
+}

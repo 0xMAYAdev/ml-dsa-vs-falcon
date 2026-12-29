@@ -1,6 +1,6 @@
 """Exact EIP-2028 calldata arithmetic."""
 
-from pqsig.calldata import calldata_gas, describe_bytes
+from pqsig.calldata import calldata_gas, describe_bytes, eip7623_floor_gas, eip7976_floor_gas
 from pqsig.stats import percentile_nearest_rank, summarize_timings
 
 
@@ -18,7 +18,11 @@ def test_describe_bytes_reports_counts() -> None:
         "zero_bytes": 2,
         "nonzero_bytes": 1,
         "eip2028_calldata_gas": 24,
+        "eip7623_floor_gas": 60,
+        "eip7976_floor_gas": 192,
     }
+    assert eip7623_floor_gas(b"\x00\x02\x00") == 10 * (2 + 4 * 1)
+    assert eip7976_floor_gas(b"\x00\x02\x00") == 64 * 3
 
 
 def test_nearest_rank_percentiles() -> None:

@@ -49,23 +49,23 @@ those dumps. They are not portable constants.
 
 | Scheme | Public key bytes | Signature bytes median | Signature gas median | Public key + signature gas median |
 | --- | ---: | ---: | ---: | ---: |
-| ML-DSA-44 | 1312 | 2420.0 | 38384.0 | 59328.0 |
-| ML-DSA-65 | 1952 | 3309.0 | 52584.0 | 83696.0 |
-| ML-DSA-87 | 2592 | 4627.0 | 73576.0 | 114916.0 |
-| Falcon-512 | 897 | 654.0 | 10450.0 | 24754.0 |
-| Falcon-1024 | 1793 | 1270.0 | 20310.0 | 48902.0 |
+| ML-DSA-44 | 1312 | 2420.0 | 38426.0 | 59358.0 |
+| ML-DSA-65 | 1952 | 3309.0 | 52596.0 | 83780.0 |
+| ML-DSA-87 | 2592 | 4627.0 | 73600.0 | 114928.0 |
+| Falcon-512 | 897 | 655.5 | 10476.0 | 24780.0 |
+| Falcon-1024 | 1793 | 1271.0 | 20320.0 | 48912.0 |
 
 ## Measured on-chain verification gas
 
 | Scheme | Median gas | Min | Max |
 | --- | ---: | ---: | ---: |
-| ML-DSA-44 | 518255 | 517898 | 518700 |
-| ML-DSA-65 | 670210 | 669974 | 670548 |
-| ML-DSA-87 | 1043991 | 1043387 | 1044330 |
-| Falcon-512 | 3494569 | 3494569 | 3725029 |
+| ML-DSA-44 | 518373 | 518289 | 518799 |
+| ML-DSA-65 | 670381 | 670103 | 670579 |
+| ML-DSA-87 | 1043946 | 1043596 | 1044402 |
+| Falcon-512 | 3719803 | 3494167 | 3722215 |
+| Falcon-512-falcon8 | 336175 | 312569 | 336955 |
+| Falcon-1024 | 646597 | 622471 | 646597 |
 | ECDSA-ecrecover-wrapper | 3859 | 3859 | 3859 |
-
-Falcon-1024 was not measured. The vendored ETHFALCON main-branch verifier ZKNOX_falcon is Falcon-512 only. No Falcon-1024 verifier on that commit was confirmed against liboqs output, so no gas number is reported.
 
 ## Charts
 
