@@ -470,11 +470,10 @@ installs a compiler, CMake, and OpenSSL headers, installs
 fixtures and checks that the vendored verifiers accept those signatures and
 reject tampered ones.
 
-A macOS Python 3.12 job is present but non-blocking
-(`continue-on-error: true`, 15 minute timeout). Earlier runs on this
-repository were cancelled because a hosted macOS runner was not acquired.
-This README does not claim that macOS is verified unless that job actually
-passes.
+The workflow does not run a macOS job. Earlier macOS jobs were cancelled
+because a hosted runner was not acquired, and a cancelled job still marked
+the workflow failed even with `continue-on-error`. This README does not
+claim that macOS is verified.
 
 ## Project layout
 

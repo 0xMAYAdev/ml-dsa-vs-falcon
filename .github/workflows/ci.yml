@@ -56,48 +56,6 @@ jobs:
       - name: Run the test suite
         run: python -m pytest -q
 
-  # Optional. A cancelled or failed macOS job must not fail the workflow.
-  # The README does not claim macOS verification unless this job passes.
-  macos:
-    name: pytest (macos-latest, Python 3.12)
-    runs-on: macos-latest
-    timeout-minutes: 15
-    continue-on-error: true
-    steps:
-      - name: Check out the repository
-        uses: actions/checkout@v4
-
-      - name: Install macOS build dependencies
-        run: brew install cmake ninja openssl@3
-
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Cache the liboqs build installed by liboqs-python
-        uses: actions/cache@v4
-        with:
-          path: ~/_oqs
-          key: liboqs-0.17.0-${{ runner.os }}-3.12
-
-      - name: Install Python dependencies
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r requirements.txt
-
-      - name: Build or import liboqs
-        env:
-          PYOQS_VERSION: "0.17.0"
-        run: |
-          python -c "import oqs; print('liboqs', oqs.oqs_version()); print('liboqs-python', oqs.oqs_python_version())"
-
-      - name: Run the signature demo
-        run: python demo.py
-
-      - name: Run the test suite
-        run: python -m pytest -q
-
   foundry:
     name: foundry on-chain verifiers
     runs-on: ubuntu-latest
