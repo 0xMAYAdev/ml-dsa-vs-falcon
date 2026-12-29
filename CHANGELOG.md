@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 4 — Reports and visualization
+
+- Added CSV export, matplotlib comparison charts, and
+  `results/BENCHMARK_REPORT.md`.
+- Added `generate_report.py` and `scripts/reproduce_all.py`.
+- Charts are committed under `results/charts/` and embedded in the README.
+
 ## Phase 3 — Advanced performance
 
 - Added `pqsig.advanced_perf`, which times signing and verification for

@@ -76,6 +76,8 @@ python memory.py --json-out results/memory.json
 python calldata_cost.py --json-out results/calldata.json
 python -m pqsig.engine --json-out results/engine.json
 python -m pqsig.advanced_perf --json-out results/advanced_perf.json
+python generate_report.py
+python scripts/reproduce_all.py
 pytest -q
 ```
 
@@ -451,6 +453,32 @@ conditions.
 liboqs is a prototyping library. It is the right tool for this comparison and
 the wrong tool to embed in a production wallet without an independent review.
 
+## Reports and charts (Phase 4)
+
+`python generate_report.py` reads the JSON dumps in `results/`, writes CSV
+tables, regenerates the comparison charts, and writes
+[`results/BENCHMARK_REPORT.md`](results/BENCHMARK_REPORT.md).
+
+`python scripts/reproduce_all.py` re-runs the demo, tests, measurements,
+and report generation. Use `--quick` for a shorter smoke run and
+`--skip-foundry` when Foundry is not installed. `--quick` overwrites the
+JSON dumps with lower iteration counts, so re-run the published commands
+afterwards if you need the README tables.
+
+![Signature sizes](results/charts/signature_sizes.png)
+
+![Verification time](results/charts/verify_median_ms.png)
+
+![Key generation time](results/charts/keygen_median_ms.png)
+
+![Verification time by message size](results/charts/message_size_verify.png)
+
+![On-chain verification gas](results/charts/onchain_verify_gas.png)
+
+CSV exports: [`results/benchmark.csv`](results/benchmark.csv),
+[`results/advanced_perf.csv`](results/advanced_perf.csv),
+[`results/calldata.csv`](results/calldata.csv).
+
 ## Advanced performance (Phase 3)
 
 `python -m pqsig.advanced_perf` times signing and verification for three
@@ -603,8 +631,9 @@ third_party/         # pinned copies of published verifiers and licenses
 pqsig/               # scheme metadata, stats, calldata, engine, advanced performance
 tests/               # pytest round-trip, negative, robustness, Phase 1 and Phase 3 cases
 CHANGELOG.md         # phase-by-phase change log
-results/             # JSON dumps from the measurement scripts
-requirements.txt     # liboqs-python==0.17.0, pytest
+generate_report.py   # CSV, charts, and Markdown benchmark report
+results/             # JSON dumps, CSV tables, charts, and the generated report
+requirements.txt     # liboqs-python==0.17.0, pytest, matplotlib
 .github/workflows/   # CI
 ```
 
