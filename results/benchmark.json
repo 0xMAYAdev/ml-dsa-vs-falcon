@@ -4,11 +4,12 @@
     "liboqs": "0.17.0",
     "python": "3.12.3",
     "platform": "Linux-6.12.120+-x86_64-with-glibc2.39",
-    "warmup": 3,
-    "keygen_iters": 40,
-    "sign_iters": 80,
-    "verify_iters": 80,
+    "warmup": 5,
+    "keygen_iters": 100,
+    "sign_iters": 200,
+    "verify_iters": 200,
     "message_bytes": 34,
+    "percentile_method": "nearest-rank",
     "schemes": [
       "ML-DSA-44",
       "ML-DSA-65",
@@ -31,31 +32,46 @@
       "measured_signature_bytes_mean": 2420.0,
       "measured_signature_bytes_median": 2420.0,
       "iterations": {
-        "warmup": 3,
-        "keygen": 40,
-        "sign": 80,
-        "verify": 80
+        "warmup": 5,
+        "keygen": 100,
+        "sign": 200,
+        "verify": 200
       },
       "keygen": {
-        "mean_ms": 0.03646797499641252,
-        "median_ms": 0.03101200002220139,
-        "min_ms": 0.02614699997138814,
-        "max_ms": 0.17470599982516433,
-        "stdev_ms": 0.023222023955525552
+        "mean_ms": 0.17729594997490494,
+        "median_ms": 0.0402809998831799,
+        "p50_ms": 0.04024500003652065,
+        "p95_ms": 0.07842900004106923,
+        "p99_ms": 5.740931000218552,
+        "min_ms": 0.029205999908299418,
+        "max_ms": 5.901314999846363,
+        "stdev_ms": 0.8326481043962314,
+        "throughput_ops_per_sec_from_mean": 5640.286764257973,
+        "throughput_ops_per_sec_from_median": 24825.600230881286
       },
       "sign": {
-        "mean_ms": 0.10146157500514619,
-        "median_ms": 0.08343699994384224,
-        "min_ms": 0.04357100010565773,
-        "max_ms": 0.3144580000480346,
-        "stdev_ms": 0.05606714436739792
+        "mean_ms": 0.132619940004588,
+        "median_ms": 0.106270000060249,
+        "p50_ms": 0.10623900016071275,
+        "p95_ms": 0.30598199964515516,
+        "p99_ms": 0.4283620000933297,
+        "min_ms": 0.0501690001328825,
+        "max_ms": 0.47964099985620123,
+        "stdev_ms": 0.08201755810683224,
+        "throughput_ops_per_sec_from_mean": 7540.344234550287,
+        "throughput_ops_per_sec_from_median": 9409.993407669683
       },
       "verify": {
-        "mean_ms": 0.037076800018098766,
-        "median_ms": 0.038042000028326584,
-        "min_ms": 0.02877800011447107,
-        "max_ms": 0.04241400006321783,
-        "stdev_ms": 0.0032698988733679602
+        "mean_ms": 0.04381453500400312,
+        "median_ms": 0.04184549970887019,
+        "p50_ms": 0.04182199973001843,
+        "p95_ms": 0.046860000111337285,
+        "p99_ms": 0.058693000028142706,
+        "min_ms": 0.028293000013945857,
+        "max_ms": 0.24666599983902415,
+        "stdev_ms": 0.015204616503669412,
+        "throughput_ops_per_sec_from_mean": 22823.476271256444,
+        "throughput_ops_per_sec_from_median": 23897.432387168392
       }
     },
     {
@@ -71,31 +87,46 @@
       "measured_signature_bytes_mean": 3309.0,
       "measured_signature_bytes_median": 3309.0,
       "iterations": {
-        "warmup": 3,
-        "keygen": 40,
-        "sign": 80,
-        "verify": 80
+        "warmup": 5,
+        "keygen": 100,
+        "sign": 200,
+        "verify": 200
       },
       "keygen": {
-        "mean_ms": 0.5597437750054723,
-        "median_ms": 0.055548499972246645,
-        "min_ms": 0.05009200003769365,
-        "max_ms": 20.220624999865322,
-        "stdev_ms": 3.1883689100569415
+        "mean_ms": 0.0868498399904638,
+        "median_ms": 0.06806399983361189,
+        "p50_ms": 0.06804499980717083,
+        "p95_ms": 0.11573600022529718,
+        "p99_ms": 0.5442060000859783,
+        "min_ms": 0.05841999973199563,
+        "max_ms": 1.0226859999420412,
+        "stdev_ms": 0.10720909161183073,
+        "throughput_ops_per_sec_from_mean": 11514.125991594237,
+        "throughput_ops_per_sec_from_median": 14692.054572822391
       },
       "sign": {
-        "mean_ms": 0.2621282749942111,
-        "median_ms": 0.13428149998162553,
-        "min_ms": 0.07144999995034595,
-        "max_ms": 8.001101999980165,
-        "stdev_ms": 0.8824695323909767
+        "mean_ms": 0.19279155500498746,
+        "median_ms": 0.15600649976477143,
+        "p50_ms": 0.15345399970101425,
+        "p95_ms": 0.4273010003998934,
+        "p99_ms": 0.607447000220418,
+        "min_ms": 0.07316499977605417,
+        "max_ms": 0.7410859998344677,
+        "stdev_ms": 0.11401866952827483,
+        "throughput_ops_per_sec_from_mean": 5186.949189626746,
+        "throughput_ops_per_sec_from_median": 6409.989337032833
       },
       "verify": {
-        "mean_ms": 0.060765474967183764,
-        "median_ms": 0.058469999885346624,
-        "min_ms": 0.04006399990430509,
-        "max_ms": 0.26502300011088664,
-        "stdev_ms": 0.025015484060749594
+        "mean_ms": 0.09730250500297188,
+        "median_ms": 0.06596350021936814,
+        "p50_ms": 0.0659230004202982,
+        "p95_ms": 0.1468750001549779,
+        "p99_ms": 1.1534740001479804,
+        "min_ms": 0.039025999740260886,
+        "max_ms": 1.6205359997911728,
+        "stdev_ms": 0.16859401256426318,
+        "throughput_ops_per_sec_from_mean": 10277.227703124983,
+        "throughput_ops_per_sec_from_median": 15159.898984656684
       }
     },
     {
@@ -111,31 +142,46 @@
       "measured_signature_bytes_mean": 4627.0,
       "measured_signature_bytes_median": 4627.0,
       "iterations": {
-        "warmup": 3,
-        "keygen": 40,
-        "sign": 80,
-        "verify": 80
+        "warmup": 5,
+        "keygen": 100,
+        "sign": 200,
+        "verify": 200
       },
       "keygen": {
-        "mean_ms": 0.13630157499733286,
-        "median_ms": 0.08754400005273055,
-        "min_ms": 0.08089200014183007,
-        "max_ms": 1.9952229999944393,
-        "stdev_ms": 0.3015231797085868
+        "mean_ms": 0.15420426000218868,
+        "median_ms": 0.09784500002751884,
+        "p50_ms": 0.09781400012798258,
+        "p95_ms": 0.12626000034288154,
+        "p99_ms": 2.757161999852542,
+        "min_ms": 0.057899999774235766,
+        "max_ms": 3.4170579997407913,
+        "stdev_ms": 0.426822304850132,
+        "throughput_ops_per_sec_from_mean": 6484.905151036726,
+        "throughput_ops_per_sec_from_median": 10220.246305061584
       },
       "sign": {
-        "mean_ms": 0.3656431750016509,
-        "median_ms": 0.1723035001077733,
-        "min_ms": 0.10554599998613412,
-        "max_ms": 10.322139999971114,
-        "stdev_ms": 1.1972764138473329
+        "mean_ms": 0.17595580498436902,
+        "median_ms": 0.14861049999126408,
+        "p50_ms": 0.14783799997530878,
+        "p95_ms": 0.3840599997602112,
+        "p99_ms": 0.5550920000132464,
+        "min_ms": 0.06574300005013356,
+        "max_ms": 0.867712999934156,
+        "stdev_ms": 0.10946213631077677,
+        "throughput_ops_per_sec_from_mean": 5683.245290422982,
+        "throughput_ops_per_sec_from_median": 6728.999633665077
       },
       "verify": {
-        "mean_ms": 0.0980810249757269,
-        "median_ms": 0.09780700008832355,
-        "min_ms": 0.06426200002351834,
-        "max_ms": 0.29353299987633363,
-        "stdev_ms": 0.02851084190537362
+        "mean_ms": 0.09092904500903387,
+        "median_ms": 0.09303349997935584,
+        "p50_ms": 0.09293199991589063,
+        "p95_ms": 0.10032099999079946,
+        "p99_ms": 0.11828900005639298,
+        "min_ms": 0.05886899998586159,
+        "max_ms": 0.12022500004604808,
+        "stdev_ms": 0.00981380782840675,
+        "throughput_ops_per_sec_from_mean": 10997.58608374969,
+        "throughput_ops_per_sec_from_median": 10748.816288991604
       }
     },
     {
@@ -146,36 +192,51 @@
       "library_max_signature_bytes": 752,
       "measured_public_key_bytes": 897,
       "measured_secret_key_bytes": 1281,
-      "measured_signature_bytes_min": 650,
+      "measured_signature_bytes_min": 649,
       "measured_signature_bytes_max": 660,
-      "measured_signature_bytes_mean": 655.1375,
+      "measured_signature_bytes_mean": 655.055,
       "measured_signature_bytes_median": 655.0,
       "iterations": {
-        "warmup": 3,
-        "keygen": 40,
-        "sign": 80,
-        "verify": 80
+        "warmup": 5,
+        "keygen": 100,
+        "sign": 200,
+        "verify": 200
       },
       "keygen": {
-        "mean_ms": 14.740783325004259,
-        "median_ms": 10.529176999966694,
-        "min_ms": 6.4158210000186955,
-        "max_ms": 69.65179999997417,
-        "stdev_ms": 11.714356389475254
+        "mean_ms": 11.322772299990902,
+        "median_ms": 10.154342500072744,
+        "p50_ms": 10.128891000022122,
+        "p95_ms": 18.509821999941778,
+        "p99_ms": 20.583974000146554,
+        "min_ms": 5.776295000032405,
+        "max_ms": 25.87714599985702,
+        "stdev_ms": 3.5432626022728124,
+        "throughput_ops_per_sec_from_mean": 88.31759338663055,
+        "throughput_ops_per_sec_from_median": 98.48003452639462
       },
       "sign": {
-        "mean_ms": 0.352981387482032,
-        "median_ms": 0.3395889999637802,
-        "min_ms": 0.28694399998130393,
-        "max_ms": 0.47508399984508287,
-        "stdev_ms": 0.037560491630343994
+        "mean_ms": 0.3757008400111772,
+        "median_ms": 0.37312050017135334,
+        "p50_ms": 0.37306600006559165,
+        "p95_ms": 0.40228599982583546,
+        "p99_ms": 0.4396399999677669,
+        "min_ms": 0.30108300006759237,
+        "max_ms": 0.4751090000354452,
+        "stdev_ms": 0.01782752692579711,
+        "throughput_ops_per_sec_from_mean": 2661.6922122672117,
+        "throughput_ops_per_sec_from_median": 2680.099323250146
       },
       "verify": {
-        "mean_ms": 0.0846039500089546,
-        "median_ms": 0.08072950004134327,
-        "min_ms": 0.055444000054194476,
-        "max_ms": 0.1288559999466088,
-        "stdev_ms": 0.014912514730971072
+        "mean_ms": 0.09232660498810219,
+        "median_ms": 0.093160500000522,
+        "p50_ms": 0.09315799979958683,
+        "p95_ms": 0.09883500024443492,
+        "p99_ms": 0.10681999992812052,
+        "min_ms": 0.04989599983673543,
+        "max_ms": 0.11439499985499424,
+        "stdev_ms": 0.006774515029935915,
+        "throughput_ops_per_sec_from_mean": 10831.114174823893,
+        "throughput_ops_per_sec_from_median": 10734.163084079591
       }
     },
     {
@@ -186,36 +247,51 @@
       "library_max_signature_bytes": 1462,
       "measured_public_key_bytes": 1793,
       "measured_secret_key_bytes": 2305,
-      "measured_signature_bytes_min": 1263,
-      "measured_signature_bytes_max": 1280,
-      "measured_signature_bytes_mean": 1270.675,
-      "measured_signature_bytes_median": 1270.5,
+      "measured_signature_bytes_min": 1260,
+      "measured_signature_bytes_max": 1282,
+      "measured_signature_bytes_mean": 1270.5,
+      "measured_signature_bytes_median": 1271.0,
       "iterations": {
-        "warmup": 3,
-        "keygen": 40,
-        "sign": 80,
-        "verify": 80
+        "warmup": 5,
+        "keygen": 100,
+        "sign": 200,
+        "verify": 200
       },
       "keygen": {
-        "mean_ms": 34.257896400026766,
-        "median_ms": 30.746777499985,
-        "min_ms": 23.167345000047135,
-        "max_ms": 55.152938999981416,
-        "stdev_ms": 8.723827934542252
+        "mean_ms": 32.51201573002163,
+        "median_ms": 30.04730400016342,
+        "p50_ms": 30.01703500012809,
+        "p95_ms": 50.42846200012718,
+        "p99_ms": 57.34302900009425,
+        "min_ms": 22.228250999887678,
+        "max_ms": 65.68273099992439,
+        "stdev_ms": 8.047153064967754,
+        "throughput_ops_per_sec_from_mean": 30.757859134418386,
+        "throughput_ops_per_sec_from_median": 33.280856079286224
       },
       "sign": {
-        "mean_ms": 0.8035097874852681,
-        "median_ms": 0.7855820000486347,
-        "min_ms": 0.6890249999287335,
-        "max_ms": 1.375956999936534,
-        "stdev_ms": 0.10230010925804732
+        "mean_ms": 0.7473218250061109,
+        "median_ms": 0.7428395001625177,
+        "p50_ms": 0.7427230002576835,
+        "p95_ms": 0.8052889997998136,
+        "p99_ms": 0.8429909998994844,
+        "min_ms": 0.6056339998394833,
+        "max_ms": 0.8718330000192509,
+        "stdev_ms": 0.03173981745857367,
+        "throughput_ops_per_sec_from_mean": 1338.1115960206607,
+        "throughput_ops_per_sec_from_median": 1346.185817772508
       },
       "verify": {
-        "mean_ms": 0.16929793750364297,
-        "median_ms": 0.18324249992929253,
-        "min_ms": 0.109098999928392,
-        "max_ms": 0.2271000000746426,
-        "stdev_ms": 0.02907291428096079
+        "mean_ms": 0.17927025499830052,
+        "median_ms": 0.1794209997569851,
+        "p50_ms": 0.17938999963007518,
+        "p95_ms": 0.19513100005497108,
+        "p99_ms": 0.2040929998656793,
+        "min_ms": 0.1219890000356827,
+        "max_ms": 0.23576600005981163,
+        "stdev_ms": 0.011431433902024987,
+        "throughput_ops_per_sec_from_mean": 5578.170232476547,
+        "throughput_ops_per_sec_from_median": 5573.483601999986
       }
     }
   ]

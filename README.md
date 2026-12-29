@@ -1,5 +1,7 @@
 # ML-DSA vs Falcon
 
+[![CI](https://github.com/0xMAYAdev/ml-dsa-vs-falcon/actions/workflows/ci.yml/badge.svg)](https://github.com/0xMAYAdev/ml-dsa-vs-falcon/actions/workflows/ci.yml)
+
 A small, runnable comparison of two lattice-based post-quantum signature
 schemes:
 
@@ -10,8 +12,8 @@ The code does **not** implement either scheme. Key generation, signing, and
 verification all go through **liboqs 0.17.0** via **liboqs-python 0.17.0**.
 
 This repository is aimed at Web3 / Ethereum developers who need the practical
-trade-offs: sizes, speed, implementation complexity, and what those numbers
-mean if a signature has to be checked onchain.
+trade-offs: sizes, speed, memory, calldata cost, implementation complexity,
+and what those numbers mean if a signature has to be checked onchain.
 
 ## Why this matters
 
@@ -69,50 +71,41 @@ is not already installed, the first `import oqs` downloads and builds
 
 ```bash
 python demo.py
-python benchmark.py
+python benchmark.py --json-out results/benchmark.json
+python memory.py --json-out results/memory.json
+python calldata_cost.py --json-out results/calldata.json
 pytest -q
 ```
 
 `demo.py` exits 0 only if every scheme verifies a real signature and rejects
 both a tampered message and a tampered signature.
 
-`benchmark.py` defaults to 3 warmup rounds, 40 key generations, 80 signatures,
-and 80 verifications per parameter set. Override with `--keygen-iters`,
-`--sign-iters`, `--verify-iters`, and `--warmup`. Write the full measurement
-dump with `--json-out results.json`.
+`benchmark.py` defaults to 5 warmup rounds, 100 key generations, 200
+signatures, and 200 verifications per parameter set. Override with
+`--keygen-iters`, `--sign-iters`, `--verify-iters`, and `--warmup`.
 
-## Comparison table
+## Data sizes
 
-The numbers below come from running the included `benchmark.py` in this
-environment. They are **not** copied from a datasheet. Re-run the script on
-your machine before treating the timings as portable.
+The size numbers below come from running the included `benchmark.py` in this
+environment. They are **not** copied from a datasheet.
 
 Measured with `python benchmark.py --json-out results/benchmark.json` on
 Linux x86_64, Python 3.12.3, liboqs-python 0.17.0, liboqs 0.17.0.
-Iterations: 3 warmup, 40 keygen, 80 sign, 80 verify. Message length: 34 bytes.
-The raw dump is in [`results/benchmark.json`](results/benchmark.json).
+Iterations: 5 warmup, 100 keygen, 200 sign, 200 verify. Message length: 34
+bytes. The raw dump is in [`results/benchmark.json`](results/benchmark.json).
 
-| Scheme | NIST level | Public key | Secret key | Signature (observed) | Library max sig |
-| --- | ---: | ---: | ---: | --- | ---: |
-| ML-DSA-44 | 2 | 1312 | 2560 | 2420 (fixed) | 2420 |
-| ML-DSA-65 | 3 | 1952 | 4032 | 3309 (fixed) | 3309 |
-| ML-DSA-87 | 5 | 2592 | 4896 | 4627 (fixed) | 4627 |
-| Falcon-512 | 1 | 897 | 1281 | 650–660 (mean 655.1, median 655.0) | 752 |
-| Falcon-1024 | 5 | 1793 | 2305 | 1263–1280 (mean 1270.7, median 1270.5) | 1462 |
+| Scheme | NIST level | Public key | Secret key | Signature min | Signature max | Signature mean | Signature median | Library max sig |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ML-DSA-44 | 2 | 1312 | 2560 | 2420 | 2420 | 2420.0 | 2420.0 | 2420 |
+| ML-DSA-65 | 3 | 1952 | 4032 | 3309 | 3309 | 3309.0 | 3309.0 | 3309 |
+| ML-DSA-87 | 5 | 2592 | 4896 | 4627 | 4627 | 4627.0 | 4627.0 | 4627 |
+| Falcon-512 | 1 | 897 | 1281 | 649 | 660 | 655.1 | 655.0 | 752 |
+| Falcon-1024 | 5 | 1793 | 2305 | 1260 | 1282 | 1270.5 | 1271.0 | 1462 |
 
-| Scheme | Keygen mean | Keygen median | Sign mean | Sign median | Verify mean | Verify median |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| ML-DSA-44 | 0.036 | 0.031 | 0.101 | 0.083 | 0.037 | 0.038 |
-| ML-DSA-65 | 0.560 | 0.056 | 0.262 | 0.134 | 0.061 | 0.058 |
-| ML-DSA-87 | 0.136 | 0.088 | 0.366 | 0.172 | 0.098 | 0.098 |
-| Falcon-512 | 14.741 | 10.529 | 0.353 | 0.340 | 0.085 | 0.081 |
-| Falcon-1024 | 34.258 | 30.747 | 0.804 | 0.786 | 0.169 | 0.183 |
-
-Sizes are bytes. Timings are milliseconds. Falcon signatures are
-variable-length, so the table reports the observed min/max as well as the
-library maximum. Shared-VM noise can inflate the mean, so both mean and
-median are shown. In this run, one ML-DSA-65 key generation took 20.221 ms
-against a 0.056 ms median, which is why that mean sits well above the median.
+All sizes are bytes. ML-DSA encodings are fixed-length. Falcon signatures
+from liboqs’s unpadded `Falcon-512` / `Falcon-1024` identifiers are
+variable-length, so min, max, mean, and median are all reported, together
+with the library’s maximum buffer length.
 
 FIPS 204 fixes ML-DSA sizes at:
 
@@ -124,13 +117,94 @@ FIPS 204 fixes ML-DSA sizes at:
 
 The Falcon submission reports public keys of 897 bytes (Falcon-512) and 1793
 bytes (Falcon-1024), and padded signature lengths of 666 and 1280 bytes.
-liboqs’s unpadded `Falcon-512` / `Falcon-1024` identifiers expose a larger
-**maximum** signature length; the benchmark records the actual encoded length
-returned by the library.
+liboqs’s unpadded identifiers expose a larger maximum signature length; the
+benchmark records the actual encoded length returned by the library.
 
 NIST security categories are **not** the same across the smallest parameter
 sets: liboqs lists Falcon-512 as category 1 and ML-DSA-44 as category 2. A
 closer category-5 comparison is Falcon-1024 versus ML-DSA-87.
+
+## Performance
+
+Timings below are from the same `benchmark.py` run as the size table.
+Percentiles use the nearest-rank method. Throughput is `1000 / time_ms`,
+computed separately from the mean and from the median. Shared-VM noise can
+inflate the mean and the upper percentiles, so median and p50 are the more
+stable figures.
+
+| Scheme | Op | Mean ms | Median ms | p50 ms | p95 ms | p99 ms | ops/s from mean | ops/s from median |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ML-DSA-44 | keygen | 0.177 | 0.040 | 0.040 | 0.078 | 5.741 | 5640.3 | 24825.6 |
+| ML-DSA-44 | sign | 0.133 | 0.106 | 0.106 | 0.306 | 0.428 | 7540.3 | 9410.0 |
+| ML-DSA-44 | verify | 0.044 | 0.042 | 0.042 | 0.047 | 0.059 | 22823.5 | 23897.4 |
+| ML-DSA-65 | keygen | 0.087 | 0.068 | 0.068 | 0.116 | 0.544 | 11514.1 | 14692.1 |
+| ML-DSA-65 | sign | 0.193 | 0.156 | 0.153 | 0.427 | 0.607 | 5186.9 | 6410.0 |
+| ML-DSA-65 | verify | 0.097 | 0.066 | 0.066 | 0.147 | 1.153 | 10277.2 | 15159.9 |
+| ML-DSA-87 | keygen | 0.154 | 0.098 | 0.098 | 0.126 | 2.757 | 6484.9 | 10220.2 |
+| ML-DSA-87 | sign | 0.176 | 0.149 | 0.148 | 0.384 | 0.555 | 5683.2 | 6729.0 |
+| ML-DSA-87 | verify | 0.091 | 0.093 | 0.093 | 0.100 | 0.118 | 10997.6 | 10748.8 |
+| Falcon-512 | keygen | 11.323 | 10.154 | 10.129 | 18.510 | 20.584 | 88.3 | 98.5 |
+| Falcon-512 | sign | 0.376 | 0.373 | 0.373 | 0.402 | 0.440 | 2661.7 | 2680.1 |
+| Falcon-512 | verify | 0.092 | 0.093 | 0.093 | 0.099 | 0.107 | 10831.1 | 10734.2 |
+| Falcon-1024 | keygen | 32.512 | 30.047 | 30.017 | 50.428 | 57.343 | 30.8 | 33.3 |
+| Falcon-1024 | sign | 0.747 | 0.743 | 0.743 | 0.805 | 0.843 | 1338.1 | 1346.2 |
+| Falcon-1024 | verify | 0.179 | 0.179 | 0.179 | 0.195 | 0.204 | 5578.2 | 5573.5 |
+
+In this run, ML-DSA-44 key generation had a 0.040 ms median and a 5.741 ms
+p99, which pulled the mean to 0.177 ms. That is measurement noise on a shared
+VM, not a property of the algorithm. Re-run the script on the machine you
+care about before treating any timing as portable.
+
+Falcon key generation is much slower than ML-DSA key generation in this
+library. Signing and verification are closer, and verification is the
+operation an onchain checker would repeat.
+
+## Memory usage
+
+`memory.py` measures each scheme and operation in a fresh subprocess. After
+importing liboqs and doing one warmup keygen/sign/verify, it records a
+baseline, repeats the chosen operation 20 times, and reports:
+
+- **tracemalloc peak**: peak Python-heap allocations during the measured
+  loop. This **does not** see allocations made inside native liboqs C code.
+- **VmRSS / VmHWM**: process resident set and high-water mark from
+  `/proc/self/status` on Linux. These **do** include native allocations, but
+  they are process-wide and noisy. A zero delta means RSS did not grow at
+  1 KiB resolution after warmup; it does **not** mean the operation uses no
+  memory.
+- **ru_maxrss**: process peak RSS from `resource.getrusage`. Same caveats as
+  VmHWM.
+
+The table reports medians across 5 subprocess trials.
+
+Measured with `python memory.py --json-out results/memory.json` on the same
+host and library versions as the benchmark. Raw dump:
+[`results/memory.json`](results/memory.json).
+
+| Scheme | Op | tracemalloc peak (bytes) | VmRSS after (KiB) | VmHWM after (KiB) | VmRSS delta (KiB) | VmHWM delta (KiB) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| ML-DSA-44 | keygen | 11282 | 25332 | 25332 | 0 | 0 |
+| ML-DSA-44 | sign | 14185 | 25380 | 25380 | 0 | 0 |
+| ML-DSA-44 | verify | 14300 | 25336 | 25336 | 0 | 0 |
+| ML-DSA-65 | keygen | 15506 | 25372 | 25372 | 0 | 0 |
+| ML-DSA-65 | sign | 16852 | 25432 | 25432 | 0 | 0 |
+| ML-DSA-65 | verify | 15829 | 25436 | 25436 | 0 | 0 |
+| ML-DSA-87 | keygen | 18514 | 25396 | 25396 | 0 | 0 |
+| ML-DSA-87 | sign | 20806 | 25376 | 25376 | 0 | 0 |
+| ML-DSA-87 | verify | 17787 | 25400 | 25400 | 0 | 0 |
+| Falcon-512 | keygen | 7893 | 25512 | 25512 | 0 | 0 |
+| Falcon-512 | sign | 8992 | 25504 | 25504 | 0 | 0 |
+| Falcon-512 | verify | 12119 | 25508 | 25508 | 0 | 0 |
+| Falcon-1024 | keygen | 11734 | 25556 | 25556 | 0 | 0 |
+| Falcon-1024 | sign | 10937 | 25544 | 25544 | 0 | 0 |
+| Falcon-1024 | verify | 13630 | 25544 | 25544 | 0 | 0 |
+
+In this run, repeating keygen, sign, or verify after warmup did not raise
+process RSS or the high-water mark. The ~25 MiB RSS figures are the whole
+Python + liboqs process, not the working set of one signature. The
+tracemalloc peaks are only the Python objects created around the liboqs
+call. Neither column is a substitute for a native allocator profile of
+liboqs itself.
 
 ## How ML-DSA and Falcon differ
 
@@ -190,34 +264,120 @@ A contract wallet can verify any scheme it implements, which is why
 post-quantum experiments show up as ERC-4337 / smart-account verifiers rather
 than as a new EOA signature type.
 
-What the verifier pays for:
+### Calldata cost (measured here)
 
-1. **Calldata.** The signature and usually the public key travel with the
-   transaction or UserOperation. Falcon’s shorter signatures are attractive
-   here. ML-DSA-44 already costs 2420 signature bytes plus a 1312-byte public
-   key if the key is not stored separately.
-2. **Compute.** Lattice verification is far more expensive than `ecrecover`.
-   Published gas numbers vary by implementation, hash function, and whether
-   the public key is expanded onchain; treat any single gas figure as
-   implementation-specific until you measure the contract you actually deploy.
-3. **Canonical encoding.** FIPS 204 requires verifiers to reject ML-DSA public
+`calldata_cost.py` generates a real keypair and signatures, counts zero and
+non-zero bytes, and prices them with the post-Istanbul
+[EIP-2028](https://eips.ethereum.org/EIPS/eip-2028) rule:
+
+- 4 gas per `0x00` byte
+- 16 gas per non-zero byte
+
+That cost is exact for the bytes that were generated. It is **not** a full
+transaction cost. It excludes the 21,000 gas base cost, ABI encoding of
+`bytes` arguments (offset and length words), and any later calldata floor.
+
+Measured with `python calldata_cost.py --json-out results/calldata.json`,
+40 signatures per scheme. Public-key gas is for the one generated public key
+in that run; signature gas varies with the zero-byte count, and for Falcon
+also with signature length. Raw dump:
+[`results/calldata.json`](results/calldata.json).
+
+| Scheme | Public key bytes | Public key zero / nonzero | Public key gas | Signature gas min | Signature gas median | Signature gas max | Public key + signature gas median |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| ML-DSA-44 | 1312 | 4 / 1308 | 20944 | 38108 | 38396 | 38624 | 59340 |
+| ML-DSA-65 | 1952 | 6 / 1946 | 31160 | 52416 | 52584 | 52824 | 83744 |
+| ML-DSA-87 | 2592 | 11 / 2581 | 41340 | 73408 | 73600 | 73732 | 114940 |
+| Falcon-512 | 897 | 5 / 892 | 14292 | 10416 | 10468 | 10560 | 24760 |
+| Falcon-1024 | 1793 | 4 / 1789 | 28640 | 20196 | 20314 | 20404 | 48954 |
+
+If the public key is already stored by the account, only the signature
+calldata is paid on each verification. If the key travels with the
+transaction, add the public-key column.
+
+Two later Ethereum rules can change the bill for some transactions:
+
+- [EIP-7623](https://eips.ethereum.org/EIPS/eip-7623) adds a calldata floor.
+  A transaction that spends little on EVM execution can pay 10 gas per zero
+  byte and 40 gas per non-zero byte instead of 4 / 16. A verifier that burns
+  hundreds of thousands of execution gas usually stays on the 4 / 16 rate.
+- [EIP-7976](https://eips.ethereum.org/EIPS/eip-7976) proposes raising that
+  floor to 64 gas per calldata byte. As of the EIP page fetched for this
+  README, that proposal was still in Last Call, not a claim about current
+  mainnet pricing.
+
+### Full verification gas (not measured here)
+
+This repository does **not** deploy a Solidity verifier and does **not**
+measure EVM execution gas. Full onchain verification cost is
+implementation-specific: it depends on the Solidity or Yul code, the hash
+function (SHAKE versus Keccak), whether the public key is expanded onchain
+or supplied already expanded, the compiler and optimizer, and the EVM
+version.
+
+Published figures from the implementers, **not re-measured here**:
+
+| Scheme | Implementation | Published gas | Conditions stated by the source |
+| --- | --- | --- | --- |
+| ML-DSA-44 | [Fireblocks `evm-ml-dsa-verifier`](https://github.com/fireblocks-labs/evm-ml-dsa-verifier) | 1,226,311 | `verify()` only; 2,420-byte FIPS 204 signature; expanded key stored as contract code; SHAKE-256 via a Keccak helper; excludes 21,000 base cost and calldata. Research code, not audited. |
+| ML-DSA-44 / 65 / 87 | [ZKNox `ETHDILITHIUM` `mldsa-verity`](https://github.com/ZKNoxHQ/ETHDILITHIUM) | 465,544 / 567,401 / 789,859 direct; 475,850 / 583,264 / 818,235 via ERC-1967 proxy | Mean cold execution gas over 100 signed 32-byte digests; `verify(bytes,bytes32,bytes)`; Solidity 0.8.30, via IR, Osaka, 1M optimizer runs; expanded public keys in calldata. Experimental, not audited. |
+| Falcon-512 | [ZKNox `ETHFALCON` `main`](https://github.com/ZKNoxHQ/ETHFALCON) | 3.8M NIST `ZKNOX_falcon.verify`; 1.4M EVM-friendly `ZKNOX_ethfalcon.verify` | `make bench` figures on compacted polynomials. README says decompressed / KAT inputs add 900K. Experimental, not audited. ETHFALCON replaces SHAKE with Keccak in the EVM-friendly variant, so those signatures are not interchangeable with NIST Falcon. |
+
+Older public reports of about 24M gas for a first Falcon Solidity verifier
+and about 3.6M after Yul NTT work appear in
+[ZKNoxHQ/NTT](https://github.com/ZKNoxHQ/NTT). Those are historical
+implementation measurements, not a current lower bound.
+
+No ML-DSA or Falcon verification precompile is live on Ethereum. Draft
+precompile prices, where they exist, are proposals, not deployed gas costs.
+
+Until you measure the contract you actually deploy, treat every verification
+gas number above as belonging to that cited implementation and those cited
+conditions.
+
+### Other onchain constraints
+
+1. **Canonical encoding.** FIPS 204 requires verifiers to reject ML-DSA public
    keys or signatures of the wrong length. A chain that accepts truncated or
    padded encodings is not implementing the standard.
-4. **Hybrid authorization.** BrainBlox and Mythos both keep a classical key
+2. **Hybrid authorization.** BrainBlox and Mythos both keep a classical key
    **and** require a post-quantum signature. That is a migration pattern, not
    a proof that the classical key is still safe after a quantum break.
 
 liboqs is a prototyping library. It is the right tool for this comparison and
 the wrong tool to embed in a production wallet without an independent review.
 
+## Tests, robustness, and CI
+
+`pytest` covers:
+
+- round-trip sign/verify for every parameter set
+- tampered messages and signatures
+- wrong public keys, truncated signatures, empty messages
+- wrong-length public keys, which liboqs-python rejects with `ValueError`
+- malformed inputs: empty signatures, random signatures, random public keys,
+  trailing signature bytes, oversized public keys
+- large messages (256 KiB)
+- cross-parameter-set mismatches, which must fail cleanly rather than crash
+
+GitHub Actions workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
+installs a compiler, CMake, and OpenSSL headers, installs
+`liboqs-python==0.17.0`, imports liboqs (building it on first use), runs
+`demo.py`, and runs `pytest`. The matrix is Ubuntu with Python 3.10, 3.11,
+3.12, and 3.13, plus macOS with Python 3.12.
+
 ## Project layout
 
 ```
-demo.py           # keygen / sign / verify / tamper demo
-benchmark.py      # sizes + mean/median timings
-pqsig/schemes.py  # scheme list and liboqs metadata helpers
-tests/            # pytest round-trip and negative cases
-requirements.txt  # liboqs-python==0.17.0, pytest
+demo.py              # keygen / sign / verify / tamper demo
+benchmark.py         # sizes, timings, percentiles, throughput
+memory.py            # tracemalloc + process RSS measurements
+calldata_cost.py     # EIP-2028 calldata gas from real byte arrays
+pqsig/               # scheme metadata, stats, calldata helpers
+tests/               # pytest round-trip, negative, and robustness cases
+results/             # JSON dumps from the measurement scripts
+requirements.txt     # liboqs-python==0.17.0, pytest
+.github/workflows/   # CI
 ```
 
 ## License

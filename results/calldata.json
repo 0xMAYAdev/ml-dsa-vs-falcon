@@ -1,0 +1,275 @@
+{
+  "meta": {
+    "liboqs_python": "0.17.0",
+    "liboqs": "0.17.0",
+    "python": "3.12.3",
+    "platform": "Linux-6.12.120+-x86_64-with-glibc2.39",
+    "samples": 40,
+    "message_bytes": 33,
+    "zero_byte_gas": 4,
+    "nonzero_byte_gas": 16,
+    "eip": "EIP-2028"
+  },
+  "results": [
+    {
+      "scheme": "ML-DSA-44",
+      "samples": 40,
+      "public_key": {
+        "length_bytes": 1312,
+        "zero_bytes": 4,
+        "nonzero_bytes": 1308,
+        "eip2028_calldata_gas": 20944
+      },
+      "signature_length_bytes": {
+        "min": 2420,
+        "max": 2420,
+        "mean": 2420.0,
+        "median": 2420.0
+      },
+      "signature_zero_bytes": {
+        "min": 8,
+        "max": 51,
+        "mean": 27.6,
+        "median": 27.0
+      },
+      "signature_nonzero_bytes": {
+        "min": 2369,
+        "max": 2412,
+        "mean": 2392.4,
+        "median": 2393.0
+      },
+      "signature_eip2028_calldata_gas": {
+        "min": 38108,
+        "max": 38624,
+        "mean": 38388.8,
+        "median": 38396.0
+      },
+      "public_key_plus_signature_eip2028_calldata_gas": {
+        "min": 59052,
+        "max": 59568,
+        "mean": 59332.8,
+        "median": 59340.0
+      },
+      "example_signature": {
+        "length_bytes": 2420,
+        "zero_bytes": 12,
+        "nonzero_bytes": 2408,
+        "eip2028_calldata_gas": 38576
+      },
+      "example_public_key_plus_signature": {
+        "length_bytes": 3732,
+        "zero_bytes": 16,
+        "nonzero_bytes": 3716,
+        "eip2028_calldata_gas": 59520
+      }
+    },
+    {
+      "scheme": "ML-DSA-65",
+      "samples": 40,
+      "public_key": {
+        "length_bytes": 1952,
+        "zero_bytes": 6,
+        "nonzero_bytes": 1946,
+        "eip2028_calldata_gas": 31160
+      },
+      "signature_length_bytes": {
+        "min": 3309,
+        "max": 3309,
+        "mean": 3309.0,
+        "median": 3309.0
+      },
+      "signature_zero_bytes": {
+        "min": 10,
+        "max": 44,
+        "mean": 29.5,
+        "median": 30.0
+      },
+      "signature_nonzero_bytes": {
+        "min": 3265,
+        "max": 3299,
+        "mean": 3279.5,
+        "median": 3279.0
+      },
+      "signature_eip2028_calldata_gas": {
+        "min": 52416,
+        "max": 52824,
+        "mean": 52590.0,
+        "median": 52584.0
+      },
+      "public_key_plus_signature_eip2028_calldata_gas": {
+        "min": 83576,
+        "max": 83984,
+        "mean": 83750.0,
+        "median": 83744.0
+      },
+      "example_signature": {
+        "length_bytes": 3309,
+        "zero_bytes": 35,
+        "nonzero_bytes": 3274,
+        "eip2028_calldata_gas": 52524
+      },
+      "example_public_key_plus_signature": {
+        "length_bytes": 5261,
+        "zero_bytes": 41,
+        "nonzero_bytes": 5220,
+        "eip2028_calldata_gas": 83684
+      }
+    },
+    {
+      "scheme": "ML-DSA-87",
+      "samples": 40,
+      "public_key": {
+        "length_bytes": 2592,
+        "zero_bytes": 11,
+        "nonzero_bytes": 2581,
+        "eip2028_calldata_gas": 41340
+      },
+      "signature_length_bytes": {
+        "min": 4627,
+        "max": 4627,
+        "mean": 4627.0,
+        "median": 4627.0
+      },
+      "signature_zero_bytes": {
+        "min": 25,
+        "max": 52,
+        "mean": 37.85,
+        "median": 36.0
+      },
+      "signature_nonzero_bytes": {
+        "min": 4575,
+        "max": 4602,
+        "mean": 4589.15,
+        "median": 4591.0
+      },
+      "signature_eip2028_calldata_gas": {
+        "min": 73408,
+        "max": 73732,
+        "mean": 73577.8,
+        "median": 73600.0
+      },
+      "public_key_plus_signature_eip2028_calldata_gas": {
+        "min": 114748,
+        "max": 115072,
+        "mean": 114917.8,
+        "median": 114940.0
+      },
+      "example_signature": {
+        "length_bytes": 4627,
+        "zero_bytes": 49,
+        "nonzero_bytes": 4578,
+        "eip2028_calldata_gas": 73444
+      },
+      "example_public_key_plus_signature": {
+        "length_bytes": 7219,
+        "zero_bytes": 60,
+        "nonzero_bytes": 7159,
+        "eip2028_calldata_gas": 114784
+      }
+    },
+    {
+      "scheme": "Falcon-512",
+      "samples": 40,
+      "public_key": {
+        "length_bytes": 897,
+        "zero_bytes": 5,
+        "nonzero_bytes": 892,
+        "eip2028_calldata_gas": 14292
+      },
+      "signature_length_bytes": {
+        "min": 652,
+        "max": 660,
+        "mean": 655.2,
+        "median": 655.0
+      },
+      "signature_zero_bytes": {
+        "min": 0,
+        "max": 5,
+        "mean": 1.175,
+        "median": 1.0
+      },
+      "signature_nonzero_bytes": {
+        "min": 650,
+        "max": 660,
+        "mean": 654.025,
+        "median": 654.0
+      },
+      "signature_eip2028_calldata_gas": {
+        "min": 10416,
+        "max": 10560,
+        "mean": 10469.1,
+        "median": 10468.0
+      },
+      "public_key_plus_signature_eip2028_calldata_gas": {
+        "min": 24708,
+        "max": 24852,
+        "mean": 24761.1,
+        "median": 24760.0
+      },
+      "example_signature": {
+        "length_bytes": 652,
+        "zero_bytes": 1,
+        "nonzero_bytes": 651,
+        "eip2028_calldata_gas": 10420
+      },
+      "example_public_key_plus_signature": {
+        "length_bytes": 1549,
+        "zero_bytes": 6,
+        "nonzero_bytes": 1543,
+        "eip2028_calldata_gas": 24712
+      }
+    },
+    {
+      "scheme": "Falcon-1024",
+      "samples": 40,
+      "public_key": {
+        "length_bytes": 1793,
+        "zero_bytes": 4,
+        "nonzero_bytes": 1789,
+        "eip2028_calldata_gas": 28640
+      },
+      "signature_length_bytes": {
+        "min": 1263,
+        "max": 1276,
+        "mean": 1270.05,
+        "median": 1271.0
+      },
+      "signature_zero_bytes": {
+        "min": 0,
+        "max": 6,
+        "mean": 1.725,
+        "median": 1.0
+      },
+      "signature_nonzero_bytes": {
+        "min": 1261,
+        "max": 1275,
+        "mean": 1268.325,
+        "median": 1269.0
+      },
+      "signature_eip2028_calldata_gas": {
+        "min": 20196,
+        "max": 20404,
+        "mean": 20300.1,
+        "median": 20314.0
+      },
+      "public_key_plus_signature_eip2028_calldata_gas": {
+        "min": 48836,
+        "max": 49044,
+        "mean": 48940.1,
+        "median": 48954.0
+      },
+      "example_signature": {
+        "length_bytes": 1268,
+        "zero_bytes": 0,
+        "nonzero_bytes": 1268,
+        "eip2028_calldata_gas": 20288
+      },
+      "example_public_key_plus_signature": {
+        "length_bytes": 3061,
+        "zero_bytes": 4,
+        "nonzero_bytes": 3057,
+        "eip2028_calldata_gas": 48928
+      }
+    }
+  ]
+}
