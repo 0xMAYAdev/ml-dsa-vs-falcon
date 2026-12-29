@@ -449,6 +449,49 @@ conditions.
 liboqs is a prototyping library. It is the right tool for this comparison and
 the wrong tool to embed in a production wallet without an independent review.
 
+## Security testing (Phase 1)
+
+`tests/test_security_phase1.py` checks the liboqs-python wrapper for every
+scheme in this repository: ML-DSA-44, ML-DSA-65, ML-DSA-87, Falcon-512,
+and Falcon-1024.
+
+What is tested:
+
+- Public-key and secret-key lengths. ML-DSA lengths are checked against the
+  FIPS 204 sizes. Falcon lengths are checked against the sizes reported by
+  liboqs.
+- 32 fresh keypairs per scheme are distinct, and neither key is all zero.
+- Round-trip verification for a one-byte message, an all-zero message, an
+  all-`0xFF` message, and a binary message containing every byte value.
+  Empty and 256 KiB messages remain covered by the earlier tests.
+- Two signatures of the same message both verify. The test does not require
+  those signatures to be equal or unequal. In local probes, liboqs produced
+  different signatures for the same message, which is consistent with
+  hedged ML-DSA signing and randomized Falcon signing.
+- Sampled single-bit signature flips, including the first, middle, and last
+  bytes, are rejected. The default run flips the low bit of every signature
+  byte. Flipping every signature bit is available with `PQSIG_STRESS=1`.
+- Truncated, extended, all-zero, random, and empty signatures are rejected.
+  In this liboqs-python build those cases returned `False`. They did not
+  raise.
+- A signature from another key of the same scheme is rejected.
+- Every single-bit flip of a short message is rejected, as are an appended
+  byte, a removed byte, and a different message.
+- 200 sign/verify cycles per scheme, reusing one key across distinct
+  messages. `PQSIG_STRESS=1` raises that loop to 1000 cycles.
+
+What is not claimed:
+
+- These tests do not measure side channels, constant-time behaviour, or
+  fault resistance.
+- Passing them does not prove that ML-DSA or Falcon is secure.
+- They test this liboqs-python build's observed accept/reject behaviour.
+- They are not NIST ACVP or KAT validation. That is a later phase.
+
+Cross-scheme key and signature mismatches, wrong-length public keys, and
+the earlier tamper cases remain in `tests/test_signatures.py` and
+`tests/test_robustness.py`.
+
 ## Tests, robustness, and CI
 
 `pytest` covers:
@@ -488,7 +531,8 @@ scripts/             # liboqs fixture generation and ML-DSA key expansion
 evm/                 # Foundry tests for the vendored verifiers
 third_party/         # pinned copies of published verifiers and licenses
 pqsig/               # scheme metadata, stats, calldata helpers
-tests/               # pytest round-trip, negative, and robustness cases
+tests/               # pytest round-trip, negative, robustness, and Phase 1 security cases
+CHANGELOG.md         # phase-by-phase change log
 results/             # JSON dumps from the measurement scripts
 requirements.txt     # liboqs-python==0.17.0, pytest
 .github/workflows/   # CI
