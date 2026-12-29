@@ -1,0 +1,547 @@
+{
+  "meta": {
+    "cpu_model": "Intel(R) Xeon(R) Processor",
+    "cpu_count_logical": 4,
+    "memory_total_bytes": 16780632064,
+    "os": "Linux",
+    "os_release": "6.12.120+",
+    "machine": "x86_64",
+    "platform": "Linux-6.12.120+-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "python_implementation": "CPython",
+    "executable": "/workspace/.venv/bin/python",
+    "liboqs_python": "0.17.0",
+    "liboqs": "0.17.0",
+    "benchmark": "pqsig.advanced_perf",
+    "keygen_iters": 40,
+    "sign_iters": 40,
+    "verify_iters": 40,
+    "warmup": 3,
+    "message_sizes": {
+      "small": 32,
+      "medium": 1024,
+      "large": 1048576
+    },
+    "percentile_method": "nearest-rank",
+    "schemes": [
+      "ML-DSA-44",
+      "ML-DSA-65",
+      "ML-DSA-87",
+      "Falcon-512",
+      "Falcon-1024"
+    ],
+    "measurement_conditions": [
+      "single process on a shared cloud VM",
+      "no CPU pinning and no isolated core",
+      "timings use time.perf_counter",
+      "mean, stdev, median, and nearest-rank p50/p95/p99 are reported"
+    ]
+  },
+  "results": [
+    {
+      "scheme": "ML-DSA-44",
+      "keygen": {
+        "mean_ms": 0.04038232502807659,
+        "median_ms": 0.036393000300449785,
+        "p50_ms": 0.03634400036389707,
+        "p95_ms": 0.05953700019745156,
+        "p99_ms": 0.12474799950723536,
+        "min_ms": 0.02595999922050396,
+        "max_ms": 0.12474799950723536,
+        "stdev_ms": 0.016098129788115353,
+        "throughput_ops_per_sec_from_mean": 24763.309178080526,
+        "throughput_ops_per_sec_from_median": 27477.811440230194
+      },
+      "messages": {
+        "small": {
+          "message_bytes": 32,
+          "signature_bytes": 2420,
+          "sign": {
+            "mean_ms": 0.11291194996374543,
+            "median_ms": 0.08170049977707095,
+            "p50_ms": 0.07376999928965233,
+            "p95_ms": 0.305954999930691,
+            "p99_ms": 0.4189340006632847,
+            "min_ms": 0.043293999624438584,
+            "max_ms": 0.4189340006632847,
+            "stdev_ms": 0.08367548429218843,
+            "throughput_ops_per_sec_from_mean": 8856.458508785714,
+            "throughput_ops_per_sec_from_median": 12239.82720703806
+          },
+          "verify": {
+            "mean_ms": 0.04178067497377924,
+            "median_ms": 0.03860850029013818,
+            "p50_ms": 0.038533000406459905,
+            "p95_ms": 0.049418999878980685,
+            "p99_ms": 0.11424199965404114,
+            "min_ms": 0.037415999941003975,
+            "max_ms": 0.11424199965404114,
+            "stdev_ms": 0.012691269520047286,
+            "throughput_ops_per_sec_from_mean": 23934.51040768444,
+            "throughput_ops_per_sec_from_median": 25901.031961488316
+          }
+        },
+        "medium": {
+          "message_bytes": 1024,
+          "signature_bytes": 2420,
+          "sign": {
+            "mean_ms": 0.1408756749924578,
+            "median_ms": 0.11292499993942329,
+            "p50_ms": 0.11281200022494886,
+            "p95_ms": 0.32441499934066087,
+            "p99_ms": 0.5640890003633103,
+            "min_ms": 0.05166499977349304,
+            "max_ms": 0.5640890003633103,
+            "stdev_ms": 0.1037693352036383,
+            "throughput_ops_per_sec_from_mean": 7098.457558791027,
+            "throughput_ops_per_sec_from_median": 8855.435027995865
+          },
+          "verify": {
+            "mean_ms": 0.0417076250187165,
+            "median_ms": 0.04211349960314692,
+            "p50_ms": 0.042019999455078505,
+            "p95_ms": 0.04412799989950145,
+            "p99_ms": 0.04579899996315362,
+            "min_ms": 0.03442900015215855,
+            "max_ms": 0.04579899996315362,
+            "stdev_ms": 0.002010504789115151,
+            "throughput_ops_per_sec_from_mean": 23976.431157402156,
+            "throughput_ops_per_sec_from_median": 23745.35503872671
+          }
+        },
+        "large": {
+          "message_bytes": 1048576,
+          "signature_bytes": 2420,
+          "sign": {
+            "mean_ms": 4.207222849936443,
+            "median_ms": 4.194934000224748,
+            "p50_ms": 4.194034000647662,
+            "p95_ms": 4.364942000393057,
+            "p99_ms": 4.638247000002593,
+            "min_ms": 3.9756229998602066,
+            "max_ms": 4.638247000002593,
+            "stdev_ms": 0.13354278595113048,
+            "throughput_ops_per_sec_from_mean": 237.6864824298781,
+            "throughput_ops_per_sec_from_median": 238.38277311309878
+          },
+          "verify": {
+            "mean_ms": 3.9782169500540476,
+            "median_ms": 4.0098935000969504,
+            "p50_ms": 4.007278000244696,
+            "p95_ms": 4.156785000304808,
+            "p99_ms": 4.1985349998867605,
+            "min_ms": 3.115047999926901,
+            "max_ms": 4.1985349998867605,
+            "stdev_ms": 0.1923162431764188,
+            "throughput_ops_per_sec_from_mean": 251.36889530029632,
+            "throughput_ops_per_sec_from_median": 249.38318186650648
+          }
+        }
+      }
+    },
+    {
+      "scheme": "ML-DSA-65",
+      "keygen": {
+        "mean_ms": 0.06058449996544368,
+        "median_ms": 0.06015299959472031,
+        "p50_ms": 0.05995699939376209,
+        "p95_ms": 0.06483700053649954,
+        "p99_ms": 0.08899600015865872,
+        "min_ms": 0.04012299996247748,
+        "max_ms": 0.08899600015865872,
+        "stdev_ms": 0.0069134223091446905,
+        "throughput_ops_per_sec_from_mean": 16505.87197336583,
+        "throughput_ops_per_sec_from_median": 16624.274878019067
+      },
+      "messages": {
+        "small": {
+          "message_bytes": 32,
+          "signature_bytes": 3309,
+          "sign": {
+            "mean_ms": 0.18333924992930406,
+            "median_ms": 0.14972450026107254,
+            "p50_ms": 0.14736200046172598,
+            "p95_ms": 0.3449280002314481,
+            "p99_ms": 0.695849999829079,
+            "min_ms": 0.07853699935367331,
+            "max_ms": 0.695849999829079,
+            "stdev_ms": 0.11996566738149603,
+            "throughput_ops_per_sec_from_mean": 5454.369429271701,
+            "throughput_ops_per_sec_from_median": 6678.933629808841
+          },
+          "verify": {
+            "mean_ms": 0.061435025031642,
+            "median_ms": 0.06029150063113775,
+            "p50_ms": 0.06017700070515275,
+            "p95_ms": 0.06640399988100398,
+            "p99_ms": 0.09034800041263225,
+            "min_ms": 0.05587699979514582,
+            "max_ms": 0.09034800041263225,
+            "stdev_ms": 0.005595975231116134,
+            "throughput_ops_per_sec_from_mean": 16277.35968993179,
+            "throughput_ops_per_sec_from_median": 16586.08575888633
+          }
+        },
+        "medium": {
+          "message_bytes": 1024,
+          "signature_bytes": 3309,
+          "sign": {
+            "mean_ms": 0.15636477496627776,
+            "median_ms": 0.15083949983818457,
+            "p50_ms": 0.14882999948895304,
+            "p95_ms": 0.2271270004712278,
+            "p99_ms": 0.35251099961897125,
+            "min_ms": 0.08517500009475043,
+            "max_ms": 0.35251099961897125,
+            "stdev_ms": 0.05748550685910017,
+            "throughput_ops_per_sec_from_mean": 6395.30226814616,
+            "throughput_ops_per_sec_from_median": 6629.563218339796
+          },
+          "verify": {
+            "mean_ms": 0.06738434999533638,
+            "median_ms": 0.06526300012410502,
+            "p50_ms": 0.0652130001981277,
+            "p95_ms": 0.08768099996814271,
+            "p99_ms": 0.12168600005679764,
+            "min_ms": 0.05967299966869177,
+            "max_ms": 0.12168600005679764,
+            "stdev_ms": 0.010602951663944489,
+            "throughput_ops_per_sec_from_mean": 14840.241095583904,
+            "throughput_ops_per_sec_from_median": 15322.617686872902
+          }
+        },
+        "large": {
+          "message_bytes": 1048576,
+          "signature_bytes": 3309,
+          "sign": {
+            "mean_ms": 4.413695074958923,
+            "median_ms": 4.348030499841116,
+            "p50_ms": 4.3456869998408365,
+            "p95_ms": 4.642598999453185,
+            "p99_ms": 6.515500999739743,
+            "min_ms": 4.107740000108606,
+            "max_ms": 6.515500999739743,
+            "stdev_ms": 0.3708026261242223,
+            "throughput_ops_per_sec_from_mean": 226.56753196964036,
+            "throughput_ops_per_sec_from_median": 229.98918706677463
+          },
+          "verify": {
+            "mean_ms": 4.0825596249760565,
+            "median_ms": 4.093050500159734,
+            "p50_ms": 4.092336000212526,
+            "p95_ms": 4.174556999714696,
+            "p99_ms": 4.324872999859508,
+            "min_ms": 3.9325420002569444,
+            "max_ms": 4.324872999859508,
+            "stdev_ms": 0.07681348727049997,
+            "throughput_ops_per_sec_from_mean": 244.94437114457693,
+            "throughput_ops_per_sec_from_median": 244.31655557657407
+          }
+        }
+      }
+    },
+    {
+      "scheme": "ML-DSA-87",
+      "keygen": {
+        "mean_ms": 0.095481200037284,
+        "median_ms": 0.09275499996874714,
+        "p50_ms": 0.09270000009564683,
+        "p95_ms": 0.10875800035137217,
+        "p99_ms": 0.1483529995311983,
+        "min_ms": 0.08157699994626455,
+        "max_ms": 0.1483529995311983,
+        "stdev_ms": 0.012151960248348394,
+        "throughput_ops_per_sec_from_mean": 10473.265937268434,
+        "throughput_ops_per_sec_from_median": 10781.089971828364
+      },
+      "messages": {
+        "small": {
+          "message_bytes": 32,
+          "signature_bytes": 4627,
+          "sign": {
+            "mean_ms": 0.22436960011873452,
+            "median_ms": 0.18722550021266215,
+            "p50_ms": 0.18514000021241372,
+            "p95_ms": 0.44050800079276087,
+            "p99_ms": 0.5817979999847012,
+            "min_ms": 0.11488699965411797,
+            "max_ms": 0.5817979999847012,
+            "stdev_ms": 0.11290538476672196,
+            "throughput_ops_per_sec_from_mean": 4456.931774495334,
+            "throughput_ops_per_sec_from_median": 5341.152774937917
+          },
+          "verify": {
+            "mean_ms": 0.09161934995063348,
+            "median_ms": 0.08921700009523192,
+            "p50_ms": 0.08912200064514764,
+            "p95_ms": 0.10118299996975111,
+            "p99_ms": 0.17266099985135952,
+            "min_ms": 0.08226599948102375,
+            "max_ms": 0.17266099985135952,
+            "stdev_ms": 0.01414379289880857,
+            "throughput_ops_per_sec_from_mean": 10914.72489751152,
+            "throughput_ops_per_sec_from_median": 11208.626146727429
+          }
+        },
+        "medium": {
+          "message_bytes": 1024,
+          "signature_bytes": 4627,
+          "sign": {
+            "mean_ms": 0.20388710006500332,
+            "median_ms": 0.17761400022209273,
+            "p50_ms": 0.17661600031715352,
+            "p95_ms": 0.3311629998279386,
+            "p99_ms": 0.5863910000698525,
+            "min_ms": 0.11838000045827357,
+            "max_ms": 0.5863910000698525,
+            "stdev_ms": 0.0995611400052147,
+            "throughput_ops_per_sec_from_mean": 4904.675183869797,
+            "throughput_ops_per_sec_from_median": 5630.186802558224
+          },
+          "verify": {
+            "mean_ms": 0.09361467498365528,
+            "median_ms": 0.09395400047651492,
+            "p50_ms": 0.093913000455359,
+            "p95_ms": 0.09757500083651394,
+            "p99_ms": 0.12133499967603711,
+            "min_ms": 0.07433399969158927,
+            "max_ms": 0.12133499967603711,
+            "stdev_ms": 0.0062265546669188895,
+            "throughput_ops_per_sec_from_mean": 10682.085903461137,
+            "throughput_ops_per_sec_from_median": 10643.506342765719
+          }
+        },
+        "large": {
+          "message_bytes": 1048576,
+          "signature_bytes": 4627,
+          "sign": {
+            "mean_ms": 4.33898307499021,
+            "median_ms": 4.316356999879645,
+            "p50_ms": 4.311867000069469,
+            "p95_ms": 4.595663000145578,
+            "p99_ms": 4.762382999615511,
+            "min_ms": 4.160858999966877,
+            "max_ms": 4.762382999615511,
+            "stdev_ms": 0.14359598658939127,
+            "throughput_ops_per_sec_from_mean": 230.4687487176373,
+            "throughput_ops_per_sec_from_median": 231.67685157364963
+          },
+          "verify": {
+            "mean_ms": 4.110408075030136,
+            "median_ms": 4.122201500194933,
+            "p50_ms": 4.120119000617706,
+            "p95_ms": 4.219578000629554,
+            "p99_ms": 4.2476099997657,
+            "min_ms": 3.9045319999786443,
+            "max_ms": 4.2476099997657,
+            "stdev_ms": 0.07956796995261521,
+            "throughput_ops_per_sec_from_mean": 243.28484708727328,
+            "throughput_ops_per_sec_from_median": 242.58882054958048
+          }
+        }
+      }
+    },
+    {
+      "scheme": "Falcon-512",
+      "keygen": {
+        "mean_ms": 12.624259574954522,
+        "median_ms": 10.808944499785866,
+        "p50_ms": 10.734296000009635,
+        "p95_ms": 19.987570000012056,
+        "p99_ms": 35.82693200041831,
+        "min_ms": 7.647672000530292,
+        "max_ms": 35.82693200041831,
+        "stdev_ms": 5.1227382417561005,
+        "throughput_ops_per_sec_from_mean": 79.21256641331398,
+        "throughput_ops_per_sec_from_median": 92.51597138090688
+      },
+      "messages": {
+        "small": {
+          "message_bytes": 32,
+          "signature_bytes": 655,
+          "sign": {
+            "mean_ms": 0.36891322504288837,
+            "median_ms": 0.36632499995903345,
+            "p50_ms": 0.36586100031854585,
+            "p95_ms": 0.3909959996235557,
+            "p99_ms": 0.4023139999844716,
+            "min_ms": 0.34956099989358336,
+            "max_ms": 0.4023139999844716,
+            "stdev_ms": 0.012397228190092363,
+            "throughput_ops_per_sec_from_mean": 2710.664546882926,
+            "throughput_ops_per_sec_from_median": 2729.816420151044
+          },
+          "verify": {
+            "mean_ms": 0.0925718750067972,
+            "median_ms": 0.09202999990520766,
+            "p50_ms": 0.09192899960908107,
+            "p95_ms": 0.1039159997162642,
+            "p99_ms": 0.11696599995048018,
+            "min_ms": 0.07765299960738048,
+            "max_ms": 0.11696599995048018,
+            "stdev_ms": 0.006407813990038008,
+            "throughput_ops_per_sec_from_mean": 10802.417040019702,
+            "throughput_ops_per_sec_from_median": 10866.02196055651
+          }
+        },
+        "medium": {
+          "message_bytes": 1024,
+          "signature_bytes": 654,
+          "sign": {
+            "mean_ms": 0.4087114750291221,
+            "median_ms": 0.3803659997174691,
+            "p50_ms": 0.3796719993260922,
+            "p95_ms": 0.5285340002956218,
+            "p99_ms": 0.773789999584551,
+            "min_ms": 0.3352700005052611,
+            "max_ms": 0.773789999584551,
+            "stdev_ms": 0.07938989731791572,
+            "throughput_ops_per_sec_from_mean": 2446.713784898617,
+            "throughput_ops_per_sec_from_median": 2629.046762178499
+          },
+          "verify": {
+            "mean_ms": 0.09586962501089147,
+            "median_ms": 0.09490349975749268,
+            "p50_ms": 0.09486099952482618,
+            "p95_ms": 0.1007350001600571,
+            "p99_ms": 0.13259699971968075,
+            "min_ms": 0.08009400062292116,
+            "max_ms": 0.13259699971968075,
+            "stdev_ms": 0.00787393571529084,
+            "throughput_ops_per_sec_from_mean": 10430.832496595172,
+            "throughput_ops_per_sec_from_median": 10537.019209568713
+          }
+        },
+        "large": {
+          "message_bytes": 1048576,
+          "signature_bytes": 656,
+          "sign": {
+            "mean_ms": 4.493304975085266,
+            "median_ms": 4.4939460003661225,
+            "p50_ms": 4.491634000260092,
+            "p95_ms": 4.68273299975408,
+            "p99_ms": 4.946205000123882,
+            "min_ms": 4.267147000064142,
+            "max_ms": 4.946205000123882,
+            "stdev_ms": 0.1271398114097645,
+            "throughput_ops_per_sec_from_mean": 222.5533333581533,
+            "throughput_ops_per_sec_from_median": 222.52158791372435
+          },
+          "verify": {
+            "mean_ms": 4.063797974868066,
+            "median_ms": 4.048100999625603,
+            "p50_ms": 4.047091999382246,
+            "p95_ms": 4.1575929999453365,
+            "p99_ms": 4.838501000449469,
+            "min_ms": 3.8750240000808844,
+            "max_ms": 4.838501000449469,
+            "stdev_ms": 0.14426578806448614,
+            "throughput_ops_per_sec_from_mean": 246.07522474895313,
+            "throughput_ops_per_sec_from_median": 247.0294096151472
+          }
+        }
+      }
+    },
+    {
+      "scheme": "Falcon-1024",
+      "keygen": {
+        "mean_ms": 31.32319355004256,
+        "median_ms": 29.497988000457553,
+        "p50_ms": 29.44897400084301,
+        "p95_ms": 41.92021099970589,
+        "p99_ms": 49.08586400051718,
+        "min_ms": 21.320782000657346,
+        "max_ms": 49.08586400051718,
+        "stdev_ms": 6.216506183055977,
+        "throughput_ops_per_sec_from_mean": 31.925224942417827,
+        "throughput_ops_per_sec_from_median": 33.90061722123179
+      },
+      "messages": {
+        "small": {
+          "message_bytes": 32,
+          "signature_bytes": 1274,
+          "sign": {
+            "mean_ms": 0.741227525031718,
+            "median_ms": 0.733904500521021,
+            "p50_ms": 0.7336980006584781,
+            "p95_ms": 0.8200190004572505,
+            "p99_ms": 0.902144999599841,
+            "min_ms": 0.6843390001449734,
+            "max_ms": 0.902144999599841,
+            "stdev_ms": 0.04108151485216411,
+            "throughput_ops_per_sec_from_mean": 1349.1134182546834,
+            "throughput_ops_per_sec_from_median": 1362.5751024691494
+          },
+          "verify": {
+            "mean_ms": 0.16865759996562701,
+            "median_ms": 0.17720150026434567,
+            "p50_ms": 0.17707000006339513,
+            "p95_ms": 0.18927000019175466,
+            "p99_ms": 0.19829800021398114,
+            "min_ms": 0.09378699996887008,
+            "max_ms": 0.19829800021398114,
+            "stdev_ms": 0.024062945075407998,
+            "throughput_ops_per_sec_from_mean": 5929.17247846408,
+            "throughput_ops_per_sec_from_median": 5643.293078829581
+          }
+        },
+        "medium": {
+          "message_bytes": 1024,
+          "signature_bytes": 1273,
+          "sign": {
+            "mean_ms": 0.738560549984868,
+            "median_ms": 0.7279390001713182,
+            "p50_ms": 0.7277049999174778,
+            "p95_ms": 0.8380010003747884,
+            "p99_ms": 0.916268999390013,
+            "min_ms": 0.6532639999932144,
+            "max_ms": 0.916268999390013,
+            "stdev_ms": 0.047584354320859244,
+            "throughput_ops_per_sec_from_mean": 1353.9851269073179,
+            "throughput_ops_per_sec_from_median": 1373.7414807623347
+          },
+          "verify": {
+            "mean_ms": 0.17932857501818944,
+            "median_ms": 0.1786205002645147,
+            "p50_ms": 0.1782650006134645,
+            "p95_ms": 0.18980799995915731,
+            "p99_ms": 0.2000619997488684,
+            "min_ms": 0.1648699999350356,
+            "max_ms": 0.2000619997488684,
+            "stdev_ms": 0.007354785348235069,
+            "throughput_ops_per_sec_from_mean": 5576.356137880252,
+            "throughput_ops_per_sec_from_median": 5598.461534477424
+          }
+        },
+        "large": {
+          "message_bytes": 1048576,
+          "signature_bytes": 1267,
+          "sign": {
+            "mean_ms": 4.149154824949619,
+            "median_ms": 4.284084500341123,
+            "p50_ms": 3.986219000580604,
+            "p95_ms": 5.117943999721319,
+            "p99_ms": 5.554684000344423,
+            "min_ms": 2.6106659997822135,
+            "max_ms": 5.554684000344423,
+            "stdev_ms": 0.8741736560030015,
+            "throughput_ops_per_sec_from_mean": 241.01293930677616,
+            "throughput_ops_per_sec_from_median": 233.42209984895823
+          },
+          "verify": {
+            "mean_ms": 3.1524119749747115,
+            "median_ms": 3.053217500109895,
+            "p50_ms": 3.043013000024075,
+            "p95_ms": 4.0823440003805445,
+            "p99_ms": 4.56903299982514,
+            "min_ms": 2.5668460002634674,
+            "max_ms": 4.56903299982514,
+            "stdev_ms": 0.43445828554358357,
+            "throughput_ops_per_sec_from_mean": 317.2174220687072,
+            "throughput_ops_per_sec_from_median": 327.52334216740434
+          }
+        }
+      }
+    }
+  ]
+}

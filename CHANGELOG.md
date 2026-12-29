@@ -1,5 +1,14 @@
 # Changelog
 
+## Phase 3 — Advanced performance
+
+- Added `pqsig.advanced_perf`, which times signing and verification for
+  32-byte, 1 KiB, and 1 MiB messages.
+- Each operation reports mean, standard deviation, median, and
+  nearest-rank percentiles. Machine metadata is collected automatically.
+- `benchmark.py` is unchanged. A measured dump is in
+  `results/advanced_perf.json`.
+
 ## CI fix after Phase 2
 
 - Phase 2 CI failed on Python 3.10 because

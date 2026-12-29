@@ -74,6 +74,8 @@ python demo.py
 python benchmark.py --json-out results/benchmark.json
 python memory.py --json-out results/memory.json
 python calldata_cost.py --json-out results/calldata.json
+python -m pqsig.engine --json-out results/engine.json
+python -m pqsig.advanced_perf --json-out results/advanced_perf.json
 pytest -q
 ```
 
@@ -449,6 +451,55 @@ conditions.
 liboqs is a prototyping library. It is the right tool for this comparison and
 the wrong tool to embed in a production wallet without an independent review.
 
+## Advanced performance (Phase 3)
+
+`python -m pqsig.advanced_perf` times signing and verification for three
+message sizes: 32 bytes, 1 KiB, and 1 MiB. Key generation is timed once per
+scheme because it does not depend on the message. Each timing summary
+includes mean, standard deviation, median, and nearest-rank p50/p95/p99.
+The JSON dump also records CPU model, logical CPU count, memory, OS,
+Python, and liboqs versions from the machine that ran the measurement.
+
+`benchmark.py` is unchanged and still uses its original short message.
+
+Measured with `python -m pqsig.advanced_perf --json-out results/advanced_perf.json`
+on this host: Intel Xeon, 4 logical CPUs, Linux x86_64, Python 3.12.3,
+liboqs 0.17.0. Iterations: 3 warmup, 40 keygen, 40 sign, 40 verify.
+Raw dump: [`results/advanced_perf.json`](results/advanced_perf.json).
+
+| Scheme | Message | Sign median ms | Sign stdev ms | Verify median ms | Verify stdev ms |
+| --- | --- | ---: | ---: | ---: | ---: |
+| ML-DSA-44 | 32 B | 0.082 | 0.084 | 0.039 | 0.013 |
+| ML-DSA-44 | 1 KiB | 0.113 | 0.104 | 0.042 | 0.002 |
+| ML-DSA-44 | 1 MiB | 4.195 | 0.134 | 4.010 | 0.192 |
+| ML-DSA-65 | 32 B | 0.150 | 0.120 | 0.060 | 0.006 |
+| ML-DSA-65 | 1 KiB | 0.151 | 0.057 | 0.065 | 0.011 |
+| ML-DSA-65 | 1 MiB | 4.348 | 0.371 | 4.093 | 0.077 |
+| ML-DSA-87 | 32 B | 0.187 | 0.113 | 0.089 | 0.014 |
+| ML-DSA-87 | 1 KiB | 0.178 | 0.100 | 0.094 | 0.006 |
+| ML-DSA-87 | 1 MiB | 4.316 | 0.144 | 4.122 | 0.080 |
+| Falcon-512 | 32 B | 0.366 | 0.012 | 0.092 | 0.006 |
+| Falcon-512 | 1 KiB | 0.380 | 0.079 | 0.095 | 0.008 |
+| Falcon-512 | 1 MiB | 4.494 | 0.127 | 4.048 | 0.144 |
+| Falcon-1024 | 32 B | 0.734 | 0.041 | 0.177 | 0.024 |
+| Falcon-1024 | 1 KiB | 0.728 | 0.048 | 0.179 | 0.007 |
+| Falcon-1024 | 1 MiB | 4.284 | 0.874 | 3.053 | 0.434 |
+
+On this run, 32-byte and 1 KiB messages stayed in the sub-millisecond
+range for signing and verification. A 1 MiB message moved every scheme to
+about 3–4.5 ms, so message hashing dominated the lattice work. Falcon
+key generation remained much slower than ML-DSA key generation: median
+10.809 ms for Falcon-512 and 29.498 ms for Falcon-1024, against 0.036–
+0.093 ms for the three ML-DSA parameter sets.
+
+These timings are from one shared VM. Re-run the module on the machine
+you care about before treating any number as portable.
+
+```bash
+python -m pqsig.advanced_perf --json-out results/advanced_perf.json
+python -m pqsig.advanced_perf --skip-large --sign-iters 10 --verify-iters 10
+```
+
 ## Benchmark engine (Phase 2)
 
 `python -m pqsig.engine` runs key generation, signing, and verification
@@ -549,8 +600,8 @@ erc4337_cost.py      # calldata gas + verification gas model
 scripts/             # liboqs fixture generation and ML-DSA key expansion
 evm/                 # Foundry tests for the vendored verifiers
 third_party/         # pinned copies of published verifiers and licenses
-pqsig/               # scheme metadata, stats, calldata helpers, benchmark engine
-tests/               # pytest round-trip, negative, robustness, and Phase 1 security cases
+pqsig/               # scheme metadata, stats, calldata, engine, advanced performance
+tests/               # pytest round-trip, negative, robustness, Phase 1 and Phase 3 cases
 CHANGELOG.md         # phase-by-phase change log
 results/             # JSON dumps from the measurement scripts
 requirements.txt     # liboqs-python==0.17.0, pytest
