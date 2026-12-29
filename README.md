@@ -99,8 +99,8 @@ bytes. The raw dump is in [`results/benchmark.json`](results/benchmark.json).
 | ML-DSA-44 | 2 | 1312 | 2560 | 2420 | 2420 | 2420.0 | 2420.0 | 2420 |
 | ML-DSA-65 | 3 | 1952 | 4032 | 3309 | 3309 | 3309.0 | 3309.0 | 3309 |
 | ML-DSA-87 | 5 | 2592 | 4896 | 4627 | 4627 | 4627.0 | 4627.0 | 4627 |
-| Falcon-512 | 1 | 897 | 1281 | 649 | 660 | 655.1 | 655.0 | 752 |
-| Falcon-1024 | 5 | 1793 | 2305 | 1260 | 1282 | 1270.5 | 1271.0 | 1462 |
+| Falcon-512 | 1 | 897 | 1281 | 650 | 661 | 655.2 | 655.0 | 752 |
+| Falcon-1024 | 5 | 1793 | 2305 | 1264 | 1280 | 1270.6 | 1271.0 | 1462 |
 
 All sizes are bytes. ML-DSA encodings are fixed-length. Falcon signatures
 from liboqs’s unpadded `Falcon-512` / `Falcon-1024` identifiers are
@@ -127,31 +127,33 @@ closer category-5 comparison is Falcon-1024 versus ML-DSA-87.
 ## Performance
 
 Timings below are from the same `benchmark.py` run as the size table.
-Percentiles use the nearest-rank method. Throughput is `1000 / time_ms`,
-computed separately from the mean and from the median. Shared-VM noise can
-inflate the mean and the upper percentiles, so median and p50 are the more
-stable figures.
+Keygen timing measures only `generate_keypair()`. Secret-key export is done
+afterwards so the secret-key size can be recorded, and is not included in
+the keygen time. Percentiles use the nearest-rank method. Throughput is
+`1000 / time_ms`, computed separately from the mean and from the median.
+Shared-VM noise can inflate the mean and the upper percentiles, so median
+and p50 are the more stable figures.
 
 | Scheme | Op | Mean ms | Median ms | p50 ms | p95 ms | p99 ms | ops/s from mean | ops/s from median |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| ML-DSA-44 | keygen | 0.177 | 0.040 | 0.040 | 0.078 | 5.741 | 5640.3 | 24825.6 |
-| ML-DSA-44 | sign | 0.133 | 0.106 | 0.106 | 0.306 | 0.428 | 7540.3 | 9410.0 |
-| ML-DSA-44 | verify | 0.044 | 0.042 | 0.042 | 0.047 | 0.059 | 22823.5 | 23897.4 |
-| ML-DSA-65 | keygen | 0.087 | 0.068 | 0.068 | 0.116 | 0.544 | 11514.1 | 14692.1 |
-| ML-DSA-65 | sign | 0.193 | 0.156 | 0.153 | 0.427 | 0.607 | 5186.9 | 6410.0 |
-| ML-DSA-65 | verify | 0.097 | 0.066 | 0.066 | 0.147 | 1.153 | 10277.2 | 15159.9 |
-| ML-DSA-87 | keygen | 0.154 | 0.098 | 0.098 | 0.126 | 2.757 | 6484.9 | 10220.2 |
-| ML-DSA-87 | sign | 0.176 | 0.149 | 0.148 | 0.384 | 0.555 | 5683.2 | 6729.0 |
-| ML-DSA-87 | verify | 0.091 | 0.093 | 0.093 | 0.100 | 0.118 | 10997.6 | 10748.8 |
-| Falcon-512 | keygen | 11.323 | 10.154 | 10.129 | 18.510 | 20.584 | 88.3 | 98.5 |
-| Falcon-512 | sign | 0.376 | 0.373 | 0.373 | 0.402 | 0.440 | 2661.7 | 2680.1 |
-| Falcon-512 | verify | 0.092 | 0.093 | 0.093 | 0.099 | 0.107 | 10831.1 | 10734.2 |
-| Falcon-1024 | keygen | 32.512 | 30.047 | 30.017 | 50.428 | 57.343 | 30.8 | 33.3 |
-| Falcon-1024 | sign | 0.747 | 0.743 | 0.743 | 0.805 | 0.843 | 1338.1 | 1346.2 |
-| Falcon-1024 | verify | 0.179 | 0.179 | 0.179 | 0.195 | 0.204 | 5578.2 | 5573.5 |
+| ML-DSA-44 | keygen | 0.047 | 0.034 | 0.034 | 0.047 | 0.396 | 21197.3 | 29252.2 |
+| ML-DSA-44 | sign | 0.104 | 0.081 | 0.079 | 0.247 | 0.418 | 9640.1 | 12407.6 |
+| ML-DSA-44 | verify | 0.031 | 0.030 | 0.030 | 0.034 | 0.052 | 32718.1 | 33428.6 |
+| ML-DSA-65 | keygen | 0.051 | 0.053 | 0.053 | 0.056 | 0.066 | 19606.0 | 18867.9 |
+| ML-DSA-65 | sign | 0.179 | 0.135 | 0.135 | 0.385 | 0.886 | 5583.0 | 7418.2 |
+| ML-DSA-65 | verify | 0.060 | 0.061 | 0.061 | 0.067 | 0.084 | 16804.0 | 16273.8 |
+| ML-DSA-87 | keygen | 0.096 | 0.095 | 0.095 | 0.113 | 0.171 | 10399.1 | 10487.9 |
+| ML-DSA-87 | sign | 0.211 | 0.162 | 0.162 | 0.451 | 0.760 | 4730.7 | 6170.9 |
+| ML-DSA-87 | verify | 0.115 | 0.092 | 0.092 | 0.126 | 0.458 | 8682.0 | 10906.3 |
+| Falcon-512 | keygen | 12.549 | 11.472 | 11.415 | 19.637 | 29.837 | 79.7 | 87.2 |
+| Falcon-512 | sign | 0.321 | 0.297 | 0.297 | 0.394 | 0.522 | 3114.5 | 3369.0 |
+| Falcon-512 | verify | 0.073 | 0.065 | 0.065 | 0.083 | 0.226 | 13619.4 | 15313.6 |
+| Falcon-1024 | keygen | 28.053 | 26.291 | 26.178 | 45.540 | 56.092 | 35.6 | 38.0 |
+| Falcon-1024 | sign | 0.737 | 0.722 | 0.722 | 0.974 | 2.444 | 1356.0 | 1385.4 |
+| Falcon-1024 | verify | 0.172 | 0.177 | 0.177 | 0.194 | 0.211 | 5819.2 | 5654.1 |
 
-In this run, ML-DSA-44 key generation had a 0.040 ms median and a 5.741 ms
-p99, which pulled the mean to 0.177 ms. That is measurement noise on a shared
+In this run, ML-DSA-44 key generation had a 0.034 ms median and a 0.396 ms
+p99, which pulled the mean to 0.047 ms. That is measurement noise on a shared
 VM, not a property of the algorithm. Re-run the script on the machine you
 care about before treating any timing as portable.
 

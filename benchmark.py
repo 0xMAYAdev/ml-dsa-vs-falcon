@@ -4,6 +4,8 @@
 Every size and timing printed here is measured in this process. Shared-VM
 noise can inflate the mean, so mean, median, and nearest-rank p50/p95/p99
 are all reported, together with throughput derived from the mean and median.
+Keygen timing measures only Signature.generate_keypair(); secret-key export
+is performed afterwards and is not included in that timing.
 """
 
 from __future__ import annotations
@@ -59,11 +61,12 @@ def bench_scheme(
 
             def _keygen() -> None:
                 holder["pk"] = signer.generate_keypair()
-                holder["sk"] = signer.export_secret_key()
 
             keygen_times.append(_time_ms(_keygen))
             last_pk = holder["pk"]
-            last_sk = holder["sk"]
+            # Secret-key export is recorded for size only; it is not part of
+            # the keygen timing.
+            last_sk = signer.export_secret_key()
             public_key_sizes.append(len(last_pk))
             secret_key_sizes.append(len(last_sk))
 
