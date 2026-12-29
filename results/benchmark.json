@@ -1,0 +1,222 @@
+{
+  "meta": {
+    "liboqs_python": "0.17.0",
+    "liboqs": "0.17.0",
+    "python": "3.12.3",
+    "platform": "Linux-6.12.120+-x86_64-with-glibc2.39",
+    "warmup": 3,
+    "keygen_iters": 40,
+    "sign_iters": 80,
+    "verify_iters": 80,
+    "message_bytes": 34,
+    "schemes": [
+      "ML-DSA-44",
+      "ML-DSA-65",
+      "ML-DSA-87",
+      "Falcon-512",
+      "Falcon-1024"
+    ]
+  },
+  "results": [
+    {
+      "scheme": "ML-DSA-44",
+      "claimed_nist_level": 2,
+      "library_public_key_bytes": 1312,
+      "library_secret_key_bytes": 2560,
+      "library_max_signature_bytes": 2420,
+      "measured_public_key_bytes": 1312,
+      "measured_secret_key_bytes": 2560,
+      "measured_signature_bytes_min": 2420,
+      "measured_signature_bytes_max": 2420,
+      "measured_signature_bytes_mean": 2420.0,
+      "measured_signature_bytes_median": 2420.0,
+      "iterations": {
+        "warmup": 3,
+        "keygen": 40,
+        "sign": 80,
+        "verify": 80
+      },
+      "keygen": {
+        "mean_ms": 0.03646797499641252,
+        "median_ms": 0.03101200002220139,
+        "min_ms": 0.02614699997138814,
+        "max_ms": 0.17470599982516433,
+        "stdev_ms": 0.023222023955525552
+      },
+      "sign": {
+        "mean_ms": 0.10146157500514619,
+        "median_ms": 0.08343699994384224,
+        "min_ms": 0.04357100010565773,
+        "max_ms": 0.3144580000480346,
+        "stdev_ms": 0.05606714436739792
+      },
+      "verify": {
+        "mean_ms": 0.037076800018098766,
+        "median_ms": 0.038042000028326584,
+        "min_ms": 0.02877800011447107,
+        "max_ms": 0.04241400006321783,
+        "stdev_ms": 0.0032698988733679602
+      }
+    },
+    {
+      "scheme": "ML-DSA-65",
+      "claimed_nist_level": 3,
+      "library_public_key_bytes": 1952,
+      "library_secret_key_bytes": 4032,
+      "library_max_signature_bytes": 3309,
+      "measured_public_key_bytes": 1952,
+      "measured_secret_key_bytes": 4032,
+      "measured_signature_bytes_min": 3309,
+      "measured_signature_bytes_max": 3309,
+      "measured_signature_bytes_mean": 3309.0,
+      "measured_signature_bytes_median": 3309.0,
+      "iterations": {
+        "warmup": 3,
+        "keygen": 40,
+        "sign": 80,
+        "verify": 80
+      },
+      "keygen": {
+        "mean_ms": 0.5597437750054723,
+        "median_ms": 0.055548499972246645,
+        "min_ms": 0.05009200003769365,
+        "max_ms": 20.220624999865322,
+        "stdev_ms": 3.1883689100569415
+      },
+      "sign": {
+        "mean_ms": 0.2621282749942111,
+        "median_ms": 0.13428149998162553,
+        "min_ms": 0.07144999995034595,
+        "max_ms": 8.001101999980165,
+        "stdev_ms": 0.8824695323909767
+      },
+      "verify": {
+        "mean_ms": 0.060765474967183764,
+        "median_ms": 0.058469999885346624,
+        "min_ms": 0.04006399990430509,
+        "max_ms": 0.26502300011088664,
+        "stdev_ms": 0.025015484060749594
+      }
+    },
+    {
+      "scheme": "ML-DSA-87",
+      "claimed_nist_level": 5,
+      "library_public_key_bytes": 2592,
+      "library_secret_key_bytes": 4896,
+      "library_max_signature_bytes": 4627,
+      "measured_public_key_bytes": 2592,
+      "measured_secret_key_bytes": 4896,
+      "measured_signature_bytes_min": 4627,
+      "measured_signature_bytes_max": 4627,
+      "measured_signature_bytes_mean": 4627.0,
+      "measured_signature_bytes_median": 4627.0,
+      "iterations": {
+        "warmup": 3,
+        "keygen": 40,
+        "sign": 80,
+        "verify": 80
+      },
+      "keygen": {
+        "mean_ms": 0.13630157499733286,
+        "median_ms": 0.08754400005273055,
+        "min_ms": 0.08089200014183007,
+        "max_ms": 1.9952229999944393,
+        "stdev_ms": 0.3015231797085868
+      },
+      "sign": {
+        "mean_ms": 0.3656431750016509,
+        "median_ms": 0.1723035001077733,
+        "min_ms": 0.10554599998613412,
+        "max_ms": 10.322139999971114,
+        "stdev_ms": 1.1972764138473329
+      },
+      "verify": {
+        "mean_ms": 0.0980810249757269,
+        "median_ms": 0.09780700008832355,
+        "min_ms": 0.06426200002351834,
+        "max_ms": 0.29353299987633363,
+        "stdev_ms": 0.02851084190537362
+      }
+    },
+    {
+      "scheme": "Falcon-512",
+      "claimed_nist_level": 1,
+      "library_public_key_bytes": 897,
+      "library_secret_key_bytes": 1281,
+      "library_max_signature_bytes": 752,
+      "measured_public_key_bytes": 897,
+      "measured_secret_key_bytes": 1281,
+      "measured_signature_bytes_min": 650,
+      "measured_signature_bytes_max": 660,
+      "measured_signature_bytes_mean": 655.1375,
+      "measured_signature_bytes_median": 655.0,
+      "iterations": {
+        "warmup": 3,
+        "keygen": 40,
+        "sign": 80,
+        "verify": 80
+      },
+      "keygen": {
+        "mean_ms": 14.740783325004259,
+        "median_ms": 10.529176999966694,
+        "min_ms": 6.4158210000186955,
+        "max_ms": 69.65179999997417,
+        "stdev_ms": 11.714356389475254
+      },
+      "sign": {
+        "mean_ms": 0.352981387482032,
+        "median_ms": 0.3395889999637802,
+        "min_ms": 0.28694399998130393,
+        "max_ms": 0.47508399984508287,
+        "stdev_ms": 0.037560491630343994
+      },
+      "verify": {
+        "mean_ms": 0.0846039500089546,
+        "median_ms": 0.08072950004134327,
+        "min_ms": 0.055444000054194476,
+        "max_ms": 0.1288559999466088,
+        "stdev_ms": 0.014912514730971072
+      }
+    },
+    {
+      "scheme": "Falcon-1024",
+      "claimed_nist_level": 5,
+      "library_public_key_bytes": 1793,
+      "library_secret_key_bytes": 2305,
+      "library_max_signature_bytes": 1462,
+      "measured_public_key_bytes": 1793,
+      "measured_secret_key_bytes": 2305,
+      "measured_signature_bytes_min": 1263,
+      "measured_signature_bytes_max": 1280,
+      "measured_signature_bytes_mean": 1270.675,
+      "measured_signature_bytes_median": 1270.5,
+      "iterations": {
+        "warmup": 3,
+        "keygen": 40,
+        "sign": 80,
+        "verify": 80
+      },
+      "keygen": {
+        "mean_ms": 34.257896400026766,
+        "median_ms": 30.746777499985,
+        "min_ms": 23.167345000047135,
+        "max_ms": 55.152938999981416,
+        "stdev_ms": 8.723827934542252
+      },
+      "sign": {
+        "mean_ms": 0.8035097874852681,
+        "median_ms": 0.7855820000486347,
+        "min_ms": 0.6890249999287335,
+        "max_ms": 1.375956999936534,
+        "stdev_ms": 0.10230010925804732
+      },
+      "verify": {
+        "mean_ms": 0.16929793750364297,
+        "median_ms": 0.18324249992929253,
+        "min_ms": 0.109098999928392,
+        "max_ms": 0.2271000000746426,
+        "stdev_ms": 0.02907291428096079
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Cryptography is provided by Open Quantum Safe, not by this repository.
+# liboqs-python 0.17.0 targets liboqs 0.17.0.
+liboqs-python==0.17.0
+pytest==9.2.0
