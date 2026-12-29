@@ -449,6 +449,18 @@ conditions.
 liboqs is a prototyping library. It is the right tool for this comparison and
 the wrong tool to embed in a production wallet without an independent review.
 
+## Benchmark engine (Phase 2)
+
+`python -m pqsig.engine` runs key generation, signing, and verification
+timings, records key and signature sizes and ops/s, and optionally runs the
+existing peak-RSS memory measurement. `benchmark.py` and `memory.py` remain
+available and unchanged in behaviour.
+
+```bash
+python -m pqsig.engine --json-out results/engine.json
+python -m pqsig.engine --skip-memory --keygen-iters 20 --sign-iters 20 --verify-iters 20
+```
+
 ## Security testing (Phase 1)
 
 `tests/test_security_phase1.py` checks the liboqs-python wrapper for every
@@ -530,7 +542,7 @@ erc4337_cost.py      # calldata gas + verification gas model
 scripts/             # liboqs fixture generation and ML-DSA key expansion
 evm/                 # Foundry tests for the vendored verifiers
 third_party/         # pinned copies of published verifiers and licenses
-pqsig/               # scheme metadata, stats, calldata helpers
+pqsig/               # scheme metadata, stats, calldata helpers, benchmark engine
 tests/               # pytest round-trip, negative, robustness, and Phase 1 security cases
 CHANGELOG.md         # phase-by-phase change log
 results/             # JSON dumps from the measurement scripts

@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 2 — Benchmark engine
+
+- Added `pqsig.engine`, a CLI that runs the existing timing and memory
+  measurements and writes one combined JSON result.
+- `benchmark.py` and `memory.py` still work as before. The engine calls
+  their measurement functions rather than replacing them.
+
 ## Phase 1 — Security testing
 
 - Added `tests/test_security_phase1.py` for key freshness, varied messages,
