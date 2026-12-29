@@ -77,12 +77,25 @@ python calldata_cost.py --json-out results/calldata.json
 pytest -q
 ```
 
+Onchain verification needs Foundry, Node, and the vendored helpers:
+
+```bash
+npm install --omit=dev --prefix third_party/ETHDILITHIUM/js
+forge install foundry-rs/forge-std --no-commit --root evm
+python scripts/prepare_onchain_vectors.py
+(cd evm && forge test --match-contract MLDSAVerifyTest -vv)
+(cd evm && FOUNDRY_PROFILE=falcon forge test --match-contract FalconVerifyTest -vv)
+python onchain_gas.py --samples 5 --json-out results/onchain_gas.json
+python erc4337_cost.py --json-out results/erc4337_cost.json
+```
+
 `demo.py` exits 0 only if every scheme verifies a real signature and rejects
 both a tampered message and a tampered signature.
 
-`benchmark.py` defaults to 5 warmup rounds, 100 key generations, 200
-signatures, and 200 verifications per parameter set. Override with
+`benchmark.py` defaults to 10 warmup rounds, 300 key generations, 500
+signatures, and 500 verifications per parameter set. Override with
 `--keygen-iters`, `--sign-iters`, `--verify-iters`, and `--warmup`.
+Timings are from one process on a shared cloud VM, with no CPU pinning.
 
 ## Data sizes
 
@@ -91,7 +104,7 @@ environment. They are **not** copied from a datasheet.
 
 Measured with `python benchmark.py --json-out results/benchmark.json` on
 Linux x86_64, Python 3.12.3, liboqs-python 0.17.0, liboqs 0.17.0.
-Iterations: 5 warmup, 100 keygen, 200 sign, 200 verify. Message length: 34
+Iterations: 10 warmup, 300 keygen, 500 sign, 500 verify. Message length: 34
 bytes. The raw dump is in [`results/benchmark.json`](results/benchmark.json).
 
 | Scheme | NIST level | Public key | Secret key | Signature min | Signature max | Signature mean | Signature median | Library max sig |
@@ -99,8 +112,8 @@ bytes. The raw dump is in [`results/benchmark.json`](results/benchmark.json).
 | ML-DSA-44 | 2 | 1312 | 2560 | 2420 | 2420 | 2420.0 | 2420.0 | 2420 |
 | ML-DSA-65 | 3 | 1952 | 4032 | 3309 | 3309 | 3309.0 | 3309.0 | 3309 |
 | ML-DSA-87 | 5 | 2592 | 4896 | 4627 | 4627 | 4627.0 | 4627.0 | 4627 |
-| Falcon-512 | 1 | 897 | 1281 | 650 | 661 | 655.2 | 655.0 | 752 |
-| Falcon-1024 | 5 | 1793 | 2305 | 1264 | 1280 | 1270.6 | 1271.0 | 1462 |
+| Falcon-512 | 1 | 897 | 1281 | 649 | 662 | 655.0 | 655.0 | 752 |
+| Falcon-1024 | 5 | 1793 | 2305 | 1261 | 1280 | 1270.5 | 1270.0 | 1462 |
 
 All sizes are bytes. ML-DSA encodings are fixed-length. Falcon signatures
 from liboqs’s unpadded `Falcon-512` / `Falcon-1024` identifiers are
@@ -136,26 +149,25 @@ and p50 are the more stable figures.
 
 | Scheme | Op | Mean ms | Median ms | p50 ms | p95 ms | p99 ms | ops/s from mean | ops/s from median |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| ML-DSA-44 | keygen | 0.047 | 0.034 | 0.034 | 0.047 | 0.396 | 21197.3 | 29252.2 |
-| ML-DSA-44 | sign | 0.104 | 0.081 | 0.079 | 0.247 | 0.418 | 9640.1 | 12407.6 |
-| ML-DSA-44 | verify | 0.031 | 0.030 | 0.030 | 0.034 | 0.052 | 32718.1 | 33428.6 |
-| ML-DSA-65 | keygen | 0.051 | 0.053 | 0.053 | 0.056 | 0.066 | 19606.0 | 18867.9 |
-| ML-DSA-65 | sign | 0.179 | 0.135 | 0.135 | 0.385 | 0.886 | 5583.0 | 7418.2 |
-| ML-DSA-65 | verify | 0.060 | 0.061 | 0.061 | 0.067 | 0.084 | 16804.0 | 16273.8 |
-| ML-DSA-87 | keygen | 0.096 | 0.095 | 0.095 | 0.113 | 0.171 | 10399.1 | 10487.9 |
-| ML-DSA-87 | sign | 0.211 | 0.162 | 0.162 | 0.451 | 0.760 | 4730.7 | 6170.9 |
-| ML-DSA-87 | verify | 0.115 | 0.092 | 0.092 | 0.126 | 0.458 | 8682.0 | 10906.3 |
-| Falcon-512 | keygen | 12.549 | 11.472 | 11.415 | 19.637 | 29.837 | 79.7 | 87.2 |
-| Falcon-512 | sign | 0.321 | 0.297 | 0.297 | 0.394 | 0.522 | 3114.5 | 3369.0 |
-| Falcon-512 | verify | 0.073 | 0.065 | 0.065 | 0.083 | 0.226 | 13619.4 | 15313.6 |
-| Falcon-1024 | keygen | 28.053 | 26.291 | 26.178 | 45.540 | 56.092 | 35.6 | 38.0 |
-| Falcon-1024 | sign | 0.737 | 0.722 | 0.722 | 0.974 | 2.444 | 1356.0 | 1385.4 |
-| Falcon-1024 | verify | 0.172 | 0.177 | 0.177 | 0.194 | 0.211 | 5819.2 | 5654.1 |
+| ML-DSA-44 | keygen | 0.044 | 0.040 | 0.040 | 0.052 | 0.121 | 22865.7 | 25080.9 |
+| ML-DSA-44 | sign | 0.135 | 0.104 | 0.104 | 0.284 | 0.606 | 7402.6 | 9653.3 |
+| ML-DSA-44 | verify | 0.041 | 0.041 | 0.041 | 0.046 | 0.060 | 24483.5 | 24622.7 |
+| ML-DSA-65 | keygen | 0.066 | 0.064 | 0.064 | 0.077 | 0.122 | 15209.0 | 15527.2 |
+| ML-DSA-65 | sign | 0.182 | 0.143 | 0.142 | 0.390 | 0.612 | 5494.1 | 6988.1 |
+| ML-DSA-65 | verify | 0.066 | 0.063 | 0.063 | 0.071 | 0.113 | 15153.5 | 15824.8 |
+| ML-DSA-87 | keygen | 0.104 | 0.096 | 0.096 | 0.145 | 0.276 | 9647.8 | 10461.9 |
+| ML-DSA-87 | sign | 0.230 | 0.191 | 0.191 | 0.476 | 0.668 | 4346.4 | 5227.5 |
+| ML-DSA-87 | verify | 0.098 | 0.093 | 0.093 | 0.116 | 0.271 | 10194.4 | 10807.8 |
+| Falcon-512 | keygen | 11.745 | 10.752 | 10.745 | 20.085 | 26.517 | 85.1 | 93.0 |
+| Falcon-512 | sign | 0.407 | 0.398 | 0.398 | 0.471 | 0.565 | 2454.1 | 2511.9 |
+| Falcon-512 | verify | 0.103 | 0.099 | 0.099 | 0.123 | 0.202 | 9726.8 | 10096.1 |
+| Falcon-1024 | keygen | 31.526 | 29.266 | 29.253 | 52.201 | 62.003 | 31.7 | 34.2 |
+| Falcon-1024 | sign | 0.595 | 0.585 | 0.584 | 0.757 | 0.953 | 1682.1 | 1708.1 |
+| Falcon-1024 | verify | 0.126 | 0.137 | 0.137 | 0.160 | 0.192 | 7938.1 | 7278.1 |
 
-In this run, ML-DSA-44 key generation had a 0.034 ms median and a 0.396 ms
-p99, which pulled the mean to 0.047 ms. That is measurement noise on a shared
-VM, not a property of the algorithm. Re-run the script on the machine you
-care about before treating any timing as portable.
+This run used a shared cloud VM with no CPU pinning. The mean can sit above
+the median when the host is noisy. Re-run the script on the machine you care
+about before treating any timing as portable.
 
 Falcon key generation is much slower than ML-DSA key generation in this
 library. Signing and verification are closer, and verification is the
@@ -163,50 +175,53 @@ operation an onchain checker would repeat.
 
 ## Memory usage
 
-`memory.py` measures each scheme and operation in a fresh subprocess. After
-importing liboqs and doing one warmup keygen/sign/verify, it records a
-baseline, repeats the chosen operation 20 times, and reports:
+`memory.py` measures each operation in a fresh subprocess and reports peak
+RSS from `resource.getrusage(ru_maxrss)`.
 
-- **tracemalloc peak**: peak Python-heap allocations during the measured
-  loop. This **does not** see allocations made inside native liboqs C code.
-- **VmRSS / VmHWM**: process resident set and high-water mark from
-  `/proc/self/status` on Linux. These **do** include native allocations, but
-  they are process-wide and noisy. A zero delta means RSS did not grow at
-  1 KiB resolution after warmup; it does **not** mean the operation uses no
-  memory.
-- **ru_maxrss**: process peak RSS from `resource.getrusage`. Same caveats as
-  VmHWM.
+- **Keygen baseline**: import liboqs and construct the Signature objects.
+- **Sign baseline**: that import, plus one key generation.
+- **Verify baseline**: the sign baseline, plus one signature.
+- **Delta**: operation-process peak minus the matching baseline-process peak.
 
-The table reports medians across 5 subprocess trials.
+A zero or negative delta means the operation did not raise peak RSS above
+that baseline. It does **not** mean the operation allocates nothing. Sign
+and verify mostly reuse memory already touched by key generation, and
+separate subprocesses do not share an identical peak, so a small negative
+median is measurement noise rather than a memory release.
+
+tracemalloc still reports only the Python heap. Native liboqs allocations
+show up in `ru_maxrss` only when they raise the process peak. This is not a
+native allocator profile.
+
+The table reports medians across 7 subprocess trials.
 
 Measured with `python memory.py --json-out results/memory.json` on the same
 host and library versions as the benchmark. Raw dump:
 [`results/memory.json`](results/memory.json).
 
-| Scheme | Op | tracemalloc peak (bytes) | VmRSS after (KiB) | VmHWM after (KiB) | VmRSS delta (KiB) | VmHWM delta (KiB) |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| ML-DSA-44 | keygen | 11282 | 25332 | 25332 | 0 | 0 |
-| ML-DSA-44 | sign | 14185 | 25380 | 25380 | 0 | 0 |
-| ML-DSA-44 | verify | 14300 | 25336 | 25336 | 0 | 0 |
-| ML-DSA-65 | keygen | 15506 | 25372 | 25372 | 0 | 0 |
-| ML-DSA-65 | sign | 16852 | 25432 | 25432 | 0 | 0 |
-| ML-DSA-65 | verify | 15829 | 25436 | 25436 | 0 | 0 |
-| ML-DSA-87 | keygen | 18514 | 25396 | 25396 | 0 | 0 |
-| ML-DSA-87 | sign | 20806 | 25376 | 25376 | 0 | 0 |
-| ML-DSA-87 | verify | 17787 | 25400 | 25400 | 0 | 0 |
-| Falcon-512 | keygen | 7893 | 25512 | 25512 | 0 | 0 |
-| Falcon-512 | sign | 8992 | 25504 | 25504 | 0 | 0 |
-| Falcon-512 | verify | 12119 | 25508 | 25508 | 0 | 0 |
-| Falcon-1024 | keygen | 11734 | 25556 | 25556 | 0 | 0 |
-| Falcon-1024 | sign | 10937 | 25544 | 25544 | 0 | 0 |
-| Falcon-1024 | verify | 13630 | 25544 | 25544 | 0 | 0 |
+| Scheme | Op | tracemalloc peak (bytes) | Baseline peak RSS (bytes) | Operation peak RSS (bytes) | Peak RSS delta (bytes) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| ML-DSA-44 | keygen | 13043 | 23027712 | 25587712 | 2560000 |
+| ML-DSA-44 | sign | 12860 | 25706496 | 25739264 | 45056 |
+| ML-DSA-44 | verify | 14812 | 25718784 | 25559040 | -151552 |
+| ML-DSA-65 | keygen | 15795 | 23027712 | 25726976 | 2699264 |
+| ML-DSA-65 | sign | 14638 | 25747456 | 25763840 | 12288 |
+| ML-DSA-65 | verify | 16341 | 25731072 | 25739264 | 40960 |
+| ML-DSA-87 | keygen | 17939 | 23027712 | 25755648 | 2727936 |
+| ML-DSA-87 | sign | 17274 | 25759744 | 25792512 | 45056 |
+| ML-DSA-87 | verify | 18299 | 25739264 | 25731072 | 114688 |
+| Falcon-512 | keygen | 10933 | 23027712 | 25903104 | 2875392 |
+| Falcon-512 | sign | 9426 | 25886720 | 25915392 | 16384 |
+| Falcon-512 | verify | 12629 | 25894912 | 25833472 | 24576 |
+| Falcon-1024 | keygen | 13750 | 23027712 | 25919488 | 2891776 |
+| Falcon-1024 | sign | 10753 | 25894912 | 25915392 | 20480 |
+| Falcon-1024 | verify | 14142 | 25911296 | 25911296 | -8192 |
 
-In this run, repeating keygen, sign, or verify after warmup did not raise
-process RSS or the high-water mark. The ~25 MiB RSS figures are the whole
-Python + liboqs process, not the working set of one signature. The
-tracemalloc peaks are only the Python objects created around the liboqs
-call. Neither column is a substitute for a native allocator profile of
-liboqs itself.
+Key generation raised median peak RSS by about 2.6–2.9 MB above the
+import-only baseline. After a key already exists, one more sign or verify
+changed median peak RSS by only tens of kilobytes, and two verify medians
+were slightly negative. The ~25 MB figures are the whole Python + liboqs
+process. They are not the working set of one signature.
 
 ## How ML-DSA and Falcon differ
 
@@ -287,11 +302,11 @@ also with signature length. Raw dump:
 
 | Scheme | Public key bytes | Public key zero / nonzero | Public key gas | Signature gas min | Signature gas median | Signature gas max | Public key + signature gas median |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| ML-DSA-44 | 1312 | 4 / 1308 | 20944 | 38108 | 38396 | 38624 | 59340 |
-| ML-DSA-65 | 1952 | 6 / 1946 | 31160 | 52416 | 52584 | 52824 | 83744 |
-| ML-DSA-87 | 2592 | 11 / 2581 | 41340 | 73408 | 73600 | 73732 | 114940 |
-| Falcon-512 | 897 | 5 / 892 | 14292 | 10416 | 10468 | 10560 | 24760 |
-| Falcon-1024 | 1793 | 4 / 1789 | 28640 | 20196 | 20314 | 20404 | 48954 |
+| ML-DSA-44 | 1312 | 4 / 1308 | 20944 | 38204 | 38384 | 38564 | 59328 |
+| ML-DSA-65 | 1952 | 10 / 1942 | 31112 | 52464 | 52584 | 52812 | 83696 |
+| ML-DSA-87 | 2592 | 11 / 2581 | 41340 | 73360 | 73576 | 73792 | 114916 |
+| Falcon-512 | 897 | 4 / 893 | 14304 | 10352 | 10450 | 10528 | 24754 |
+| Falcon-1024 | 1793 | 8 / 1785 | 28592 | 20204 | 20310 | 20404 | 48902 |
 
 If the public key is already stored by the account, only the signature
 calldata is paid on each verification. If the key travels with the
@@ -308,16 +323,101 @@ Two later Ethereum rules can change the bill for some transactions:
   README, that proposal was still in Last Call, not a claim about current
   mainnet pricing.
 
-### Full verification gas (not measured here)
+### Measured verification gas
 
-This repository does **not** deploy a Solidity verifier and does **not**
-measure EVM execution gas. Full onchain verification cost is
-implementation-specific: it depends on the Solidity or Yul code, the hash
-function (SHAKE versus Keccak), whether the public key is expanded onchain
-or supplied already expanded, the compiler and optimizer, and the EVM
-version.
+These numbers were measured in this repository. A gas figure is reported
+only after the same Foundry run accepted a real liboqs signature and
+rejected a tampered signature and a wrong message.
 
-Published figures from the implementers, **not re-measured here**:
+The verifiers are pinned copies of published contracts, not rewrites. See
+[`third_party/PROVENANCE.md`](third_party/PROVENANCE.md).
+
+| Scheme | Verifier | Commit | Compiler | EVM | Key input | Median gas | Min | Max |
+| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| ML-DSA-44 | ZKNox `ZKNOX_dilithium` | `5013754f621833f1aaf7c2dd40cffb5dd363bf76` | solc 0.8.30, via IR, 1,000,000 optimizer runs | Osaka | expanded 21,216-byte key in calldata | 518,255 | 517,898 | 518,700 |
+| ML-DSA-65 | ZKNox `ZKNOX_dilithium65` | same | same | Osaka | expanded 38,112-byte key in calldata | 670,210 | 669,974 | 670,548 |
+| ML-DSA-87 | ZKNox `ZKNOX_dilithium87` | same | same | Osaka | expanded 67,680-byte key in calldata | 1,043,991 | 1,043,387 | 1,044,330 |
+| Falcon-512 | ZKNox `ZKNOX_falcon` | `70ba38a006fd1d4b7cb916cdc6cc13b898fe02a3` | solc 0.8.25, 10,000 optimizer runs | Cancun | compacted NTT key and compacted signature, converted with the published ETHFALCON helpers | 3,494,569 | 3,494,569 | 3,725,029 |
+
+Each median is from 5 independently generated liboqs signatures, measured
+with Foundry 1.11.0. The gas is `gasleft()` around the verifier call from
+the test contract. It includes the CALL and, for ML-DSA, the Keccak helper
+STATICCALLs. It excludes the 21,000 gas transaction base cost and calldata.
+
+ML-DSA signatures are the raw FIPS 204 bytes from liboqs, with an empty
+context. The FIPS public key is expanded off-chain by the published
+ETHDILITHIUM JavaScript helpers before the call. Falcon-512 liboqs output
+is the NIST public key (`0x09`, 897 bytes) and a detached compressed
+signature (`0x39`). The verifier does not take those bytes directly, so the
+test converts them with the published ETHFALCON decoders, NTT, and
+compaction helpers, then measures only `verify`.
+
+Falcon-512 gas was not constant across signatures: three samples cost
+3,494,569 and two cost about 3.72 million. The table reports the median and
+the observed range.
+
+**Falcon-1024 was not measured.** The vendored ETHFALCON `main` verifier is
+Falcon-512 only. No Falcon-1024 verifier on that commit was confirmed
+against liboqs output, so this repository reports no Falcon-1024 gas.
+
+Reproduce with the Foundry commands in [Run](#run). Raw dump:
+[`results/onchain_gas.json`](results/onchain_gas.json).
+
+### ERC-4337 authorization cost
+
+This is a narrow model of one smart-account signature check:
+
+`authorization gas = EIP-2028 calldata gas + verification gas`
+
+Measured inputs: the calldata bytes below, and the ML-DSA / Falcon-512
+verification medians above. Cited input: `ecrecover` costs 3,000 gas
+([Ethereum Yellow Paper](https://ethereum.github.io/yellowpaper/paper.pdf)
+precompile schedule). A Foundry wrapper around `ecrecover` measured 3,859
+gas in this repo; the table uses the cited 3,000 gas precompile cost, not
+that wrapper measurement.
+
+Assumptions:
+
+- The account already exists. Key registration is not included.
+- "Stored key" means the account already holds the key form the verifier
+  needs: the expanded ML-DSA key, or the compacted Falcon NTT key. Only the
+  signature form consumed by that verifier is posted.
+- "Key sent" means those key bytes travel in the same calldata as the
+  signature.
+- ECDSA posts a 65-byte signature and recovers the key. The measured
+  signature in this run had 65 non-zero bytes.
+- Excluded: the 21,000 gas base cost, ERC-4337 EntryPoint overhead, bundler
+  fees, storage reads and writes, rollup L1 data fees, and the EIP-7623 /
+  EIP-7976 calldata floors.
+
+| Scenario | Calldata bytes | Calldata gas | Verification gas | Verification source | Authorization gas |
+| --- | ---: | ---: | ---: | --- | ---: |
+| ECDSA, stored key | 65 | 1,040 | 3,000 | cited `ecrecover` | 4,040 |
+| ML-DSA-44, stored expanded key | 2,420 | 38,300 | 518,255 | measured here | 556,555 |
+| ML-DSA-44, expanded key sent | 23,636 | 307,508 | 518,255 | measured here | 825,763 |
+| ML-DSA-65, stored expanded key | 3,309 | 52,500 | 670,210 | measured here | 722,710 |
+| ML-DSA-65, expanded key sent | 41,421 | 536,292 | 670,210 | measured here | 1,206,502 |
+| ML-DSA-87, stored expanded key | 4,627 | 73,720 | 1,043,991 | measured here | 1,117,711 |
+| ML-DSA-87, expanded key sent | 72,307 | 932,656 | 1,043,991 | measured here | 1,976,647 |
+| Falcon-512, stored compacted key | 1,064 | 14,456 | 3,494,569 | measured here | 3,509,025 |
+| Falcon-512, compacted key sent | 2,088 | 30,636 | 3,494,569 | measured here | 3,525,205 |
+
+For a user paying this authorization cost, ECDSA remains far cheaper on
+today's EVM because recovery is a 3,000 gas precompile and the signature is
+65 bytes. Among the measured post-quantum options, ML-DSA-44 with a stored
+expanded key is the lowest measured authorization cost, and Falcon-512 is
+dominated by the roughly 3.5 million gas NIST verifier rather than by its
+short signature. Sending the expanded ML-DSA key on every operation adds
+hundreds of thousands of calldata gas. These totals are not a full
+UserOperation fee.
+
+Raw dump: [`results/erc4337_cost.json`](results/erc4337_cost.json).
+
+### Previously published verification gas (not the numbers used above)
+
+The measured table above is what this repository uses. The figures below
+are earlier published claims from the implementers, kept for comparison.
+They were **not** the inputs to the ERC-4337 table.
 
 | Scheme | Implementation | Published gas | Conditions stated by the source |
 | --- | --- | --- | --- |
@@ -365,8 +465,16 @@ the wrong tool to embed in a production wallet without an independent review.
 GitHub Actions workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
 installs a compiler, CMake, and OpenSSL headers, installs
 `liboqs-python==0.17.0`, imports liboqs (building it on first use), runs
-`demo.py`, and runs `pytest`. The matrix is Ubuntu with Python 3.10, 3.11,
-3.12, and 3.13, plus macOS with Python 3.12.
+`demo.py`, and runs `pytest`. The required matrix is Ubuntu with Python
+3.10, 3.11, 3.12, and 3.13. A separate Foundry job generates liboqs
+fixtures and checks that the vendored verifiers accept those signatures and
+reject tampered ones.
+
+A macOS Python 3.12 job is present but non-blocking
+(`continue-on-error: true`, 15 minute timeout). Earlier runs on this
+repository were cancelled because a hosted macOS runner was not acquired.
+This README does not claim that macOS is verified unless that job actually
+passes.
 
 ## Project layout
 
@@ -375,6 +483,11 @@ demo.py              # keygen / sign / verify / tamper demo
 benchmark.py         # sizes, timings, percentiles, throughput
 memory.py            # tracemalloc + process RSS measurements
 calldata_cost.py     # EIP-2028 calldata gas from real byte arrays
+onchain_gas.py       # Foundry gas measurement for vendored verifiers
+erc4337_cost.py      # calldata gas + verification gas model
+scripts/             # liboqs fixture generation and ML-DSA key expansion
+evm/                 # Foundry tests for the vendored verifiers
+third_party/         # pinned copies of published verifiers and licenses
 pqsig/               # scheme metadata, stats, calldata helpers
 tests/               # pytest round-trip, negative, and robustness cases
 results/             # JSON dumps from the measurement scripts

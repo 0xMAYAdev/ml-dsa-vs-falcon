@@ -1,0 +1,30 @@
+[profile.default]
+src = "src"
+test = "test/mldsa"
+out = "out"
+libs = ["lib"]
+optimizer = true
+optimizer_runs = 1000000
+via_ir = true
+solc_version = "0.8.30"
+evm_version = "osaka"
+allow_paths = ["../third_party", "third_party"]
+fs_permissions = [
+    { access = "read", path = "./fixtures" },
+    { access = "read", path = "./third_party/ETHDILITHIUM/test" },
+]
+
+# Matches the published ETHFALCON main-branch profile used for ZKNOX_falcon.
+[profile.falcon]
+src = "src"
+test = "test/falcon"
+out = "out-falcon"
+libs = ["lib"]
+optimizer = true
+optimizer_runs = 10000
+solc_version = "0.8.25"
+evm_version = "cancun"
+allow_paths = ["../third_party", "third_party"]
+fs_permissions = [
+    { access = "read-write", path = "./fixtures" },
+]

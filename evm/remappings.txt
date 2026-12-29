@@ -1,0 +1,3 @@
+forge-std/=lib/forge-std/src/
+InterfaceVerifier/=../third_party/InterfaceVerifier/src/
+sstore2/=../third_party/sstore2/contracts/

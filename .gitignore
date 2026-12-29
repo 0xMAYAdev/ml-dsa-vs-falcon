@@ -25,6 +25,18 @@ dist/
 # Local liboqs install created by liboqs-python
 _oqs/
 
+# Foundry build output and installed test libraries
+evm/out/
+evm/out-falcon/
+evm/cache/
+evm/lib/
+evm/broadcast/
+
+# Generated on-chain fixtures and JS helper dependencies
+evm/fixtures/*.hex
+evm/fixtures/*.json
+third_party/ETHDILITHIUM/js/node_modules/
+
 # Editor / OS
 .idea/
 .vscode/

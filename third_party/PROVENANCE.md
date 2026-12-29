@@ -1,0 +1,37 @@
+# Vendored verifier provenance
+
+These trees are pinned copies of published verifier sources. They are not
+rewritten implementations. Local files outside `third_party/` only deploy
+the contracts, convert encodings with the publishers' own helpers, and
+measure gas.
+
+## ZKNoxHQ/ETHDILITHIUM
+
+- URL: https://github.com/ZKNoxHQ/ETHDILITHIUM
+- Commit: `5013754f621833f1aaf7c2dd40cffb5dd363bf76`
+- License: MIT, copyright 2025 ZKNoxHQ (`ETHDILITHIUM/LICENSE`)
+- Used contracts: `ZKNOX_dilithium`, `ZKNOX_dilithium65`, `ZKNOX_dilithium87`
+- Helper runtime: `test/f1600_170.hex`
+- Key expansion helpers: `js/utils_mldsa.js`, `js/mldsa65.js`, `js/mldsa87.js`, `js/ntt_mldsa.js`
+
+## ZKNoxHQ/ETHFALCON
+
+- URL: https://github.com/ZKNoxHQ/ETHFALCON
+- Commit: `70ba38a006fd1d4b7cb916cdc6cc13b898fe02a3` (`main`)
+- License: MIT, copyright 2025 ZKNOX (`ETHFALCON/LICENSE.txt`)
+- Used contract: `ZKNOX_falcon` (NIST SHAKE256 hash-to-point)
+- Encoding helpers used only to bridge liboqs bytes into the verifier's compacted inputs: `ZKNOX_falcon_encodings.sol`, `ZKNOX_falcon_utils.sol`, `ZKNOX_NTT_falcon.sol`
+- Falcon-1024 is not in this `main` commit. No Falcon-1024 gas is reported.
+
+## ZKNOXHQ/InterfaceVerifier
+
+- URL: https://github.com/ZKNOXHQ/InterfaceVerifier
+- Commit: `5ec0596c7fad2fcdde8bdb2dd50565858c84007c` (the revision pinned by ETHDILITHIUM)
+- License: MIT (`InterfaceVerifier/LICENSE`)
+
+## 0xsequence/sstore2
+
+- URL: https://github.com/0xsequence/sstore2
+- Commit: `0a28fe61b6e81de9a05b462a24b9f4ba8c70d5b7` (the revision pinned by ETHDILITHIUM)
+- License: MIT (`sstore2/LICENSE.md`)
+- Required because `ZKNOX_falcon` imports SSTORE2. The measurement calls `verify`, not `setKey`.

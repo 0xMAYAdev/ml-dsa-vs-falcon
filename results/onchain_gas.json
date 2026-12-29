@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "measured_in_this_repo": true,
+    "forge": "forge Version: 1.11.0",
+    "samples": 5,
+    "mldsa": {
+      "verifier": "ZKNoxHQ/ETHDILITHIUM",
+      "commit": "5013754f621833f1aaf7c2dd40cffb5dd363bf76",
+      "contracts": [
+        "ZKNOX_dilithium",
+        "ZKNOX_dilithium65",
+        "ZKNOX_dilithium87"
+      ],
+      "solc": "0.8.30",
+      "evm_version": "osaka",
+      "via_ir": true,
+      "optimizer_runs": 1000000,
+      "public_key": "expanded off-chain with the published ETHDILITHIUM JS helpers; expanded key passed in calldata",
+      "signature": "raw liboqs FIPS 204 signature",
+      "message": "raw message bytes, empty context",
+      "helper": "test/f1600_170.hex, code hash 0xc81c32521076a8d972e911488f29316721043e88b33e02914caae8432b89c20b",
+      "gas_scope": "gasleft() around verify(pk, message, signature, empty context) from the Foundry test contract; includes the CALL and helper STATICCALLs; excludes the 21000 transaction base cost and calldata"
+    },
+    "falcon512": {
+      "verifier": "ZKNoxHQ/ETHFALCON",
+      "commit": "70ba38a006fd1d4b7cb916cdc6cc13b898fe02a3",
+      "contract": "ZKNOX_falcon",
+      "solc": "0.8.25",
+      "evm_version": "cancun",
+      "via_ir": false,
+      "optimizer_runs": 10000,
+      "public_key": "liboqs NIST key decompressed, NTT-transformed, and compacted with published ETHFALCON helpers before verify; compacted key passed in memory",
+      "signature": "liboqs detached compressed signature (header 0x39) decompressed and compacted with published ETHFALCON helpers before verify",
+      "hash": "NIST SHAKE256 hash-to-point, not the Keccak ETHFALCON variant",
+      "gas_scope": "gasleft() around verify(message, salt, compacted s2, compacted ntth); excludes off-chain/test conversion, the 21000 base cost, and calldata"
+    },
+    "falcon1024": {
+      "measured": false,
+      "reason": "The vendored ETHFALCON main-branch verifier ZKNOX_falcon is Falcon-512 only. No Falcon-1024 verifier on that commit was confirmed against liboqs output, so no gas number is reported."
+    },
+    "ecdsa": {
+      "precompile_gas_cited": 3000,
+      "citation": "Ethereum execution specs / Yellow Paper: ecrecover precompile costs 3000 gas",
+      "wrapper_gas_note": "ecrecover_wrapper_gas is the measured cost of a Solidity call that invokes ecrecover; it is larger than the 3000 gas precompile charge"
+    }
+  },
+  "results": {
+    "ML-DSA-44": {
+      "samples": [
+        518700,
+        518377,
+        518054,
+        518255,
+        517898
+      ],
+      "min": 517898,
+      "median": 518255,
+      "max": 518700
+    },
+    "ML-DSA-65": {
+      "samples": [
+        670164,
+        669974,
+        670548,
+        670210,
+        670495
+      ],
+      "min": 669974,
+      "median": 670210,
+      "max": 670548
+    },
+    "ML-DSA-87": {
+      "samples": [
+        1043581,
+        1043387,
+        1044330,
+        1044163,
+        1043991
+      ],
+      "min": 1043387,
+      "median": 1043991,
+      "max": 1044330
+    },
+    "Falcon-512": {
+      "samples": [
+        3494569,
+        3494569,
+        3494569,
+        3725029,
+        3721007
+      ],
+      "min": 3494569,
+      "median": 3494569,
+      "max": 3725029
+    },
+    "ECDSA-ecrecover-wrapper": {
+      "samples": [
+        3859,
+        3859,
+        3859,
+        3859,
+        3859
+      ],
+      "min": 3859,
+      "median": 3859,
+      "max": 3859
+    }
+  }
+}

@@ -146,6 +146,7 @@ def print_report(results: list[dict[str, object]], meta: dict[str, object]) -> N
     )
     print(f"message length: {meta['message_bytes']} bytes")
     print("percentiles: nearest-rank")
+    print("conditions: shared VM, no CPU pinning; mean can exceed median when the host is noisy")
     print()
     print("data sizes in bytes")
     print(
@@ -188,10 +189,10 @@ def print_report(results: list[dict[str, object]], meta: dict[str, object]) -> N
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--keygen-iters", type=int, default=100)
-    parser.add_argument("--sign-iters", type=int, default=200)
-    parser.add_argument("--verify-iters", type=int, default=200)
-    parser.add_argument("--warmup", type=int, default=5)
+    parser.add_argument("--keygen-iters", type=int, default=300)
+    parser.add_argument("--sign-iters", type=int, default=500)
+    parser.add_argument("--verify-iters", type=int, default=500)
+    parser.add_argument("--warmup", type=int, default=10)
     parser.add_argument(
         "--json-out",
         type=Path,
@@ -217,6 +218,12 @@ def main() -> int:
         "message_bytes": len(MESSAGE),
         "percentile_method": "nearest-rank",
         "schemes": list(SCHEMES),
+        "measurement_conditions": [
+            "single process on a shared cloud VM",
+            "no CPU pinning and no isolated core",
+            "timings use time.perf_counter",
+            "mean, median, and nearest-rank p50/p95/p99 are all reported because shared-VM noise can inflate the mean",
+        ],
     }
 
     results = [
