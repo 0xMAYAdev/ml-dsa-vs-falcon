@@ -11,7 +11,8 @@
       "account storage reads and writes",
       "rollup L1 data fees",
       "EIP-7623 and EIP-7976 calldata floors"
-    ]
+    ],
+    "experimental_calldata_source": "packed salt, compacted s2, and subring key words from scripts/convert_falcon_subring.py"
   },
   "rows": [
     {
@@ -103,6 +104,46 @@
       "verification_gas": 3719803,
       "verification_gas_source": "measured median verify gas in this repo, 3719803",
       "authorization_gas": 3750367
+    },
+    {
+      "scenario": "experimental ZKNOX_falcon8 stored subring key",
+      "calldata_bytes": 1064,
+      "calldata_zero_bytes": 241,
+      "calldata_nonzero_bytes": 823,
+      "eip2028_calldata_gas": 14132,
+      "verification_gas": 336175,
+      "verification_gas_source": "measured median verify gas in this repo, 336175; experimental and unaudited",
+      "authorization_gas": 350307
+    },
+    {
+      "scenario": "experimental ZKNOX_falcon8 subring key sent with signature",
+      "calldata_bytes": 2088,
+      "calldata_zero_bytes": 249,
+      "calldata_nonzero_bytes": 1839,
+      "eip2028_calldata_gas": 30420,
+      "verification_gas": 336175,
+      "verification_gas_source": "measured median verify gas in this repo, 336175; experimental and unaudited",
+      "authorization_gas": 366595
+    },
+    {
+      "scenario": "experimental ZKNOX_falcon1024 stored subring key",
+      "calldata_bytes": 2088,
+      "calldata_zero_bytes": 445,
+      "calldata_nonzero_bytes": 1643,
+      "eip2028_calldata_gas": 28068,
+      "verification_gas": 646597,
+      "verification_gas_source": "measured median verify gas in this repo, 646597; experimental and unaudited",
+      "authorization_gas": 674665
+    },
+    {
+      "scenario": "experimental ZKNOX_falcon1024 subring key sent with signature",
+      "calldata_bytes": 4136,
+      "calldata_zero_bytes": 463,
+      "calldata_nonzero_bytes": 3673,
+      "eip2028_calldata_gas": 60620,
+      "verification_gas": 646597,
+      "verification_gas_source": "measured median verify gas in this repo, 646597; experimental and unaudited",
+      "authorization_gas": 707217
     }
   ]
 }

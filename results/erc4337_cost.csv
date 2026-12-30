@@ -8,3 +8,7 @@ ML-DSA-87 stored expanded key,4627,73756,1043946,1117702
 ML-DSA-87 expanded key sent in calldata,72307,932896,1043946,1976842
 Falcon-512 stored compacted key,1064,14324,3719803,3734127
 Falcon-512 compacted key sent with signature,2088,30564,3719803,3750367
+experimental ZKNOX_falcon8 stored subring key,1064,14132,336175,350307
+experimental ZKNOX_falcon8 subring key sent with signature,2088,30420,336175,366595
+experimental ZKNOX_falcon1024 stored subring key,2088,28068,646597,674665
+experimental ZKNOX_falcon1024 subring key sent with signature,4136,60620,646597,707217

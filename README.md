@@ -447,8 +447,9 @@ This is a narrow model of one smart-account signature check:
 
 `authorization gas = EIP-2028 calldata gas + verification gas`
 
-Measured inputs: the calldata bytes below, and the ML-DSA / Falcon-512
-verification medians above. Cited input: `ecrecover` costs 3,000 gas
+Measured inputs: the calldata bytes below, and the verification-gas medians
+above, including the experimental `ZKNOX_falcon8` and `ZKNOX_falcon1024`
+medians. Cited input: `ecrecover` costs 3,000 gas
 ([Ethereum Yellow Paper](https://ethereum.github.io/yellowpaper/paper.pdf)
 precompile schedule). A Foundry wrapper around `ecrecover` measured 3,859
 gas in this repo; the table uses the cited 3,000 gas precompile cost, not
@@ -471,23 +472,33 @@ Assumptions:
 | Scenario | Calldata bytes | Calldata gas | Verification gas | Verification source | Authorization gas |
 | --- | ---: | ---: | ---: | --- | ---: |
 | ECDSA, stored key | 65 | 1,040 | 3,000 | cited `ecrecover` | 4,040 |
-| ML-DSA-44, stored expanded key | 2,420 | 38,300 | 518,255 | measured here | 556,555 |
-| ML-DSA-44, expanded key sent | 23,636 | 307,508 | 518,255 | measured here | 825,763 |
-| ML-DSA-65, stored expanded key | 3,309 | 52,500 | 670,210 | measured here | 722,710 |
-| ML-DSA-65, expanded key sent | 41,421 | 536,292 | 670,210 | measured here | 1,206,502 |
-| ML-DSA-87, stored expanded key | 4,627 | 73,720 | 1,043,991 | measured here | 1,117,711 |
-| ML-DSA-87, expanded key sent | 72,307 | 932,656 | 1,043,991 | measured here | 1,976,647 |
-| Falcon-512, stored compacted key | 1,064 | 14,456 | 3,494,569 | measured here | 3,509,025 |
-| Falcon-512, compacted key sent | 2,088 | 30,636 | 3,494,569 | measured here | 3,525,205 |
+| ML-DSA-44, stored expanded key | 2,420 | 38,432 | 518,373 | measured here | 556,805 |
+| ML-DSA-44, expanded key sent | 23,636 | 307,628 | 518,373 | measured here | 826,001 |
+| ML-DSA-65, stored expanded key | 3,309 | 52,584 | 670,381 | measured here | 722,965 |
+| ML-DSA-65, expanded key sent | 41,421 | 536,676 | 670,381 | measured here | 1,207,057 |
+| ML-DSA-87, stored expanded key | 4,627 | 73,756 | 1,043,946 | measured here | 1,117,702 |
+| ML-DSA-87, expanded key sent | 72,307 | 932,896 | 1,043,946 | measured here | 1,976,842 |
+| Falcon-512, stored compacted key | 1,064 | 14,324 | 3,719,803 | measured here | 3,734,127 |
+| Falcon-512, compacted key sent | 2,088 | 30,564 | 3,719,803 | measured here | 3,750,367 |
+| Experimental Falcon-512 `ZKNOX_falcon8`, stored subring key | 1,064 | 14,132 | 336,175 | measured here, experimental and unaudited | 350,307 |
+| Experimental Falcon-512 `ZKNOX_falcon8`, subring key sent | 2,088 | 30,420 | 336,175 | measured here, experimental and unaudited | 366,595 |
+| Experimental Falcon-1024 `ZKNOX_falcon1024`, stored subring key | 2,088 | 28,068 | 646,597 | measured here, experimental and unaudited | 674,665 |
+| Experimental Falcon-1024 `ZKNOX_falcon1024`, subring key sent | 4,136 | 60,620 | 646,597 | measured here, experimental and unaudited | 707,217 |
+
+The experimental rows price the packed salt, compacted `s2`, and subring
+key words that those verifiers consume. They are not a security review of
+those contracts.
 
 For a user paying this authorization cost, ECDSA remains far cheaper on
 today's EVM because recovery is a 3,000 gas precompile and the signature is
-65 bytes. Among the measured post-quantum options, ML-DSA-44 with a stored
-expanded key is the lowest measured authorization cost, and Falcon-512 is
-dominated by the roughly 3.5 million gas NIST verifier rather than by its
-short signature. Sending the expanded ML-DSA key on every operation adds
-hundreds of thousands of calldata gas. These totals are not a full
-UserOperation fee.
+65 bytes. Among the rows in this table, the lowest post-quantum
+authorization cost is the experimental `ZKNOX_falcon8` row with a stored
+subring key, at 350,307 gas. That verifier is experimental and unaudited.
+Among the non-experimental post-quantum rows, ML-DSA-44 with a stored
+expanded key is the lowest, at 556,805 gas. The older Falcon-512 verifier
+stays near 3.73 million gas even with a stored compacted key. Sending the
+expanded ML-DSA key on every operation adds hundreds of thousands of
+calldata gas. These totals are not a full UserOperation fee.
 
 Raw dump: [`results/erc4337_cost.json`](results/erc4337_cost.json).
 

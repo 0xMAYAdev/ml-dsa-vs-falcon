@@ -21,11 +21,14 @@ Calldata bytes:
 * Falcon-512, key stored: 40-byte salt plus compacted s2 (1,024 bytes).
 * Falcon-512, key sent: compacted NTT public key (1,024 bytes) plus salt
   plus compacted s2.
+* Experimental falcon8 and falcon1024: the packed salt, compacted s2, and
+  subring key words written by ``scripts/convert_falcon_subring.py``. Those
+  verifiers are experimental and unaudited.
 
 Verification gas:
 * ECDSA: 3,000 gas ecrecover precompile, cited, not measured here.
-* ML-DSA and Falcon-512: medians from results/onchain_gas.json, measured
-  in this repository.
+* ML-DSA, Falcon-512, and the experimental Falcon verifiers: medians from
+  results/onchain_gas.json, measured in this repository.
 """
 
 from __future__ import annotations
@@ -49,6 +52,23 @@ ECRECOVER_PRECOMPILE_GAS = 3000
 
 def _read_hex(path: Path) -> bytes:
     return bytes.fromhex(path.read_text(encoding="utf-8").strip())
+
+
+def _words_to_bytes(words: list[str]) -> bytes:
+    return b"".join(int(word, 16).to_bytes(32, "big") for word in words)
+
+
+def _packed_subring(path: Path) -> dict[str, bytes]:
+    """Return the packed verifier inputs written by convert_falcon_subring.py."""
+    if not path.exists():
+        raise RuntimeError(f"missing {path}; run scripts/prepare_onchain_vectors.py")
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    salt = bytes.fromhex(str(payload["salt"]).removeprefix("0x"))
+    signature = salt + _words_to_bytes(list(payload["s2"]))
+    key = _words_to_bytes(list(payload["ntth"]))
+    if len(salt) != 40 or len(signature) <= 40 or len(key) == 0:
+        raise RuntimeError(f"unexpected packed Falcon inputs in {path}")
+    return {"signature": signature, "key": key}
 
 
 def _ecdsa_signature() -> bytes:
@@ -170,6 +190,23 @@ def main() -> int:
             falcon_source,
         )
     )
+
+    for prefix, gas_key, label in (
+        ("falcon512", "Falcon-512-falcon8", "experimental ZKNOX_falcon8"),
+        ("falcon1024", "Falcon-1024", "experimental ZKNOX_falcon1024"),
+    ):
+        packed = _packed_subring(FIXTURES / f"{prefix}_sig_subring.json")
+        verify_gas = int(measured[gas_key]["median"])
+        source = f"measured median verify gas in this repo, {verify_gas}; experimental and unaudited"
+        rows.append(_row(f"{label} stored subring key", packed["signature"], verify_gas, source))
+        rows.append(
+            _row(
+                f"{label} subring key sent with signature",
+                packed["key"] + packed["signature"],
+                verify_gas,
+                source,
+            )
+        )
 
     print("ERC-4337 authorization cost model")
     print("authorization gas = EIP-2028 calldata gas + verification gas")
