@@ -645,8 +645,12 @@ What is tested:
 - A trailing zero byte is also rejected unless it pads an unpadded Falcon
   signature exactly to the padded length (666 bytes for Falcon-512, 1280
   bytes for Falcon-1024). liboqs 0.17.0 accepts that zero-padded form.
+  In plain terms, a shorter compressed Falcon signature can be extended
+  with zero bytes to the padded length and still verify in this library.
   A non-zero pad of the same length is rejected. This is observed library
-  behaviour, not a claim that the encoding is canonical.
+  behaviour, not a claim that the encoding is canonical, and not a break
+  of the signature scheme. A chain that needs one signature to have one
+  byte string should still reject the padded form.
 - A signature from another key of the same scheme is rejected.
 - Every single-bit flip of a short message is rejected, as are an appended
   byte, a removed byte, and a different message.

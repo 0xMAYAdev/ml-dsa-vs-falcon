@@ -1,5 +1,10 @@
 # Changelog
 
+## Report follow-up
+
+- Recorded the ERC-4337 prototype confirmation in `docs/TECHNICAL_REPORT.md`.
+- Explained the liboqs Falcon zero-padding acceptance in plain terms.
+
 ## Accuracy follow-up for Phases 5–6
 
 - Rechecked the ETHDILITHIUM pin `5013754`. It already contains

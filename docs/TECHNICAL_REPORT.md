@@ -25,6 +25,16 @@ unpadded signature that has been padded with trailing zero bytes up to the
 padded length, 666 bytes for Falcon-512 and 1280 bytes for Falcon-1024. A
 non-zero trailing byte is rejected.
 
+In plain terms: liboqs normally returns a shorter compressed Falcon
+signature. If that signature is extended with zero bytes until it is
+exactly the padded length, this library still accepts it. That is
+observed liboqs 0.17.0 behaviour, not a break of the signature scheme.
+The extra bytes are zeros, and a non-zero pad of the same length is
+rejected. It is still a canonical-encoding issue for a chain or wallet
+that must treat one signature as one byte string. This repository records
+the behaviour. It does not treat the padded form as the encoding to
+publish.
+
 ## Performance
 
 `benchmark.py`, `memory.py`, `pqsig.engine`, and `pqsig.advanced_perf`
@@ -61,6 +71,17 @@ Measured medians from 3 liboqs samples:
 | Falcon-512 `ZKNOX_falcon` | 3,719,803 |
 | Falcon-512 `ZKNOX_falcon8` | 336,175 |
 | Falcon-1024 `ZKNOX_falcon1024` | 646,597 |
+
+## ERC-4337 prototype
+
+`evm/src/MLDSAAccount.sol` is a minimal account. `validateUserOp` asks the
+vendored `ZKNOX_dilithium` verifier to check an ML-DSA-44 signature over a
+32-byte `userOpHash`. The Foundry test uses a real liboqs signature:
+the valid case returns 0, a tampered signature returns 1, and a wrong
+hash returns 1. One confirmation run of `validateUserOp` cost 1,949,764
+gas. That figure includes reading the 21,216-byte expanded key from
+contract storage. It is not the verifier-only gas in the table above.
+This is an experimental prototype, not a full EntryPoint integration.
 
 ## Calldata
 
