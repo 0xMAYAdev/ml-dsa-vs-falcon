@@ -45,15 +45,19 @@ those dumps. They are not portable constants.
 | Falcon-1024 | medium (1024 B) | 0.728 | 0.048 | 0.179 | 0.007 |
 | Falcon-1024 | large (1048576 B) | 4.284 | 0.874 | 3.053 | 0.434 |
 
-## EIP-2028 calldata
+## Calldata prices
 
-| Scheme | Public key bytes | Signature bytes median | Signature gas median | Public key + signature gas median |
-| --- | ---: | ---: | ---: | ---: |
-| ML-DSA-44 | 1312 | 2420.0 | 38426.0 | 59358.0 |
-| ML-DSA-65 | 1952 | 3309.0 | 52596.0 | 83780.0 |
-| ML-DSA-87 | 2592 | 4627.0 | 73600.0 | 114928.0 |
-| Falcon-512 | 897 | 655.5 | 10476.0 | 24780.0 |
-| Falcon-1024 | 1793 | 1271.0 | 20320.0 | 48912.0 |
+EIP-2028 is the classic 4 / 16 rule. EIP-7623 is the 10 / 40 floor,
+live on mainnet since Pectra. EIP-7976 is the 64 gas/byte floor,
+live on Sepolia and Hoodi and scheduled for mainnet on 26 January 2027.
+
+| Scheme | Public key bytes | Signature bytes median | Sig EIP-2028 | Sig EIP-7623 floor | Sig EIP-7976 floor | PK+sig EIP-2028 | PK+sig EIP-7623 floor | PK+sig EIP-7976 floor |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ML-DSA-44 | 1312 | 2420.0 | 38384.0 | 95960.0 | 154880.0 | 59316.0 | 148290.0 | 238848.0 |
+| ML-DSA-65 | 1952 | 3309.0 | 52578.0 | 131445.0 | 211776.0 | 83762.0 | 209405.0 | 336704.0 |
+| ML-DSA-87 | 2592 | 4627.0 | 73600.0 | 184000.0 | 296128.0 | 114952.0 | 287380.0 | 462016.0 |
+| Falcon-512 | 897 | 654.0 | 10454.0 | 26135.0 | 41856.0 | 24746.0 | 61865.0 | 99264.0 |
+| Falcon-1024 | 1793 | 1270.0 | 20304.0 | 50760.0 | 81280.0 | 48908.0 | 122270.0 | 196032.0 |
 
 ## Measured on-chain verification gas
 

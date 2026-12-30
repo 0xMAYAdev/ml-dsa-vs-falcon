@@ -49,9 +49,14 @@ def main() -> int:
     summary = {
         "mapped": len(mapped),
         "unmapped": len(payload["unmapped"]),
+        "unmapped_note": (
+            f"{len(payload['unmapped'])} cases were not mapped because the "
+            "public key length is not the FIPS encoding the expansion helper accepts."
+        ),
         "unmapped_reasons": payload["unmapped"],
         "disagreement_count": len(disagreements),
         "disagreements": disagreements,
+        "falcon_vectors": "Wycheproof has no Falcon verify vectors",
     }
     out = ROOT / "results" / "wycheproof_onchain.json"
     out.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")

@@ -1,303 +1,94 @@
 {
-  "mapped": 589,
-  "unmapped": 42,
-  "unmapped_note": "42 cases were not mapped: 21 non-empty contexts and 21 non-FIPS lengths.",
+  "mapped": 619,
+  "unmapped": 12,
+  "unmapped_note": "12 cases were not mapped because the public key length is not the FIPS encoding the expansion helper accepts.",
   "unmapped_reasons": [
-    {
-      "level": "44",
-      "tcId": 3,
-      "expected": "valid",
-      "comment": "non-empty context",
-      "reason": "non-empty context not mapped in this fixture"
-    },
-    {
-      "level": "44",
-      "tcId": 4,
-      "expected": "valid",
-      "comment": "longest context",
-      "reason": "non-empty context not mapped in this fixture"
-    },
-    {
-      "level": "44",
-      "tcId": 5,
-      "expected": "invalid",
-      "comment": "context too long",
-      "reason": "non-empty context not mapped in this fixture"
-    },
-    {
-      "level": "44",
-      "tcId": 6,
-      "expected": "invalid",
-      "comment": "short signature",
-      "reason": "length is not the FIPS encoding the verifier accepts"
-    },
-    {
-      "level": "44",
-      "tcId": 7,
-      "expected": "invalid",
-      "comment": "long signature",
-      "reason": "length is not the FIPS encoding the verifier accepts"
-    },
     {
       "level": "44",
       "tcId": 64,
       "expected": "invalid",
       "comment": "short public key",
-      "reason": "length is not the FIPS encoding the verifier accepts"
+      "reason": "public key length is not the FIPS encoding; the published expansion helper cannot produce the verifier key format"
     },
     {
       "level": "44",
       "tcId": 65,
       "expected": "invalid",
       "comment": "long public key",
-      "reason": "length is not the FIPS encoding the verifier accepts"
-    },
-    {
-      "level": "44",
-      "tcId": 140,
-      "expected": "invalid",
-      "comment": "invalid: 256-byte context signed with length byte 0x00 (len mod 256)",
-      "reason": "non-empty context not mapped in this fixture"
-    },
-    {
-      "level": "44",
-      "tcId": 141,
-      "expected": "invalid",
-      "comment": "invalid: 256-byte context signed with length byte 0xFF (min(len, 255))",
-      "reason": "non-empty context not mapped in this fixture"
-    },
-    {
-      "level": "44",
-      "tcId": 142,
-      "expected": "invalid",
-      "comment": "invalid: 256-byte context signed with 2-byte big-endian length 0x0100",
-      "reason": "non-empty context not mapped in this fixture"
-    },
-    {
-      "level": "44",
-      "tcId": 143,
-      "expected": "invalid",
-      "comment": "invalid: 256-byte context signed with 2-byte little-endian length 0x0001",
-      "reason": "non-empty context not mapped in this fixture"
-    },
-    {
-      "level": "44",
-      "tcId": 144,
-      "expected": "invalid",
-      "comment": "invalid: signature with one trailing zero byte",
-      "reason": "length is not the FIPS encoding the verifier accepts"
+      "reason": "public key length is not the FIPS encoding; the published expansion helper cannot produce the verifier key format"
     },
     {
       "level": "44",
       "tcId": 145,
       "expected": "invalid",
       "comment": "invalid: public key with one trailing zero byte, signature computed over H(long_pk)",
-      "reason": "length is not the FIPS encoding the verifier accepts"
+      "reason": "public key length is not the FIPS encoding; the published expansion helper cannot produce the verifier key format"
     },
     {
       "level": "44",
       "tcId": 146,
       "expected": "invalid",
       "comment": "invalid: public key truncated by one byte (last byte was 0x00), signature computed over H(short_pk)",
-      "reason": "length is not the FIPS encoding the verifier accepts"
-    },
-    {
-      "level": "65",
-      "tcId": 3,
-      "expected": "valid",
-      "comment": "non-empty context",
-      "reason": "non-empty context not mapped in this fixture"
-    },
-    {
-      "level": "65",
-      "tcId": 4,
-      "expected": "valid",
-      "comment": "longest context",
-      "reason": "non-empty context not mapped in this fixture"
-    },
-    {
-      "level": "65",
-      "tcId": 5,
-      "expected": "invalid",
-      "comment": "context too long",
-      "reason": "non-empty context not mapped in this fixture"
-    },
-    {
-      "level": "65",
-      "tcId": 6,
-      "expected": "invalid",
-      "comment": "short signature",
-      "reason": "length is not the FIPS encoding the verifier accepts"
-    },
-    {
-      "level": "65",
-      "tcId": 7,
-      "expected": "invalid",
-      "comment": "long signature",
-      "reason": "length is not the FIPS encoding the verifier accepts"
+      "reason": "public key length is not the FIPS encoding; the published expansion helper cannot produce the verifier key format"
     },
     {
       "level": "65",
       "tcId": 69,
       "expected": "invalid",
       "comment": "short public key",
-      "reason": "length is not the FIPS encoding the verifier accepts"
+      "reason": "public key length is not the FIPS encoding; the published expansion helper cannot produce the verifier key format"
     },
     {
       "level": "65",
       "tcId": 70,
       "expected": "invalid",
       "comment": "long public key",
-      "reason": "length is not the FIPS encoding the verifier accepts"
-    },
-    {
-      "level": "65",
-      "tcId": 153,
-      "expected": "invalid",
-      "comment": "invalid: 256-byte context signed with length byte 0x00 (len mod 256)",
-      "reason": "non-empty context not mapped in this fixture"
-    },
-    {
-      "level": "65",
-      "tcId": 154,
-      "expected": "invalid",
-      "comment": "invalid: 256-byte context signed with length byte 0xFF (min(len, 255))",
-      "reason": "non-empty context not mapped in this fixture"
-    },
-    {
-      "level": "65",
-      "tcId": 155,
-      "expected": "invalid",
-      "comment": "invalid: 256-byte context signed with 2-byte big-endian length 0x0100",
-      "reason": "non-empty context not mapped in this fixture"
-    },
-    {
-      "level": "65",
-      "tcId": 156,
-      "expected": "invalid",
-      "comment": "invalid: 256-byte context signed with 2-byte little-endian length 0x0001",
-      "reason": "non-empty context not mapped in this fixture"
-    },
-    {
-      "level": "65",
-      "tcId": 157,
-      "expected": "invalid",
-      "comment": "invalid: signature with one trailing zero byte",
-      "reason": "length is not the FIPS encoding the verifier accepts"
+      "reason": "public key length is not the FIPS encoding; the published expansion helper cannot produce the verifier key format"
     },
     {
       "level": "65",
       "tcId": 158,
       "expected": "invalid",
       "comment": "invalid: public key with one trailing zero byte, signature computed over H(long_pk)",
-      "reason": "length is not the FIPS encoding the verifier accepts"
+      "reason": "public key length is not the FIPS encoding; the published expansion helper cannot produce the verifier key format"
     },
     {
       "level": "65",
       "tcId": 159,
       "expected": "invalid",
       "comment": "invalid: public key truncated by one byte (last byte was 0x00), signature computed over H(short_pk)",
-      "reason": "length is not the FIPS encoding the verifier accepts"
-    },
-    {
-      "level": "87",
-      "tcId": 3,
-      "expected": "valid",
-      "comment": "non-empty context",
-      "reason": "non-empty context not mapped in this fixture"
-    },
-    {
-      "level": "87",
-      "tcId": 4,
-      "expected": "valid",
-      "comment": "longest context",
-      "reason": "non-empty context not mapped in this fixture"
-    },
-    {
-      "level": "87",
-      "tcId": 5,
-      "expected": "invalid",
-      "comment": "context too long",
-      "reason": "non-empty context not mapped in this fixture"
-    },
-    {
-      "level": "87",
-      "tcId": 6,
-      "expected": "invalid",
-      "comment": "short signature",
-      "reason": "length is not the FIPS encoding the verifier accepts"
-    },
-    {
-      "level": "87",
-      "tcId": 7,
-      "expected": "invalid",
-      "comment": "long signature",
-      "reason": "length is not the FIPS encoding the verifier accepts"
+      "reason": "public key length is not the FIPS encoding; the published expansion helper cannot produce the verifier key format"
     },
     {
       "level": "87",
       "tcId": 62,
       "expected": "invalid",
       "comment": "short public key",
-      "reason": "length is not the FIPS encoding the verifier accepts"
+      "reason": "public key length is not the FIPS encoding; the published expansion helper cannot produce the verifier key format"
     },
     {
       "level": "87",
       "tcId": 63,
       "expected": "invalid",
       "comment": "long public key",
-      "reason": "length is not the FIPS encoding the verifier accepts"
-    },
-    {
-      "level": "87",
-      "tcId": 166,
-      "expected": "invalid",
-      "comment": "invalid: 256-byte context signed with length byte 0x00 (len mod 256)",
-      "reason": "non-empty context not mapped in this fixture"
-    },
-    {
-      "level": "87",
-      "tcId": 167,
-      "expected": "invalid",
-      "comment": "invalid: 256-byte context signed with length byte 0xFF (min(len, 255))",
-      "reason": "non-empty context not mapped in this fixture"
-    },
-    {
-      "level": "87",
-      "tcId": 168,
-      "expected": "invalid",
-      "comment": "invalid: 256-byte context signed with 2-byte big-endian length 0x0100",
-      "reason": "non-empty context not mapped in this fixture"
-    },
-    {
-      "level": "87",
-      "tcId": 169,
-      "expected": "invalid",
-      "comment": "invalid: 256-byte context signed with 2-byte little-endian length 0x0001",
-      "reason": "non-empty context not mapped in this fixture"
-    },
-    {
-      "level": "87",
-      "tcId": 170,
-      "expected": "invalid",
-      "comment": "invalid: signature with one trailing zero byte",
-      "reason": "length is not the FIPS encoding the verifier accepts"
+      "reason": "public key length is not the FIPS encoding; the published expansion helper cannot produce the verifier key format"
     },
     {
       "level": "87",
       "tcId": 171,
       "expected": "invalid",
       "comment": "invalid: public key with one trailing zero byte, signature computed over H(long_pk)",
-      "reason": "length is not the FIPS encoding the verifier accepts"
+      "reason": "public key length is not the FIPS encoding; the published expansion helper cannot produce the verifier key format"
     },
     {
       "level": "87",
       "tcId": 172,
       "expected": "invalid",
       "comment": "invalid: public key truncated by one byte (last byte was 0x00), signature computed over H(short_pk)",
-      "reason": "length is not the FIPS encoding the verifier accepts"
+      "reason": "public key length is not the FIPS encoding; the published expansion helper cannot produce the verifier key format"
     }
   ],
   "disagreement_count": 0,
-  "disagreements": []
+  "disagreements": [],
+  "falcon_vectors": "Wycheproof has no Falcon verify vectors"
 }

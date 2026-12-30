@@ -1,9 +1,9 @@
-"""Exact EIP-2028 calldata gas for raw byte strings.
+"""Calldata prices for raw byte strings.
 
-Post-Istanbul, a zero calldata byte costs 4 gas and a non-zero byte costs
-16 gas. This module prices the bytes it is given. It does not add the
-21,000 gas transaction base cost, ABI encoding overhead, or the EIP-7623
-calldata floor.
+EIP-2028 charges 4 gas per zero byte and 16 gas per non-zero byte.
+EIP-7623 adds a 10 / 40 floor. EIP-7976 raises that floor to 64 gas per
+byte. This module prices the bytes it is given. It does not add the
+21,000 gas transaction base cost or ABI encoding overhead.
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ def eip7623_floor_gas(data: bytes) -> int:
 
     tokens = zeros + 4 * nonzeros, floor = 10 * tokens.
     This floor applies when execution gas is below the floor. It is live on
-    Ethereum mainnet since Fusaka (3 December 2025).
+    Ethereum mainnet since Pectra (7 May 2025).
     """
     zeros = count_zero_bytes(data)
     nonzeros = len(data) - zeros

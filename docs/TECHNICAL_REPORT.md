@@ -67,7 +67,7 @@ Measured medians from 3 liboqs samples:
 Three prices are reported for the same bytes:
 
 - EIP-2028: 4 gas per zero byte, 16 gas per non-zero byte
-- EIP-7623 floor: 10 / 40, live on mainnet since Fusaka, 3 December 2025
+- EIP-7623 floor: 10 / 40, live on mainnet since Pectra, 7 May 2025
 - EIP-7976 floor: 64 gas per byte, live on Sepolia and Hoodi as of
   29 December 2026, scheduled for mainnet on 26 January 2027
 
@@ -85,10 +85,12 @@ C2SP Wycheproof ML-DSA verify vectors from commit
 
 Wycheproof has no Falcon verify vectors.
 
-Empty-context cases with FIPS lengths were mapped onto the vendored
-on-chain verifiers: 589 mapped, 42 unmapped, 0 disagreements. Unmapped
-cases were non-empty contexts, or keys and signatures whose lengths are
-not the FIPS encodings those verifiers accept.
+Cases whose public key has the FIPS length were mapped onto the vendored
+on-chain verifiers, including non-empty contexts and wrong-length
+signatures. A verifier revert is counted as rejection. This run mapped 619
+cases with 0 disagreements. The 12 unmapped cases have a public key whose
+length is not the FIPS encoding, so the published expansion helper cannot
+produce the verifier key format.
 
 ## Responsible disclosure
 

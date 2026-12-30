@@ -70,6 +70,12 @@ def measure_scheme(name: str, samples: int) -> dict[str, object]:
         "public_key_plus_signature_eip2028_calldata_gas": _series(
             combined_rows, "eip2028_calldata_gas"
         ),
+        "public_key_plus_signature_eip7623_floor_gas": _series(
+            combined_rows, "eip7623_floor_gas"
+        ),
+        "public_key_plus_signature_eip7976_floor_gas": _series(
+            combined_rows, "eip7976_floor_gas"
+        ),
         "example_signature": signature_rows[0],
         "example_public_key_plus_signature": combined_rows[0],
     }
@@ -90,24 +96,29 @@ def print_report(results: list[dict[str, object]], meta: dict[str, object]) -> N
     print("excludes: 21000 tx base cost and ABI encoding")
     print()
     print(
-        f"{'scheme':<12} {'pk B':>6} {'pk gas':>8} "
-        f"{'sig B med':>9} {'sig gas med':>11} {'pk+sig gas med':>14}"
+        f"{'scheme':<12} {'pk B':>6} {'pk 4/16':>8} {'pk 10/40':>9} {'pk 64':>8} "
+        f"{'sig B med':>9} {'sig 4/16':>9} {'sig 10/40':>10} {'sig 64':>8}"
     )
     for row in results:
         pk = row["public_key"]
         sig_len = row["signature_length_bytes"]
-        sig_gas = row["signature_eip2028_calldata_gas"]
-        both = row["public_key_plus_signature_eip2028_calldata_gas"]
+        sig_2028 = row["signature_eip2028_calldata_gas"]
+        sig_7623 = row["signature_eip7623_floor_gas"]
+        sig_7976 = row["signature_eip7976_floor_gas"]
         assert isinstance(pk, dict)
         assert isinstance(sig_len, dict)
-        assert isinstance(sig_gas, dict)
-        assert isinstance(both, dict)
+        assert isinstance(sig_2028, dict)
+        assert isinstance(sig_7623, dict)
+        assert isinstance(sig_7976, dict)
         print(
             f"{row['scheme']:<12} {pk['length_bytes']:>6} "
             f"{pk['eip2028_calldata_gas']:>8} "
+            f"{pk['eip7623_floor_gas']:>9} "
+            f"{pk['eip7976_floor_gas']:>8} "
             f"{sig_len['median']:>9.1f} "
-            f"{sig_gas['median']:>11.1f} "
-            f"{both['median']:>14.1f}"
+            f"{sig_2028['median']:>9.1f} "
+            f"{sig_7623['median']:>10.1f} "
+            f"{sig_7976['median']:>8.1f}"
         )
 
 

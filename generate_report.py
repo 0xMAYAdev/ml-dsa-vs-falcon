@@ -98,20 +98,28 @@ def build_markdown(results_dir: Path) -> str:
         payload = load_json(calldata_path)
         lines.extend(
             [
-                "## EIP-2028 calldata",
+                "## Calldata prices",
                 "",
-                "| Scheme | Public key bytes | Signature bytes median | Signature gas median | Public key + signature gas median |",
-                "| --- | ---: | ---: | ---: | ---: |",
+                "EIP-2028 is the classic 4 / 16 rule. EIP-7623 is the 10 / 40 floor,",
+                "live on mainnet since Pectra. EIP-7976 is the 64 gas/byte floor,",
+                "live on Sepolia and Hoodi and scheduled for mainnet on 26 January 2027.",
+                "",
+                "| Scheme | Public key bytes | Signature bytes median | Sig EIP-2028 | Sig EIP-7623 floor | Sig EIP-7976 floor | PK+sig EIP-2028 | PK+sig EIP-7623 floor | PK+sig EIP-7976 floor |",
+                "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
             ]
         )
         for row in payload["results"]:
             lines.append(
-                "| {scheme} | {pk} | {sig} | {sig_gas} | {both} |".format(
+                "| {scheme} | {pk} | {sig} | {sig_2028} | {sig_7623} | {sig_7976} | {both_2028} | {both_7623} | {both_7976} |".format(
                     scheme=row["scheme"],
                     pk=row["public_key"]["length_bytes"],
                     sig=_fmt(row["signature_length_bytes"]["median"], 1),
-                    sig_gas=_fmt(row["signature_eip2028_calldata_gas"]["median"], 1),
-                    both=_fmt(row["public_key_plus_signature_eip2028_calldata_gas"]["median"], 1),
+                    sig_2028=_fmt(row["signature_eip2028_calldata_gas"]["median"], 1),
+                    sig_7623=_fmt(row["signature_eip7623_floor_gas"]["median"], 1),
+                    sig_7976=_fmt(row["signature_eip7976_floor_gas"]["median"], 1),
+                    both_2028=_fmt(row["public_key_plus_signature_eip2028_calldata_gas"]["median"], 1),
+                    both_7623=_fmt(row["public_key_plus_signature_eip7623_floor_gas"]["median"], 1),
+                    both_7976=_fmt(row["public_key_plus_signature_eip7976_floor_gas"]["median"], 1),
                 )
             )
         lines.append("")

@@ -92,10 +92,20 @@ def calldata_rows(payload: dict[str, Any]) -> list[dict[str, Any]]:
                 "scheme": result["scheme"],
                 "public_key_bytes": public_key["length_bytes"],
                 "public_key_eip2028_gas": public_key["eip2028_calldata_gas"],
+                "public_key_eip7623_floor_gas": public_key["eip7623_floor_gas"],
+                "public_key_eip7976_floor_gas": public_key["eip7976_floor_gas"],
                 "signature_bytes_median": result["signature_length_bytes"]["median"],
                 "signature_eip2028_gas_median": result["signature_eip2028_calldata_gas"]["median"],
+                "signature_eip7623_floor_gas_median": result["signature_eip7623_floor_gas"]["median"],
+                "signature_eip7976_floor_gas_median": result["signature_eip7976_floor_gas"]["median"],
                 "public_key_plus_signature_eip2028_gas_median": result[
                     "public_key_plus_signature_eip2028_calldata_gas"
+                ]["median"],
+                "public_key_plus_signature_eip7623_floor_gas_median": result[
+                    "public_key_plus_signature_eip7623_floor_gas"
+                ]["median"],
+                "public_key_plus_signature_eip7976_floor_gas_median": result[
+                    "public_key_plus_signature_eip7976_floor_gas"
                 ]["median"],
             }
         )
@@ -132,9 +142,15 @@ CALLDATA_FIELDS = [
     "scheme",
     "public_key_bytes",
     "public_key_eip2028_gas",
+    "public_key_eip7623_floor_gas",
+    "public_key_eip7976_floor_gas",
     "signature_bytes_median",
     "signature_eip2028_gas_median",
+    "signature_eip7623_floor_gas_median",
+    "signature_eip7976_floor_gas_median",
     "public_key_plus_signature_eip2028_gas_median",
+    "public_key_plus_signature_eip7623_floor_gas_median",
+    "public_key_plus_signature_eip7976_floor_gas_median",
 ]
 
 

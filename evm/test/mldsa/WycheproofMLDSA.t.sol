@@ -6,10 +6,11 @@ import {ZKNOX_dilithium} from "../../third_party/ETHDILITHIUM/src/ZKNOX_dilithiu
 import {ZKNOX_dilithium65} from "../../third_party/ETHDILITHIUM/src/ZKNOX_dilithium65.sol";
 import {ZKNOX_dilithium87} from "../../third_party/ETHDILITHIUM/src/ZKNOX_dilithium87.sol";
 
-/// @notice Runs one mapped Wycheproof empty-context vector.
+/// @notice Runs one mapped Wycheproof vector against the vendored verifier.
 /// @dev The Python driver selects the case with WYCHEPROOF_STEM, WYCHEPROOF_LEVEL,
-///      and WYCHEPROOF_EXPECT_VALID so one Foundry process does not retain every
-///      expanded key.
+///      and WYCHEPROOF_EXPECT_VALID. A revert is treated as rejection, which is
+///      how these verifiers refuse a wrong signature length or a context longer
+///      than 255 bytes.
 contract WycheproofMLDSATest is Test {
     function test_one_mapped_wycheproof_vector() public {
         string memory stem = vm.envString("WYCHEPROOF_STEM");
@@ -19,15 +20,31 @@ contract WycheproofMLDSATest is Test {
         bytes memory pk = _readHex(string.concat("fixtures/wycheproof/", stem, "_pk.hex"));
         bytes memory message = _readHex(string.concat("fixtures/wycheproof/", stem, "_msg.hex"));
         bytes memory signature = _readHex(string.concat("fixtures/wycheproof/", stem, "_sig.hex"));
+        bytes memory ctx = _readHexAllowEmpty(string.concat("fixtures/wycheproof/", stem, "_ctx.hex"));
         bool accepted;
-        if (keccak256(bytes(level)) == keccak256("44")) {
-            accepted = new ZKNOX_dilithium(helper).verify(pk, message, signature, "");
-        } else if (keccak256(bytes(level)) == keccak256("65")) {
-            accepted = new ZKNOX_dilithium65(helper).verify(pk, message, signature, "");
-        } else {
-            accepted = new ZKNOX_dilithium87(helper).verify(pk, message, signature, "");
+        try this.verifyMapped(helper, level, pk, message, signature, ctx) returns (bool result) {
+            accepted = result;
+        } catch {
+            accepted = false;
         }
         require(accepted == want, "on-chain verifier disagreed with a mapped Wycheproof vector");
+    }
+
+    function verifyMapped(
+        address helper,
+        string calldata level,
+        bytes calldata pk,
+        bytes calldata message,
+        bytes calldata signature,
+        bytes calldata ctx
+    ) external returns (bool) {
+        if (keccak256(bytes(level)) == keccak256("44")) {
+            return new ZKNOX_dilithium(helper).verify(pk, message, signature, ctx);
+        }
+        if (keccak256(bytes(level)) == keccak256("65")) {
+            return new ZKNOX_dilithium65(helper).verify(pk, message, signature, ctx);
+        }
+        return new ZKNOX_dilithium87(helper).verify(pk, message, signature, ctx);
     }
 
     function _deployHelper() internal returns (address helper) {
@@ -42,6 +59,14 @@ contract WycheproofMLDSATest is Test {
     function _readHex(string memory path) internal view returns (bytes memory) {
         string memory raw = vm.readFile(path);
         return vm.parseBytes(string.concat("0x", _trim(raw)));
+    }
+
+    function _readHexAllowEmpty(string memory path) internal view returns (bytes memory) {
+        string memory raw = _trim(vm.readFile(path));
+        if (bytes(raw).length == 0) {
+            return "";
+        }
+        return vm.parseBytes(string.concat("0x", raw));
     }
 
     function _trim(string memory value) internal pure returns (string memory) {

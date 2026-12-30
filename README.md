@@ -92,6 +92,8 @@ python scripts/prepare_onchain_vectors.py
 (cd evm && FOUNDRY_PROFILE=falcon forge test --match-contract FalconVerifyTest -vv)
 (cd evm && FOUNDRY_PROFILE=falcon8 forge test --match-contract Falcon8VerifyTest -vv)
 python scripts/run_wycheproof_mldsa.py
+python scripts/prepare_wycheproof_onchain.py
+python scripts/run_wycheproof_onchain.py
 python onchain_gas.py --samples 5 --json-out results/onchain_gas.json
 python erc4337_cost.py --json-out results/erc4337_cost.json
 ```
@@ -291,48 +293,65 @@ than as a new EOA signature type.
 ### Calldata cost (measured here)
 
 `calldata_cost.py` generates a real keypair and signatures, counts zero and
-non-zero bytes, and prices them with the post-Istanbul
-[EIP-2028](https://eips.ethereum.org/EIPS/eip-2028) rule:
+non-zero bytes, and prices those bytes under three labelled rules:
 
-- 4 gas per `0x00` byte
-- 16 gas per non-zero byte
+- [EIP-2028](https://eips.ethereum.org/EIPS/eip-2028), the classic rule:
+  4 gas per `0x00` byte and 16 gas per non-zero byte.
+- [EIP-7623](https://eips.ethereum.org/EIPS/eip-7623) floor: 10 gas per
+  zero byte and 40 gas per non-zero byte. This floor has been live on
+  Ethereum mainnet since Pectra on 7 May 2025.
+- [EIP-7976](https://eips.ethereum.org/EIPS/eip-7976) floor: 64 gas per
+  calldata byte, zero or non-zero. As of 29 December 2026 this floor was
+  live on Sepolia and Hoodi. Mainnet activation is scheduled for
+  26 January 2027, so it is not current mainnet pricing.
 
-That cost is exact for the bytes that were generated. It is **not** a full
-transaction cost. It excludes the 21,000 gas base cost, ABI encoding of
-`bytes` arguments (offset and length words), and any later calldata floor.
+The floors apply when execution gas is below the floor. A verifier that
+burns hundreds of thousands of execution gas usually stays on the 4 / 16
+rate. The floor is still the minimum the transaction must reserve.
+
+These costs are exact for the bytes that were generated. They are **not**
+a full transaction cost. They exclude the 21,000 gas base cost and ABI
+encoding of `bytes` arguments (offset and length words).
 
 Measured with `python calldata_cost.py --json-out results/calldata.json`,
-40 signatures per scheme. Public-key gas is for the one generated public key
-in that run; signature gas varies with the zero-byte count, and for Falcon
-also with signature length. Raw dump:
+40 signatures per scheme. Public-key gas is for the one generated public
+key in that run; signature gas varies with the zero-byte count, and for
+Falcon also with signature length. Raw dump:
 [`results/calldata.json`](results/calldata.json).
+
+EIP-2028, classic 4 / 16:
 
 | Scheme | Public key bytes | Public key zero / nonzero | Public key gas | Signature gas min | Signature gas median | Signature gas max | Public key + signature gas median |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| ML-DSA-44 | 1312 | 4 / 1308 | 20944 | 38204 | 38384 | 38564 | 59328 |
-| ML-DSA-65 | 1952 | 10 / 1942 | 31112 | 52464 | 52584 | 52812 | 83696 |
-| ML-DSA-87 | 2592 | 11 / 2581 | 41340 | 73360 | 73576 | 73792 | 114916 |
-| Falcon-512 | 897 | 4 / 893 | 14304 | 10352 | 10450 | 10528 | 24754 |
-| Falcon-1024 | 1793 | 8 / 1785 | 28592 | 20204 | 20310 | 20404 | 48902 |
+| ML-DSA-44 | 1312 | 5 / 1307 | 20932 | 38156 | 38384 | 38552 | 59316 |
+| ML-DSA-65 | 1952 | 4 / 1948 | 31184 | 52392 | 52578 | 52764 | 83762 |
+| ML-DSA-87 | 2592 | 10 / 2582 | 41352 | 73420 | 73600 | 73840 | 114952 |
+| Falcon-512 | 897 | 5 / 892 | 14292 | 10404 | 10454 | 10576 | 24746 |
+| Falcon-1024 | 1793 | 7 / 1786 | 28604 | 20204 | 20304 | 20388 | 48908 |
+
+EIP-7623 floor, 10 / 40, live on mainnet:
+
+| Scheme | Public key floor gas | Signature floor gas median | Public key + signature floor gas median |
+| --- | ---: | ---: | ---: |
+| ML-DSA-44 | 52330 | 95960 | 148290 |
+| ML-DSA-65 | 77960 | 131445 | 209405 |
+| ML-DSA-87 | 103380 | 184000 | 287380 |
+| Falcon-512 | 35730 | 26135 | 61865 |
+| Falcon-1024 | 71510 | 50760 | 122270 |
+
+EIP-7976 floor, 64 gas/byte, live on Sepolia and Hoodi, not yet on mainnet:
+
+| Scheme | Public key floor gas | Signature floor gas median | Public key + signature floor gas median |
+| --- | ---: | ---: | ---: |
+| ML-DSA-44 | 83968 | 154880 | 238848 |
+| ML-DSA-65 | 124928 | 211776 | 336704 |
+| ML-DSA-87 | 165888 | 296128 | 462016 |
+| Falcon-512 | 57408 | 41856 | 99264 |
+| Falcon-1024 | 114752 | 81280 | 196032 |
 
 If the public key is already stored by the account, only the signature
 calldata is paid on each verification. If the key travels with the
 transaction, add the public-key column.
-
-The same bytes also have floor prices. These floors apply when execution
-gas is below the floor. A verifier that burns hundreds of thousands of
-execution gas usually stays on the 4 / 16 rate, and the floor is still the
-minimum the transaction must reserve.
-
-- [EIP-7623](https://eips.ethereum.org/EIPS/eip-7623) is live on Ethereum
-  mainnet since Fusaka on 3 December 2025. The floor is 10 gas per zero
-  byte and 40 gas per non-zero byte.
-- [EIP-7976](https://eips.ethereum.org/EIPS/eip-7976) raises that floor to
-  64 gas per calldata byte, zero or non-zero. As of 29 December 2026 it was
-  live on Sepolia and Hoodi. Mainnet activation is scheduled for
-  26 January 2027, so it is not current mainnet pricing.
-
-`calldata_cost.py` reports all three prices for the generated bytes.
 
 ### Measured verification gas
 
@@ -654,10 +673,12 @@ verify vectors pinned in `third_party/wycheproof/`. On this run liboqs
 matched every vector: 180 for ML-DSA-44, 210 for ML-DSA-65, and 241 for
 ML-DSA-87. Wycheproof has no Falcon verify vectors.
 
-Empty-context cases with FIPS lengths were also mapped onto the vendored
-on-chain verifiers: 589 matched, 42 were not mapped because the context
-was non-empty or the length was not the FIPS encoding those verifiers
-accept. See [`docs/TECHNICAL_REPORT.md`](docs/TECHNICAL_REPORT.md).
+Cases whose public key has the FIPS length were also mapped onto the
+vendored on-chain verifiers, including non-empty contexts and wrong-length
+signatures. A revert is counted as rejection. On this run 619 cases
+matched. The 12 remaining cases have a short or long FIPS public key, which
+the published expansion helper cannot turn into the verifier key format.
+See [`docs/TECHNICAL_REPORT.md`](docs/TECHNICAL_REPORT.md).
 
 Cross-scheme key and signature mismatches, wrong-length public keys, and
 the earlier tamper cases remain in `tests/test_signatures.py` and
@@ -697,7 +718,7 @@ claim that macOS is verified.
 demo.py              # keygen / sign / verify / tamper demo
 benchmark.py         # sizes, timings, percentiles, throughput
 memory.py            # tracemalloc + process RSS measurements
-calldata_cost.py     # EIP-2028 calldata gas from real byte arrays
+calldata_cost.py     # EIP-2028, EIP-7623, and EIP-7976 calldata prices
 onchain_gas.py       # Foundry gas measurement for vendored verifiers
 erc4337_cost.py      # calldata gas + verification gas model
 scripts/             # liboqs fixture generation and ML-DSA key expansion

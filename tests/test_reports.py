@@ -23,6 +23,9 @@ def test_csv_export_writes_tables(tmp_path: Path) -> None:
     benchmark_csv = (tmp_path / "benchmark.csv").read_text(encoding="utf-8")
     assert "ML-DSA-44" in benchmark_csv
     assert "verify" in benchmark_csv
+    calldata_csv = (tmp_path / "calldata.csv").read_text(encoding="utf-8")
+    assert "signature_eip7623_floor_gas_median" in calldata_csv
+    assert "signature_eip7976_floor_gas_median" in calldata_csv
 
 
 def test_charts_are_png_files(tmp_path: Path) -> None:
@@ -41,3 +44,5 @@ def test_markdown_report_mentions_schemes() -> None:
     assert "ML-DSA-44" in markdown
     assert "Falcon-512" in markdown
     assert "Benchmark report" in markdown
+    assert "EIP-7623" in markdown
+    assert "EIP-7976" in markdown

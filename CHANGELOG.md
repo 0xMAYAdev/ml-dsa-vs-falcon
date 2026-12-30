@@ -1,13 +1,26 @@
 # Changelog
 
+## Accuracy follow-up for Phases 5–6
+
+- Rechecked the ETHDILITHIUM pin `5013754`. It already contains
+  `76eb9c4` and `f04d3ed`. The later tip `eb194b8` did not change the
+  vendored `src/ZKNOX_dilithium.sol` verifier, so the pin stayed in place.
+- Re-ran the eight-lane Falcon verifiers against fresh liboqs signatures.
+- Mapped Wycheproof context cases and wrong-length signatures onto the
+  on-chain ML-DSA verifiers. 619 cases matched. Twelve wrong-length public
+  keys stayed unmapped.
+- Tabulated calldata costs under EIP-2028, the EIP-7623 floor, and the
+  EIP-7976 64 gas/byte floor. Corrected the EIP-7623 mainnet date to
+  Pectra, 7 May 2025.
+
 ## Phase 6 — NIST status and Wycheproof
 
 - Recorded FIPS 204 as published and FIPS 206 / FN-DSA as still in
   standardization, from the NIST PQC page updated 14 December 2026.
 - Ran C2SP Wycheproof ML-DSA verify vectors against liboqs. All mapped
   cases matched. Wycheproof has no Falcon vectors.
-- Mapped empty-context Wycheproof cases with FIPS lengths onto the
-  vendored on-chain ML-DSA verifiers. 589 cases matched.
+- Mapped Wycheproof cases with FIPS public-key lengths onto the vendored
+  on-chain ML-DSA verifiers.
 - Added `docs/TECHNICAL_REPORT.md`.
 
 ## Phase 5 — Web3 measurements

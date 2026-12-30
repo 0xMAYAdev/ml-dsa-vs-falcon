@@ -1,6 +1,6 @@
-scheme,public_key_bytes,public_key_eip2028_gas,signature_bytes_median,signature_eip2028_gas_median,public_key_plus_signature_eip2028_gas_median
-ML-DSA-44,1312,20932,2420.0,38426.0,59358.0
-ML-DSA-65,1952,31184,3309.0,52596.0,83780.0
-ML-DSA-87,2592,41328,4627.0,73600.0,114928.0
-Falcon-512,897,14304,655.5,10476.0,24780.0
-Falcon-1024,1793,28592,1271.0,20320.0,48912.0
+scheme,public_key_bytes,public_key_eip2028_gas,public_key_eip7623_floor_gas,public_key_eip7976_floor_gas,signature_bytes_median,signature_eip2028_gas_median,signature_eip7623_floor_gas_median,signature_eip7976_floor_gas_median,public_key_plus_signature_eip2028_gas_median,public_key_plus_signature_eip7623_floor_gas_median,public_key_plus_signature_eip7976_floor_gas_median
+ML-DSA-44,1312,20932,52330,83968,2420.0,38384.0,95960.0,154880.0,59316.0,148290.0,238848.0
+ML-DSA-65,1952,31184,77960,124928,3309.0,52578.0,131445.0,211776.0,83762.0,209405.0,336704.0
+ML-DSA-87,2592,41352,103380,165888,4627.0,73600.0,184000.0,296128.0,114952.0,287380.0,462016.0
+Falcon-512,897,14292,35730,57408,654.0,10454.0,26135.0,41856.0,24746.0,61865.0,99264.0
+Falcon-1024,1793,28604,71510,114752,1270.0,20304.0,50760.0,81280.0,48908.0,122270.0,196032.0
