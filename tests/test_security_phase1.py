@@ -206,7 +206,7 @@ def test_signature_from_another_key_returns_false(scheme: str) -> None:
     message = b"signature from another key"
     with oqs.Signature(scheme) as signer_a, oqs.Signature(scheme) as signer_b:
         public_a = signer_a.generate_keypair()
-        public_b = signer_b.generate_keypair()
+        signer_b.generate_keypair()
         signature_b = signer_b.sign(message)
         _verify_is_false(signer_a, message, signature_b, public_a)
 

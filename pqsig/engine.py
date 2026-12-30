@@ -13,6 +13,7 @@ import json
 import platform
 import sys
 from pathlib import Path
+from typing import Any
 
 import oqs
 
@@ -78,7 +79,7 @@ def run_engine(
     warmup: int = 10,
     memory_trials: int = 7,
     include_memory: bool = True,
-) -> dict[str, object]:
+) -> dict[str, Any]:
     require_mechanisms()
     timing = measure_timing(
         keygen_iters=keygen_iters,
@@ -127,10 +128,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     print("pqsig benchmark engine")
     print(
-        f"liboqs {payload['meta']['liboqs']}  |  "  # type: ignore[index]
+        f"liboqs {payload['meta']['liboqs']}  |  "
         f"iterations keygen={args.keygen_iters} sign={args.sign_iters} verify={args.verify_iters}"
     )
-    for row in payload["timing"]:  # type: ignore[union-attr]
+    for row in payload["timing"]:
         verify = row["verify"]
         print(
             f"{row['scheme']:<12} pk={row['measured_public_key_bytes']} "

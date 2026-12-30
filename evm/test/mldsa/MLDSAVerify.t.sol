@@ -87,6 +87,8 @@ contract MLDSAVerifyTest is Test {
         bool ok = verifier44.verify(pk, message, signature, "");
         uint256 used = beforeGas - gasleft();
         require(ok, "gas sample was not a valid signature");
+        // Recorded median 518373. Band allows fixture-to-fixture movement.
+        require(used >= 400000 && used <= 700000, "ML-DSA-44 verify gas outside tolerance band");
         return used;
     }
 
@@ -98,6 +100,8 @@ contract MLDSAVerifyTest is Test {
         bool ok = verifier65.verify(pk, message, signature, "");
         uint256 used = beforeGas - gasleft();
         require(ok, "gas sample was not a valid signature");
+        // Recorded median 670381. Band allows fixture-to-fixture movement.
+        require(used >= 500000 && used <= 900000, "ML-DSA-65 verify gas outside tolerance band");
         return used;
     }
 
@@ -109,6 +113,8 @@ contract MLDSAVerifyTest is Test {
         bool ok = verifier87.verify(pk, message, signature, "");
         uint256 used = beforeGas - gasleft();
         require(ok, "gas sample was not a valid signature");
+        // Recorded median 1043946. Band allows fixture-to-fixture movement.
+        require(used >= 800000 && used <= 1400000, "ML-DSA-87 verify gas outside tolerance band");
         return used;
     }
 

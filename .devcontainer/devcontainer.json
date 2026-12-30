@@ -1,0 +1,11 @@
+{
+  "name": "ml-dsa-vs-falcon",
+  "build": {
+    "dockerfile": "../Dockerfile"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"]
+    }
+  }
+}

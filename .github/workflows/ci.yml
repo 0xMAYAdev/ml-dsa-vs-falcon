@@ -42,22 +42,34 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -r requirements.txt
+          python -m pip install -r requirements.lock
+          python -m pip install -r requirements-dev.txt
 
       - name: Build or import liboqs
         env:
           PYOQS_VERSION: "0.17.0"
         run: |
-          python -c "import oqs; print('liboqs', oqs.oqs_version()); print('liboqs-python', oqs.oqs_python_version())"
+          python -c "import oqs; assert oqs.oqs_version() == '0.17.0'; print('liboqs', oqs.oqs_version()); print('liboqs-python', oqs.oqs_python_version())"
+
+      - name: Lint and type-check
+        run: |
+          python -m ruff check .
+          python -m ruff format --check .
+          python -m mypy
 
       - name: Run the signature demo
         run: python demo.py
 
-      - name: Run the test suite
-        run: python -m pytest -q
+      - name: Run the test suite with coverage
+        run: python -m pytest -q --cov=pqsig --cov-report=term-missing
 
       - name: Run Wycheproof ML-DSA verify vectors against liboqs
         run: python scripts/run_wycheproof_mldsa.py
+
+      - name: Run NIST ACVP ML-DSA vectors and Falcon KAT verify
+        run: |
+          python scripts/run_nist_acvp_mldsa.py
+          python scripts/run_falcon_kat.py
 
   foundry:
     name: foundry on-chain verifiers
@@ -80,7 +92,7 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -r requirements.txt
+          python -m pip install -r requirements.lock
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -93,6 +105,8 @@ jobs:
 
       - name: Install Foundry
         uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.11.0
 
       - name: Install forge-std
         run: forge install foundry-rs/forge-std --no-commit

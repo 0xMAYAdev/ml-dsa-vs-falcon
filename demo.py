@@ -25,14 +25,8 @@ def run_scheme(name: str) -> bool:
         secret_key = signer.export_secret_key()
         signature = signer.sign(MESSAGE)
 
-        key_ok = (
-            len(public_key) == info.public_key_bytes
-            and len(secret_key) == info.secret_key_bytes
-        )
-        print(
-            f"  [{_status(key_ok)}] keypair generated  "
-            f"pk={len(public_key)} B  sk={len(secret_key)} B"
-        )
+        key_ok = len(public_key) == info.public_key_bytes and len(secret_key) == info.secret_key_bytes
+        print(f"  [{_status(key_ok)}] keypair generated  pk={len(public_key)} B  sk={len(secret_key)} B")
 
         sig_ok = 0 < len(signature) <= info.max_signature_bytes
         print(
@@ -45,23 +39,15 @@ def run_scheme(name: str) -> bool:
 
         tampered_message = MESSAGE + b"!"
         message_rejected = not verifier.verify(tampered_message, signature, public_key)
-        print(
-            f"  [{_status(message_rejected)}] tampered message rejected "
-            f"(verify returned {not message_rejected})"
-        )
+        print(f"  [{_status(message_rejected)}] tampered message rejected (verify returned {not message_rejected})")
 
         tampered_signature = flip_first_byte(signature)
-        signature_rejected = not verifier.verify(
-            MESSAGE, tampered_signature, public_key
-        )
+        signature_rejected = not verifier.verify(MESSAGE, tampered_signature, public_key)
         print(
-            f"  [{_status(signature_rejected)}] tampered signature rejected "
-            f"(verify returned {not signature_rejected})"
+            f"  [{_status(signature_rejected)}] tampered signature rejected (verify returned {not signature_rejected})"
         )
 
-    scheme_ok = (
-        key_ok and sig_ok and valid and message_rejected and signature_rejected
-    )
+    scheme_ok = key_ok and sig_ok and valid and message_rejected and signature_rejected
     print(f"  RESULT: {'PASS' if scheme_ok else 'FAIL'}")
     print()
     return scheme_ok

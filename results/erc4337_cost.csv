@@ -1,0 +1,10 @@
+scenario,calldata_bytes,eip2028_calldata_gas,verification_gas,authorization_gas
+"ECDSA stored key, 65-byte signature",65,1040,3000,4040
+ML-DSA-44 stored expanded key,2420,38432,518373,556805
+ML-DSA-44 expanded key sent in calldata,23636,307628,518373,826001
+ML-DSA-65 stored expanded key,3309,52584,670381,722965
+ML-DSA-65 expanded key sent in calldata,41421,536676,670381,1207057
+ML-DSA-87 stored expanded key,4627,73756,1043946,1117702
+ML-DSA-87 expanded key sent in calldata,72307,932896,1043946,1976842
+Falcon-512 stored compacted key,1064,14324,3719803,3734127
+Falcon-512 compacted key sent with signature,2088,30564,3719803,3750367

@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.0
+
+- Added architecture, methodology, size, and review documents.
+- Pinned the Python environment with `requirements.lock`, a Dockerfile, and a devcontainer.
+- Recorded five independent benchmark runs, Student-t intervals, and padded Falcon measurements.
+- Added NIST ACVP ML-DSA checks and a Falcon round-3 KAT verify check.
+- Added gas tolerance bands, CSV exports, a generated comparison page, ruff, mypy, and coverage.
+
 ## Report follow-up
 
 - Recorded the ERC-4337 prototype confirmation in `docs/TECHNICAL_REPORT.md`.

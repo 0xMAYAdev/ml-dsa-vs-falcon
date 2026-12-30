@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "source": "https://github.com/usnistgov/ACVP-Server/tree/master/gen-val/json-files",
+    "files": [
+      "ML-DSA-keyGen-FIPS204/internalProjection.json",
+      "ML-DSA-sigGen-FIPS204/internalProjection.json",
+      "ML-DSA-sigVer-FIPS204/internalProjection.json"
+    ],
+    "liboqs": "0.17.0",
+    "liboqs_python": "0.17.0",
+    "public_header_note": "sig_ml_dsa.h declares keypair, sign, verify, and context variants. It does not declare keypair_internal or signature_internal. Those symbols are exported by liboqs.so and are called through ctypes."
+  },
+  "sigver_public": {
+    "interface": "public liboqs verify_with_ctx_str, external pure ML-DSA",
+    "checked": 45,
+    "matched": 45,
+    "disagreements": [],
+    "skipped_groups": {
+      "ML-DSA-44|external|preHash|externalMu=False": 15,
+      "ML-DSA-65|external|preHash|externalMu=False": 15,
+      "ML-DSA-87|external|preHash|externalMu=False": 15,
+      "ML-DSA-44|internal|none|externalMu=True": 15,
+      "ML-DSA-44|internal|none|externalMu=False": 15,
+      "ML-DSA-65|internal|none|externalMu=True": 15,
+      "ML-DSA-65|internal|none|externalMu=False": 15,
+      "ML-DSA-87|internal|none|externalMu=True": 15,
+      "ML-DSA-87|internal|none|externalMu=False": 15
+    }
+  },
+  "sigver_internal": {
+    "interface": "exported mldsa-native verify_internal / verify_pre_hash_internal",
+    "note": "These groups are not the public liboqs verify API.",
+    "checked": 135,
+    "matched": 135,
+    "disagreements": [],
+    "skipped_groups": {}
+  },
+  "keygen": {
+    "interface": "exported keypair_internal(pk, sk, seed)",
+    "checked": 75,
+    "matched": 75,
+    "disagreements": []
+  },
+  "siggen_deterministic": {
+    "interface": "exported deterministic signature_internal / signature_pre_hash_internal, rnd = 32 zero bytes",
+    "hedged_groups_skipped": 180,
+    "hedged_note": "Hedged signing samples a fresh rnd, so the ACVP signature cannot be reproduced.",
+    "checked": 180,
+    "matched": 180,
+    "disagreements": []
+  }
+}

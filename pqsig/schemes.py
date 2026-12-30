@@ -6,11 +6,10 @@ signing, and verification is delegated to liboqs through liboqs-python.
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
-from typing import Iterable
 
 import oqs
-
 
 # Parameter sets requested by this project. Names match liboqs identifiers.
 SCHEMES: tuple[str, ...] = (
@@ -47,10 +46,7 @@ def require_mechanisms(schemes: Iterable[str] = SCHEMES) -> None:
     enabled = set(oqs.get_enabled_sig_mechanisms())
     missing = [name for name in schemes if name not in enabled]
     if missing:
-        raise RuntimeError(
-            "liboqs is missing required signature mechanisms: "
-            + ", ".join(missing)
-        )
+        raise RuntimeError("liboqs is missing required signature mechanisms: " + ", ".join(missing))
 
 
 def get_scheme_info(name: str) -> SchemeInfo:

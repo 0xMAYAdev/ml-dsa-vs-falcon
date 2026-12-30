@@ -59,6 +59,8 @@ contract Falcon8VerifyTest is Test {
         bool ok = falcon8.verify(message, salt, s2, ntth);
         uint256 used = beforeGas - gasleft();
         require(ok, "gas sample was not a valid signature");
+        // Recorded median 336175. Band allows signature-length movement.
+        require(used >= 200000 && used <= 500000, "falcon8 verify gas outside tolerance band");
         emit log_named_uint("falcon8_verify_gas", used);
     }
 
@@ -69,6 +71,8 @@ contract Falcon8VerifyTest is Test {
         bool ok = falcon1024.verify(message, salt, s2, ntth);
         uint256 used = beforeGas - gasleft();
         require(ok, "gas sample was not a valid signature");
+        // Recorded median 646597. Band allows signature-length movement.
+        require(used >= 400000 && used <= 900000, "Falcon-1024 verify gas outside tolerance band");
         emit log_named_uint("falcon1024_verify_gas", used);
     }
 

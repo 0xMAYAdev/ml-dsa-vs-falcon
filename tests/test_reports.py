@@ -19,7 +19,7 @@ def test_csv_export_writes_tables(tmp_path: Path) -> None:
         (tmp_path / name).write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
     written = export_results(tmp_path)
     names = {path.name for path in written}
-    assert names == {"benchmark.csv", "advanced_perf.csv", "calldata.csv"}
+    assert {"benchmark.csv", "advanced_perf.csv", "calldata.csv"} <= names
     benchmark_csv = (tmp_path / "benchmark.csv").read_text(encoding="utf-8")
     assert "ML-DSA-44" in benchmark_csv
     assert "verify" in benchmark_csv

@@ -28,6 +28,7 @@ import subprocess
 import sys
 import tracemalloc
 from pathlib import Path
+from typing import Any
 
 MESSAGE = b"ml-dsa-vs-falcon memory message"
 
@@ -98,7 +99,7 @@ def _child(scheme: str, operation: str) -> dict[str, object]:
     }
 
 
-def _run_child(scheme: str, operation: str) -> dict[str, object]:
+def _run_child(scheme: str, operation: str) -> dict[str, Any]:
     proc = subprocess.run(
         [
             sys.executable,
@@ -141,8 +142,9 @@ def main() -> int:
         print(json.dumps(_child(args.scheme, args.operation)))
         return 0
 
-    from pqsig.schemes import SCHEMES, require_mechanisms
     import oqs
+
+    from pqsig.schemes import SCHEMES, require_mechanisms
 
     require_mechanisms()
     print("ML-DSA vs Falcon memory measurement")
@@ -156,11 +158,8 @@ def main() -> int:
     print("delta = operation peak - matching baseline peak; zero means the peak did not rise")
     print()
 
-    results: list[dict[str, object]] = []
-    print(
-        f"{'scheme':<12} {'op':<7} {'tm peak B':>10} "
-        f"{'base RSS B':>12} {'op RSS B':>12} {'delta B':>10}"
-    )
+    results: list[dict[str, Any]] = []
+    print(f"{'scheme':<12} {'op':<7} {'tm peak B':>10} {'base RSS B':>12} {'op RSS B':>12} {'delta B':>10}")
 
     for scheme in SCHEMES:
         baseline_for = {

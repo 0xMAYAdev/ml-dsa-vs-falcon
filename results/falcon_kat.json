@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "source": "https://falcon-sign.info/falcon-round3.zip",
+    "files": [
+      "falcon-round3/KAT/falcon512-KAT.rsp",
+      "falcon-round3/KAT/falcon1024-KAT.rsp"
+    ],
+    "liboqs": "0.17.0",
+    "note": "A rejection is reported as a rejection. The script does not translate the round-3 header 0x20+logn into the liboqs header 0x30+logn."
+  },
+  "results": [
+    {
+      "scheme": "Falcon-512",
+      "source": "third_party/nist/falcon-round3/falcon512-KAT.rsp",
+      "records": 100,
+      "verified": 0,
+      "rejected": 100,
+      "kat_signature_header": "0x29",
+      "liboqs_signature_header": "0x39",
+      "observed_headers": {
+        "0x29": 100
+      },
+      "sample_rejections": [
+        {
+          "count": "0",
+          "signature_header": 41,
+          "signature_bytes": 616
+        },
+        {
+          "count": "1",
+          "signature_header": 41,
+          "signature_bytes": 617
+        },
+        {
+          "count": "2",
+          "signature_header": 41,
+          "signature_bytes": 619
+        },
+        {
+          "count": "3",
+          "signature_header": 41,
+          "signature_bytes": 614
+        },
+        {
+          "count": "4",
+          "signature_header": 41,
+          "signature_bytes": 611
+        }
+      ],
+      "mapping": "signature bytes extracted from the round-3 signed message and passed to liboqs verify without re-encoding"
+    },
+    {
+      "scheme": "Falcon-1024",
+      "source": "third_party/nist/falcon-round3/falcon1024-KAT.rsp",
+      "records": 100,
+      "verified": 0,
+      "rejected": 100,
+      "kat_signature_header": "0x2a",
+      "liboqs_signature_header": "0x3a",
+      "observed_headers": {
+        "0x2a": 100
+      },
+      "sample_rejections": [
+        {
+          "count": "0",
+          "signature_header": 42,
+          "signature_bytes": 1230
+        },
+        {
+          "count": "1",
+          "signature_header": 42,
+          "signature_bytes": 1232
+        },
+        {
+          "count": "2",
+          "signature_header": 42,
+          "signature_bytes": 1232
+        },
+        {
+          "count": "3",
+          "signature_header": 42,
+          "signature_bytes": 1225
+        },
+        {
+          "count": "4",
+          "signature_header": 42,
+          "signature_bytes": 1226
+        }
+      ],
+      "mapping": "signature bytes extracted from the round-3 signed message and passed to liboqs verify without re-encoding"
+    }
+  ]
+}

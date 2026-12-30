@@ -102,7 +102,9 @@ def main() -> int:
         print(f"{row['scheme']}: {row['passed']}/{row['tests']} matched, {row['failed']} disagreements")
         total_failed += int(row["failed"])
         for item in row["disagreements"][:12]:
-            print(f"  tcId {item['tcId']}: expected {item['expected']}, liboqs accepted={item['liboqs_accepted']} ({item['comment']})")
+            print(
+                f"  tcId {item['tcId']}: expected {item['expected']}, liboqs accepted={item['liboqs_accepted']} ({item['comment']})"
+            )
     print(f"wrote {args.json_out}")
     return 1 if total_failed else 0
 

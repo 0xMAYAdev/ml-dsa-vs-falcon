@@ -138,9 +138,7 @@ def build_markdown(results_dir: Path) -> str:
             )
             for name, block in results.items():
                 if isinstance(block, dict) and "median" in block:
-                    lines.append(
-                        f"| {name} | {block['median']} | {block.get('min', '')} | {block.get('max', '')} |"
-                    )
+                    lines.append(f"| {name} | {block['median']} | {block.get('min', '')} | {block.get('max', '')} |")
         falcon1024 = payload.get("meta", {}).get("falcon1024", {})
         if isinstance(falcon1024, dict) and falcon1024.get("measured") is False:
             lines.append("")

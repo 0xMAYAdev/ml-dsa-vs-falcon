@@ -11,8 +11,9 @@ import argparse
 import json
 import sys
 import time
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable
+from typing import Any
 
 import oqs
 
@@ -45,7 +46,7 @@ def measure_scheme(
     verify_iters: int,
     warmup: int,
     message_sizes: dict[str, int] | None = None,
-) -> dict[str, object]:
+) -> dict[str, Any]:
     sizes = message_sizes or MESSAGE_SIZES
     keygen_times: list[float] = []
     by_size: dict[str, object] = {}
@@ -119,7 +120,7 @@ def run_advanced_perf(
     verify_iters: int = 40,
     warmup: int = 3,
     message_sizes: dict[str, int] | None = None,
-) -> dict[str, object]:
+) -> dict[str, Any]:
     require_mechanisms()
     sizes = message_sizes or MESSAGE_SIZES
     results = [
@@ -155,7 +156,7 @@ def run_advanced_perf(
     return {"meta": meta, "results": results}
 
 
-def _print_report(payload: dict[str, object]) -> None:
+def _print_report(payload: dict[str, Any]) -> None:
     meta = payload["meta"]
     assert isinstance(meta, dict)
     print("ML-DSA vs Falcon advanced performance")
@@ -174,7 +175,7 @@ def _print_report(payload: dict[str, object]) -> None:
         f"{'scheme':<12} {'msg':<7} {'op':<7} {'mean':>8} {'stdev':>8} "
         f"{'median':>8} {'p95':>8} {'p99':>8} {'ops/s med':>10}"
     )
-    for row in payload["results"]:  # type: ignore[union-attr]
+    for row in payload["results"]:
         keygen = row["keygen"]
         print(
             f"{row['scheme']:<12} {'n/a':<7} {'keygen':<7} "

@@ -22,9 +22,10 @@ ROOT = Path(__file__).resolve().parents[1]
 PYTHONREF = ROOT / "third_party" / "ETHFALCON-exp" / "pythonref"
 sys.path.insert(0, str(PYTHONREF))
 
+from sched import Sched  # noqa: E402
+
 from encoding import decompress  # noqa: E402
 from replay import compact, pack_key, subring_key  # noqa: E402
-from sched import Sched  # noqa: E402
 
 PARAMS = {
     512: {"pk_header": 0x09, "sig_header": 0x39, "pk_len": 897},

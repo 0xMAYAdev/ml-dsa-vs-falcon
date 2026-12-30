@@ -62,20 +62,12 @@ def measure_scheme(name: str, samples: int) -> dict[str, object]:
         "signature_length_bytes": _series(signature_rows, "length_bytes"),
         "signature_zero_bytes": _series(signature_rows, "zero_bytes"),
         "signature_nonzero_bytes": _series(signature_rows, "nonzero_bytes"),
-        "signature_eip2028_calldata_gas": _series(
-            signature_rows, "eip2028_calldata_gas"
-        ),
+        "signature_eip2028_calldata_gas": _series(signature_rows, "eip2028_calldata_gas"),
         "signature_eip7623_floor_gas": _series(signature_rows, "eip7623_floor_gas"),
         "signature_eip7976_floor_gas": _series(signature_rows, "eip7976_floor_gas"),
-        "public_key_plus_signature_eip2028_calldata_gas": _series(
-            combined_rows, "eip2028_calldata_gas"
-        ),
-        "public_key_plus_signature_eip7623_floor_gas": _series(
-            combined_rows, "eip7623_floor_gas"
-        ),
-        "public_key_plus_signature_eip7976_floor_gas": _series(
-            combined_rows, "eip7976_floor_gas"
-        ),
+        "public_key_plus_signature_eip2028_calldata_gas": _series(combined_rows, "eip2028_calldata_gas"),
+        "public_key_plus_signature_eip7623_floor_gas": _series(combined_rows, "eip7623_floor_gas"),
+        "public_key_plus_signature_eip7976_floor_gas": _series(combined_rows, "eip7976_floor_gas"),
         "example_signature": signature_rows[0],
         "example_public_key_plus_signature": combined_rows[0],
     }
@@ -83,10 +75,7 @@ def measure_scheme(name: str, samples: int) -> dict[str, object]:
 
 def print_report(results: list[dict[str, object]], meta: dict[str, object]) -> None:
     print("ML-DSA vs Falcon EIP-2028 calldata cost")
-    print(
-        f"liboqs-python {meta['liboqs_python']}  |  liboqs {meta['liboqs']}  |  "
-        f"Python {meta['python']}"
-    )
+    print(f"liboqs-python {meta['liboqs_python']}  |  liboqs {meta['liboqs']}  |  Python {meta['python']}")
     print(f"platform: {meta['platform']}")
     print(f"samples per scheme: {meta['samples']}")
     print("pricing:")

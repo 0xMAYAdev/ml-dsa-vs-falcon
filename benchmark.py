@@ -16,8 +16,8 @@ import platform
 import statistics
 import sys
 import time
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable
 
 import oqs
 
@@ -134,10 +134,7 @@ def _fmt_ops(value: float) -> str:
 
 def print_report(results: list[dict[str, object]], meta: dict[str, object]) -> None:
     print("ML-DSA vs Falcon benchmark")
-    print(
-        f"liboqs-python {meta['liboqs_python']}  |  liboqs {meta['liboqs']}  |  "
-        f"Python {meta['python']}"
-    )
+    print(f"liboqs-python {meta['liboqs_python']}  |  liboqs {meta['liboqs']}  |  Python {meta['python']}")
     print(f"platform: {meta['platform']}")
     print(
         "iterations: "

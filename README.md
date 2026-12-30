@@ -1,6 +1,41 @@
 # ML-DSA vs Falcon
 
 [![CI](https://github.com/0xMAYAdev/ml-dsa-vs-falcon/actions/workflows/ci.yml/badge.svg)](https://github.com/0xMAYAdev/ml-dsa-vs-falcon/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+
+This repository measures ML-DSA (FIPS 204) and Falcon with liboqs 0.17.0 and
+records sizes, timings, memory, Ethereum calldata cost, and verification gas
+for vendored ZKNox contracts. It does not implement either signature scheme.
+
+On the recorded run, Falcon-512 signatures had a median length of 655 bytes
+and ML-DSA-44 signatures were 2420 bytes. Median verify times were 0.086 ms
+for Falcon-512 and 0.037 ms for ML-DSA-44. The vendored eight-lane Falcon-512
+verifier used a median 336175 gas, the Falcon-1024 verifier used a median
+646597 gas, and the ML-DSA-44 verifier used a median 518373 gas. Those timings are from one shared VM. They are not portable
+constants.
+
+![Signature sizes](results/charts/signature_sizes.png)
+
+## Quickstart
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+python -m pip install -r requirements.lock
+python demo.py
+```
+
+## Contents
+
+- [Why this matters](#why-this-matters)
+- [Install](#install)
+- [Run](#run)
+- [Data sizes](#data-sizes)
+- [Performance](#performance)
+- [Onchain verification](#onchain-verification)
+- [NIST validation](#nist-validation-phase-6)
+- [Tests, robustness, and CI](#tests-robustness-and-ci)
+- [License](#license)
 
 A small, runnable comparison of two lattice-based post-quantum signature
 schemes:
@@ -121,8 +156,8 @@ bytes. The raw dump is in [`results/benchmark.json`](results/benchmark.json).
 | ML-DSA-44 | 2 | 1312 | 2560 | 2420 | 2420 | 2420.0 | 2420.0 | 2420 |
 | ML-DSA-65 | 3 | 1952 | 4032 | 3309 | 3309 | 3309.0 | 3309.0 | 3309 |
 | ML-DSA-87 | 5 | 2592 | 4896 | 4627 | 4627 | 4627.0 | 4627.0 | 4627 |
-| Falcon-512 | 1 | 897 | 1281 | 649 | 662 | 655.0 | 655.0 | 752 |
-| Falcon-1024 | 5 | 1793 | 2305 | 1261 | 1280 | 1270.5 | 1270.0 | 1462 |
+| Falcon-512 | 1 | 897 | 1281 | 649 | 663 | 655.128 | 655.0 | 752 |
+| Falcon-1024 | 5 | 1793 | 2305 | 1261 | 1280 | 1270.684 | 1271.0 | 1462 |
 
 All sizes are bytes. ML-DSA encodings are fixed-length. Falcon signatures
 from liboqs’s unpadded `Falcon-512` / `Falcon-1024` identifiers are
@@ -158,21 +193,21 @@ and p50 are the more stable figures.
 
 | Scheme | Op | Mean ms | Median ms | p50 ms | p95 ms | p99 ms | ops/s from mean | ops/s from median |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| ML-DSA-44 | keygen | 0.044 | 0.040 | 0.040 | 0.052 | 0.121 | 22865.7 | 25080.9 |
-| ML-DSA-44 | sign | 0.135 | 0.104 | 0.104 | 0.284 | 0.606 | 7402.6 | 9653.3 |
-| ML-DSA-44 | verify | 0.041 | 0.041 | 0.041 | 0.046 | 0.060 | 24483.5 | 24622.7 |
-| ML-DSA-65 | keygen | 0.066 | 0.064 | 0.064 | 0.077 | 0.122 | 15209.0 | 15527.2 |
-| ML-DSA-65 | sign | 0.182 | 0.143 | 0.142 | 0.390 | 0.612 | 5494.1 | 6988.1 |
-| ML-DSA-65 | verify | 0.066 | 0.063 | 0.063 | 0.071 | 0.113 | 15153.5 | 15824.8 |
-| ML-DSA-87 | keygen | 0.104 | 0.096 | 0.096 | 0.145 | 0.276 | 9647.8 | 10461.9 |
-| ML-DSA-87 | sign | 0.230 | 0.191 | 0.191 | 0.476 | 0.668 | 4346.4 | 5227.5 |
-| ML-DSA-87 | verify | 0.098 | 0.093 | 0.093 | 0.116 | 0.271 | 10194.4 | 10807.8 |
-| Falcon-512 | keygen | 11.745 | 10.752 | 10.745 | 20.085 | 26.517 | 85.1 | 93.0 |
-| Falcon-512 | sign | 0.407 | 0.398 | 0.398 | 0.471 | 0.565 | 2454.1 | 2511.9 |
-| Falcon-512 | verify | 0.103 | 0.099 | 0.099 | 0.123 | 0.202 | 9726.8 | 10096.1 |
-| Falcon-1024 | keygen | 31.526 | 29.266 | 29.253 | 52.201 | 62.003 | 31.7 | 34.2 |
-| Falcon-1024 | sign | 0.595 | 0.585 | 0.584 | 0.757 | 0.953 | 1682.1 | 1708.1 |
-| Falcon-1024 | verify | 0.126 | 0.137 | 0.137 | 0.160 | 0.192 | 7938.1 | 7278.1 |
+| ML-DSA-44 | keygen | 0.039 | 0.037 | 0.037 | 0.045 | 0.082 | 25734.2 | 26850.0 |
+| ML-DSA-44 | sign | 0.108 | 0.091 | 0.091 | 0.246 | 0.313 | 9244.9 | 11018.6 |
+| ML-DSA-44 | verify | 0.039 | 0.037 | 0.037 | 0.045 | 0.070 | 25774.5 | 27024.8 |
+| ML-DSA-65 | keygen | 0.059 | 0.059 | 0.059 | 0.066 | 0.085 | 16811.9 | 17005.4 |
+| ML-DSA-65 | sign | 0.175 | 0.148 | 0.148 | 0.377 | 0.545 | 5700.4 | 6770.5 |
+| ML-DSA-65 | verify | 0.058 | 0.058 | 0.058 | 0.066 | 0.078 | 17178.6 | 17312.4 |
+| ML-DSA-87 | keygen | 0.087 | 0.085 | 0.085 | 0.100 | 0.124 | 11546.1 | 11811.3 |
+| ML-DSA-87 | sign | 0.199 | 0.170 | 0.170 | 0.396 | 0.534 | 5023.0 | 5865.7 |
+| ML-DSA-87 | verify | 0.085 | 0.084 | 0.084 | 0.097 | 0.110 | 11805.1 | 11926.5 |
+| Falcon-512 | keygen | 12.379 | 10.092 | 10.061 | 24.070 | 31.585 | 80.8 | 99.1 |
+| Falcon-512 | sign | 0.357 | 0.353 | 0.353 | 0.388 | 0.418 | 2800.9 | 2831.1 |
+| Falcon-512 | verify | 0.088 | 0.086 | 0.086 | 0.098 | 0.153 | 11350.4 | 11607.2 |
+| Falcon-1024 | keygen | 42.301 | 36.626 | 36.625 | 80.631 | 102.636 | 23.6 | 27.3 |
+| Falcon-1024 | sign | 0.677 | 0.694 | 0.694 | 0.794 | 0.860 | 1477.1 | 1440.2 |
+| Falcon-1024 | verify | 0.161 | 0.164 | 0.164 | 0.195 | 0.261 | 6224.2 | 6080.7 |
 
 This run used a shared cloud VM with no CPU pinning. The mean can sit above
 the median when the host is noisy. Re-run the script on the machine you care
@@ -663,8 +698,8 @@ What is not claimed:
   fault resistance.
 - Passing them does not prove that ML-DSA or Falcon is secure.
 - They test this liboqs-python build's observed accept/reject behaviour.
-- They are not NIST ACVP or KAT validation. Wycheproof ML-DSA verify
-  vectors are covered in Phase 6.
+- Wycheproof ML-DSA verify vectors, NIST ACVP sample vectors, and the
+  Falcon round-3 KAT check are covered below.
 
 ## NIST validation (Phase 6)
 
@@ -676,6 +711,19 @@ FN-DSA. FIPS 206 was not listed as published.
 verify vectors pinned in `third_party/wycheproof/`. On this run liboqs
 matched every vector: 180 for ML-DSA-44, 210 for ML-DSA-65, and 241 for
 ML-DSA-87. Wycheproof has no Falcon verify vectors.
+
+`python scripts/run_nist_acvp_mldsa.py` checks the NIST ACVP FIPS 204 sample
+vectors in `third_party/nist/acvp/`. Public liboqs verify matched 45/45
+external pure sigVer cases. Exported internal symbols matched 75/75 key
+generation cases and 180/180 deterministic signature generation cases.
+Hedged signature generation was not compared, because it draws a fresh
+random seed. Details are in `results/nist_acvp_mldsa.json`.
+
+`python scripts/run_falcon_kat.py` extracts the Falcon round-3 KAT
+signatures and passes them to liboqs verify without re-encoding. liboqs
+rejected 100/100 Falcon-512 records and 100/100 Falcon-1024 records. The
+KAT signatures use header `0x29` or `0x2a`. liboqs detached signatures use
+`0x39` or `0x3a`. The rejection is recorded in `results/falcon_kat.json`.
 
 Cases whose public key has the FIPS length were also mapped onto the
 vendored on-chain verifiers, including non-empty contexts and wrong-length

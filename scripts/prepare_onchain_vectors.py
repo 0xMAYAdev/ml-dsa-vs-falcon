@@ -105,9 +105,7 @@ def prepare_falcon512() -> None:
     if public_key[0] != 0x09 or len(public_key) != 897:
         raise RuntimeError("Falcon-512 public key is not the NIST 897-byte encoding")
     if signature[0] != 0x39:
-        raise RuntimeError(
-            f"Falcon-512 signature header is 0x{signature[0]:02x}, expected detached compressed 0x39"
-        )
+        raise RuntimeError(f"Falcon-512 signature header is 0x{signature[0]:02x}, expected detached compressed 0x39")
     _write_hex(FIXTURES / "falcon512_pk.hex", public_key)
     _write_hex(FIXTURES / "falcon512_sig.hex", signature)
     _write_hex(
@@ -127,9 +125,7 @@ def prepare_falcon1024() -> None:
     if public_key[0] != 0x0A or len(public_key) != 1793:
         raise RuntimeError("Falcon-1024 public key is not the NIST 1793-byte encoding")
     if signature[0] != 0x3A:
-        raise RuntimeError(
-            f"Falcon-1024 signature header is 0x{signature[0]:02x}, expected detached compressed 0x3a"
-        )
+        raise RuntimeError(f"Falcon-1024 signature header is 0x{signature[0]:02x}, expected detached compressed 0x3a")
     _write_hex(FIXTURES / "falcon1024_pk.hex", public_key)
     _write_hex(FIXTURES / "falcon1024_sig.hex", signature)
     _write_hex(

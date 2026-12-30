@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "schemes": [
+      "Falcon-padded-512",
+      "Falcon-padded-1024"
+    ],
+    "note": "Labelled separately from the default unpadded Falcon-512 and Falcon-1024 identifiers. Not mixed into the original tables.",
+    "liboqs": "0.17.0",
+    "message_bytes": 34,
+    "iterations": {
+      "warmup": 3,
+      "keygen": 40,
+      "sign": 40,
+      "verify": 40
+    }
+  },
+  "results": [
+    {
+      "scheme": "Falcon-padded-512",
+      "claimed_nist_level": 1,
+      "library_public_key_bytes": 897,
+      "library_secret_key_bytes": 1281,
+      "library_max_signature_bytes": 666,
+      "measured_public_key_bytes": 897,
+      "measured_secret_key_bytes": 1281,
+      "measured_signature_bytes_min": 666,
+      "measured_signature_bytes_max": 666,
+      "measured_signature_bytes_mean": 666.0,
+      "measured_signature_bytes_median": 666.0,
+      "iterations": {
+        "warmup": 3,
+        "keygen": 40,
+        "sign": 40,
+        "verify": 40
+      },
+      "keygen": {
+        "n": 40.0,
+        "mean_ms": 11.836300925142496,
+        "median_ms": 11.200609999832523,
+        "p50_ms": 11.10000399967248,
+        "p95_ms": 18.173782000303618,
+        "p99_ms": 28.94663400002173,
+        "min_ms": 7.747024999844143,
+        "max_ms": 28.94663400002173,
+        "stdev_ms": 4.136718647876673,
+        "ci95_low_ms": 10.55434209114473,
+        "ci95_high_ms": 13.118259759140262,
+        "throughput_ops_per_sec_from_mean": 84.48585468757513,
+        "throughput_ops_per_sec_from_median": 89.2808516692352
+      },
+      "sign": {
+        "n": 40.0,
+        "mean_ms": 0.36059625012967444,
+        "median_ms": 0.36080649988434743,
+        "p50_ms": 0.3604619996622205,
+        "p95_ms": 0.3897160004271427,
+        "p99_ms": 0.4620500003511552,
+        "min_ms": 0.3183490007359069,
+        "max_ms": 0.4620500003511552,
+        "stdev_ms": 0.022908183351447377,
+        "ci95_low_ms": 0.35349706100950007,
+        "ci95_high_ms": 0.3676954392498488,
+        "throughput_ops_per_sec_from_mean": 2773.184689636647,
+        "throughput_ops_per_sec_from_median": 2771.5686949113697
+      },
+      "verify": {
+        "n": 40.0,
+        "mean_ms": 0.08853724993969081,
+        "median_ms": 0.08895949940779246,
+        "p50_ms": 0.08892000005289447,
+        "p95_ms": 0.09423399933439214,
+        "p99_ms": 0.10628299969539512,
+        "min_ms": 0.06685299922537524,
+        "max_ms": 0.10628299969539512,
+        "stdev_ms": 0.006097327862476286,
+        "ci95_low_ms": 0.08664770317994336,
+        "ci95_high_ms": 0.09042679669943826,
+        "throughput_ops_per_sec_from_mean": 11294.681060019066,
+        "throughput_ops_per_sec_from_median": 11241.07044955341
+      },
+      "encoding": "liboqs padded Falcon signature",
+      "compared_with": "Falcon-512"
+    },
+    {
+      "scheme": "Falcon-padded-1024",
+      "claimed_nist_level": 5,
+      "library_public_key_bytes": 1793,
+      "library_secret_key_bytes": 2305,
+      "library_max_signature_bytes": 1280,
+      "measured_public_key_bytes": 1793,
+      "measured_secret_key_bytes": 2305,
+      "measured_signature_bytes_min": 1280,
+      "measured_signature_bytes_max": 1280,
+      "measured_signature_bytes_mean": 1280.0,
+      "measured_signature_bytes_median": 1280.0,
+      "iterations": {
+        "warmup": 3,
+        "keygen": 40,
+        "sign": 40,
+        "verify": 40
+      },
+      "keygen": {
+        "n": 40.0,
+        "mean_ms": 35.70371480009271,
+        "median_ms": 31.638461000511597,
+        "p50_ms": 31.53639700030908,
+        "p95_ms": 51.620484999148175,
+        "p99_ms": 101.36628600048425,
+        "min_ms": 24.87791999919864,
+        "max_ms": 101.36628600048425,
+        "stdev_ms": 13.573431100325127,
+        "ci95_low_ms": 31.49734221643795,
+        "ci95_high_ms": 39.910087383747474,
+        "throughput_ops_per_sec_from_mean": 28.008290050462854,
+        "throughput_ops_per_sec_from_median": 31.60709997821417
+      },
+      "sign": {
+        "n": 40.0,
+        "mean_ms": 0.7955766498071171,
+        "median_ms": 0.7200765003290144,
+        "p50_ms": 0.7184690002759453,
+        "p95_ms": 1.336969000476529,
+        "p99_ms": 1.5874719993007602,
+        "min_ms": 0.6629570016229991,
+        "max_ms": 1.5874719993007602,
+        "stdev_ms": 0.2132336660242373,
+        "ci95_low_ms": 0.7294960663461627,
+        "ci95_high_ms": 0.8616572332680714,
+        "throughput_ops_per_sec_from_mean": 1256.9499120448597,
+        "throughput_ops_per_sec_from_median": 1388.7413344874942
+      },
+      "verify": {
+        "n": 40.0,
+        "mean_ms": 0.17058642515621614,
+        "median_ms": 0.16983149998850422,
+        "p50_ms": 0.16948399934335612,
+        "p95_ms": 0.18518499928177334,
+        "p99_ms": 0.21879900123167317,
+        "min_ms": 0.1235350009665126,
+        "max_ms": 0.21879900123167317,
+        "stdev_ms": 0.014100129545513944,
+        "ci95_low_ms": 0.1662168300326361,
+        "ci95_high_ms": 0.17495602027979618,
+        "throughput_ops_per_sec_from_mean": 5862.131169489252,
+        "throughput_ops_per_sec_from_median": 5888.189176140406
+      },
+      "encoding": "liboqs padded Falcon signature",
+      "compared_with": "Falcon-1024"
+    }
+  ]
+}

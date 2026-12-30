@@ -57,6 +57,8 @@ contract FalconVerifyTest is Test {
         bool ok = falcon.verify(message, salt, s2, ntth);
         uint256 used = beforeGas - gasleft();
         require(ok, "gas sample was not a valid signature");
+        // Recorded samples span 3494167 to 3722215. Band allows signature-length movement.
+        require(used >= 2500000 && used <= 5000000, "Falcon-512 verify gas outside tolerance band");
         emit log_named_uint("falcon512_verify_gas", used);
     }
 

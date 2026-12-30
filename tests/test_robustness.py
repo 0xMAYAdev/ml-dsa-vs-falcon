@@ -105,9 +105,7 @@ def test_large_message_round_trip(scheme: str) -> None:
 
 @pytest.mark.parametrize("signer_scheme", SCHEMES)
 @pytest.mark.parametrize("verifier_scheme", SCHEMES)
-def test_cross_scheme_mismatch_fails_cleanly(
-    signer_scheme: str, verifier_scheme: str
-) -> None:
+def test_cross_scheme_mismatch_fails_cleanly(signer_scheme: str, verifier_scheme: str) -> None:
     if signer_scheme == verifier_scheme:
         pytest.skip("same-scheme verification is covered by round-trip tests")
 
