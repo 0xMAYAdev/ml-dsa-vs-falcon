@@ -38,4 +38,5 @@ def test_readme_nist_counts_match_result_dumps() -> None:
     assert f"{acvp['keygen']['matched']}/{acvp['keygen']['checked']}" in README
     assert f"{acvp['siggen_deterministic']['matched']}/{acvp['siggen_deterministic']['checked']}" in README
     for row in kat["results"]:
-        assert f"{row['rejected']}/{row['records']}" in README
+        assert f"{row['verified']}/{row['records']}" in README
+        assert f"{row['tampered_rejected']}/{row['records']}" in README

@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.0
+
+- Converted Falcon round-3 KAT signed messages to the liboqs detached
+  signature form and recorded 100/100 verifies for Falcon-512 and
+  Falcon-1024, with 100/100 tampered signatures rejected.
+
 ## v1.0.0
 
 - Added architecture, methodology, size, and review documents.

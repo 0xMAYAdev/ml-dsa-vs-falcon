@@ -5,89 +5,34 @@
       "falcon-round3/KAT/falcon512-KAT.rsp",
       "falcon-round3/KAT/falcon1024-KAT.rsp"
     ],
+    "format_source": "falcon-round3/Reference_Implementation/falcon512/falcon512int/nist.c and falcon1024/falcon1024int/nist.c, crypto_sign and crypto_sign_open",
     "liboqs": "0.17.0",
-    "note": "A rejection is reported as a rejection. The script does not translate the round-3 header 0x20+logn into the liboqs header 0x30+logn."
+    "note": "The compressed signature bytes and the nonce are unchanged. Only the header byte and the detached layout differ from the attached KAT signed message."
   },
   "results": [
     {
       "scheme": "Falcon-512",
       "source": "third_party/nist/falcon-round3/falcon512-KAT.rsp",
       "records": 100,
-      "verified": 0,
-      "rejected": 100,
+      "verified": 100,
+      "rejected": 0,
+      "tampered_rejected": 100,
       "kat_signature_header": "0x29",
       "liboqs_signature_header": "0x39",
-      "observed_headers": {
-        "0x29": 100
-      },
-      "sample_rejections": [
-        {
-          "count": "0",
-          "signature_header": 41,
-          "signature_bytes": 616
-        },
-        {
-          "count": "1",
-          "signature_header": 41,
-          "signature_bytes": 617
-        },
-        {
-          "count": "2",
-          "signature_header": 41,
-          "signature_bytes": 619
-        },
-        {
-          "count": "3",
-          "signature_header": 41,
-          "signature_bytes": 614
-        },
-        {
-          "count": "4",
-          "signature_header": 41,
-          "signature_bytes": 611
-        }
-      ],
-      "mapping": "signature bytes extracted from the round-3 signed message and passed to liboqs verify without re-encoding"
+      "sample_failures": [],
+      "conversion": "sm layout from reference crypto_sign_open: 2-byte big-endian length including the header, 40-byte nonce, message, signature. Detached form is liboqs header || nonce || compressed signature."
     },
     {
       "scheme": "Falcon-1024",
       "source": "third_party/nist/falcon-round3/falcon1024-KAT.rsp",
       "records": 100,
-      "verified": 0,
-      "rejected": 100,
+      "verified": 100,
+      "rejected": 0,
+      "tampered_rejected": 100,
       "kat_signature_header": "0x2a",
       "liboqs_signature_header": "0x3a",
-      "observed_headers": {
-        "0x2a": 100
-      },
-      "sample_rejections": [
-        {
-          "count": "0",
-          "signature_header": 42,
-          "signature_bytes": 1230
-        },
-        {
-          "count": "1",
-          "signature_header": 42,
-          "signature_bytes": 1232
-        },
-        {
-          "count": "2",
-          "signature_header": 42,
-          "signature_bytes": 1232
-        },
-        {
-          "count": "3",
-          "signature_header": 42,
-          "signature_bytes": 1225
-        },
-        {
-          "count": "4",
-          "signature_header": 42,
-          "signature_bytes": 1226
-        }
-      ],
-      "mapping": "signature bytes extracted from the round-3 signed message and passed to liboqs verify without re-encoding"
+      "sample_failures": [],
+      "conversion": "sm layout from reference crypto_sign_open: 2-byte big-endian length including the header, 40-byte nonce, message, signature. Detached form is liboqs header || nonce || compressed signature."
     }
   ]
 }

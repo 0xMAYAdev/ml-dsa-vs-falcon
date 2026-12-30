@@ -719,11 +719,16 @@ generation cases and 180/180 deterministic signature generation cases.
 Hedged signature generation was not compared, because it draws a fresh
 random seed. Details are in `results/nist_acvp_mldsa.json`.
 
-`python scripts/run_falcon_kat.py` extracts the Falcon round-3 KAT
-signatures and passes them to liboqs verify without re-encoding. liboqs
-rejected 100/100 Falcon-512 records and 100/100 Falcon-1024 records. The
-KAT signatures use header `0x29` or `0x2a`. liboqs detached signatures use
-`0x39` or `0x3a`. The rejection is recorded in `results/falcon_kat.json`.
+`python scripts/run_falcon_kat.py` converts each Falcon round-3 KAT signed
+message to the liboqs detached form and then calls liboqs verify. The KAT
+`sm` layout is the one read by the reference `crypto_sign_open`: a 2-byte
+big-endian signature length that includes the header byte, a 40-byte nonce,
+the message, and a signature whose header is `0x29` or `0x2a`. The detached
+form is the liboqs header `0x39` or `0x3a`, then the same nonce, then the
+same compressed signature bytes. On this run liboqs accepted 100/100
+Falcon-512 records and 100/100 Falcon-1024 records. A one-byte mutation of
+each converted signature was rejected, 100/100 for each parameter set.
+Details are in `results/falcon_kat.json`.
 
 Cases whose public key has the FIPS length were also mapped onto the
 vendored on-chain verifiers, including non-empty contexts and wrong-length

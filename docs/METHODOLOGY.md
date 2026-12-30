@@ -97,8 +97,9 @@ baseline.
   Public liboqs verify is used for external pure sigVer. Key generation
   and deterministic signing use exported internal symbols, because the
   public header does not expose a seed or a deterministic signing API.
-- Falcon round-3 KAT signatures are passed to liboqs verify without
-  re-encoding. The result is recorded even when liboqs rejects them.
+- Falcon round-3 KAT records are converted from the reference attached
+  signed-message layout to the liboqs detached layout, then passed to
+  liboqs verify. A tampered converted signature is the negative control.
 
 ## Threats to validity
 
@@ -108,9 +109,9 @@ baseline.
   timings as if they were independent. It is a descriptive spread.
 - On-chain gas measures the vendored contracts and the compiler settings
   in `evm/foundry.toml`. A different compiler profile will move the gas.
-- Falcon KAT rejection shows that the round-3 KAT encoding is not the
-  encoding liboqs verify accepts. It is not, by itself, a statement that
-  either implementation is wrong.
+- The Falcon KAT check depends on the documented conversion from the
+  round-3 attached signed message to the liboqs detached signature. The
+  compressed bytes and the nonce are not changed.
 - This repository does not audit the side-channel behaviour of liboqs or
   of the Solidity verifiers.
 

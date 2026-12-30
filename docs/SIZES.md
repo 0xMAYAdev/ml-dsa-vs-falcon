@@ -36,9 +36,11 @@ and 1330 for Falcon-1024), not the liboqs detached-signature maximum.
 Falcon signatures are variable length. The measured min, max, mean, and
 median are in `results/benchmark.json`.
 
-The round-3 KAT files use signature header `0x20 + logn`. liboqs 0.17.0
-detached signatures use header `0x30 + logn`. Those encodings are
-recorded separately in `results/falcon_kat.json`.
+The round-3 KAT files store an attached signed message. Its signature
+header is `0x20 + logn`. liboqs 0.17.0 detached signatures use header
+`0x30 + logn` followed by the 40-byte nonce. `scripts/run_falcon_kat.py`
+converts the KAT records to that detached form. The counts are in
+`results/falcon_kat.json`.
 
 ## Falcon, padded
 

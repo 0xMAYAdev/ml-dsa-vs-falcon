@@ -21,10 +21,10 @@ def test_acvp_recorded_counts_have_no_disagreements() -> None:
     assert payload["siggen_deterministic"]["hedged_groups_skipped"] == 180
 
 
-def test_falcon_kat_records_rejections_without_claiming_a_pass() -> None:
+def test_falcon_kat_converted_signatures_verify_and_tampering_fails() -> None:
     payload = json.loads((RESULTS / "falcon_kat.json").read_text(encoding="utf-8"))
     for row in payload["results"]:
         assert row["records"] == 100
-        assert row["verified"] + row["rejected"] == 100
-        assert row["verified"] == 0
-        assert row["rejected"] == 100
+        assert row["verified"] == 100
+        assert row["rejected"] == 0
+        assert row["tampered_rejected"] == 100

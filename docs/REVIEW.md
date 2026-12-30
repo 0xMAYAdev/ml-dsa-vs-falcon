@@ -17,11 +17,13 @@ item states the weakness and what changed.
    45/45 external pure sigVer cases. Exported internal symbols matched
    75/75 key-generation cases and 180/180 deterministic signing cases.
    Hedged signing was not compared.
-5. Falcon round-3 KAT signatures were passed to liboqs verify unchanged.
-   liboqs rejected 100/100 Falcon-512 records and 100/100 Falcon-1024
-   records. The KAT header is `0x29` or `0x2a`. liboqs uses `0x39` or
-   `0x3a`. The rejection is recorded. The signatures were not re-encoded
-   to force a pass.
+5. The first Falcon KAT check passed the attached signature bytes to
+   liboqs unchanged, and liboqs rejected every record. That rejection was
+   a format mismatch. The reference `crypto_sign_open` layout is now
+   converted to the liboqs detached form: header `0x30 + logn`, the
+   40-byte nonce, and the unchanged compressed signature. liboqs accepted
+   100/100 Falcon-512 records and 100/100 Falcon-1024 records. A tampered
+   converted signature was rejected in every case.
 
 ## Rigor
 
@@ -74,8 +76,8 @@ item states the weakness and what changed.
 
 - Timings are from one shared VM.
 - The on-chain gas numbers measure vendored contracts, not a precompile.
-- Falcon KAT rejection is an encoding mismatch with liboqs verify. It is
-  not a proof that either implementation is incorrect.
+- The Falcon KAT result depends on the documented conversion from the
+  round-3 attached signed message to the liboqs detached signature.
 - Hedged ML-DSA signing is randomized, so those ACVP signatures cannot be
   reproduced.
 - The public liboqs header does not declare the seed and deterministic
